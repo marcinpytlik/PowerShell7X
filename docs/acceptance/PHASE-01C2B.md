@@ -1,3 +1,3 @@
 # Phase 01C.2b — Acceptance
 
-IMPLEMENTED; local tests NOT RUN. Expected 229 names, 1183 groups retained. Test checks deterministic output, input integrity, references, routing, additional aliases, script/application/prose examples and iex security flag. Static classification is provisional; actual host CommandType and contextual review remain open. Runtime NOT_TESTED.
+VERIFIED locally on 1753ba6, 2026-12-13. Phase 00 and 01C.2a regression PASS. 229 names, 1183 groups, 188 compatibility candidates, 41 context review, 9 security flagged, 5 UNKNOWN. PHASE 01C.2b PASS. Runtime NOT_TESTED; classification remains provisional.

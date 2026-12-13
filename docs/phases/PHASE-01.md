@@ -21,8 +21,8 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.1b.1 Mixed encoding verification — VERIFIED (local CP1252 round-trip and AST).
 - 01C.1b.2 Explicit encoding overrides — VERIFIED (encoding acceptance).
 - 01C.2a Unique command catalog — VERIFIED (229 names, 1183 groups).
-- 01C.2b Command classification — IMPLEMENTED, local tests NOT RUN.
-- 01C.2c Platform matrix — PLANNED.
+- 01C.2b Command classification — VERIFIED (188 candidates, 41 context review).
+- 01C.2c Platform matrix — IMPLEMENTED, local tests NOT RUN.
 - 01C.2d Replacement catalog — PLANNED.
 - 01C.3 Probe — PLANNED.
 - 01C.4 Runtime evidence — PLANNED.

@@ -11,3 +11,5 @@ Runtime NOT_TESTED.
 - [01C.2a — Unique Command Catalog](UNIQUE-COMMAND-CATALOG.md)
 
 - [01C.2b — Command Classification](COMMAND-CLASSIFICATION.md)
+
+- [01C.2c — Platform Compatibility Matrix](PLATFORM-COMPATIBILITY-MATRIX.md)
