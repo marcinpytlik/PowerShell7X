@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([string]$MatrixPath,[string]$OutputPath,[switch]$IncludeModuleMetadata)
+param([string]$MatrixPath,[string]$OutputPath,[switch]$IncludeModuleMetadata,[switch]$IncludeResolution)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -12,6 +12,7 @@ foreach ($moduleName in @('Microsoft.PowerShell.Management','Microsoft.PowerShel
 Import-Module (Join-Path $PSScriptRoot 'Private/ProbeEvidence.psm1') -Force -ErrorAction Stop
 Import-Module (Join-Path $PSScriptRoot 'Private/CommandDiscovery.psm1') -Force -ErrorAction Stop
 if ($IncludeModuleMetadata) { Import-Module (Join-Path $PSScriptRoot 'Private/ModuleInventory.psm1') -Force -ErrorAction Stop }
+if ($IncludeResolution) { Import-Module (Join-Path $PSScriptRoot 'Private/CommandResolution.psm1') -Force -ErrorAction Stop }
 $PSModuleAutoLoadingPreference = 'None'
 if (-not $MatrixPath) { $MatrixPath = Join-Path $root 'artifacts/phase-01c2c/compatibility-matrix.json' }
 $MatrixPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($MatrixPath)
@@ -28,7 +29,7 @@ $profiles = @($p.profiles | Where-Object { $_.edition -ceq $edition -and $_.os -
 if ($profiles.Count -ne 1) { throw 'Host does not match a supported probe profile' }
 $profile = $profiles[0]
 if (-not $OutputPath) {
-    $folder = if ($IncludeModuleMetadata) {'phase-01c3c'} else {'phase-01c3b'}
+    $folder = if ($IncludeResolution) {'phase-01c3d'} elseif ($IncludeModuleMetadata) {'phase-01c3c'} else {'phase-01c3b'}
     $OutputPath = Join-Path $root ('artifacts/'+$folder+'/'+$profile.id+'.json')
 }
 $OutputPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
@@ -46,6 +47,12 @@ $report = [pscustomobject]@{schemaVersion=1;mode='DISCOVERY_ONLY';evidenceKind='
 if ($IncludeModuleMetadata) {
     $report | Add-Member -NotePropertyName moduleInventory -NotePropertyValue $modules
     $report | Add-Member -NotePropertyName moduleDiscoveryScope -NotePropertyValue 'LIST_AVAILABLE_EXPORT_METADATA'
+}
+if ($IncludeResolution) {
+    $resolution = @(Get-ProbeResolution -Rows $rows -Records $records)
+    $report | Add-Member -NotePropertyName resolutionSchemaVersion -NotePropertyValue 1
+    $report | Add-Member -NotePropertyName resolution -NotePropertyValue $resolution
+    $null = Assert-ProbeResolution -Report $report
 }
 $null = Assert-ProbeEvidence -Report $report -Matrix $m -MatrixSha256 $hash -Contract $p
 $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($OutputPath))
