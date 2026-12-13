@@ -28,8 +28,8 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.3b Discovery engine — VERIFIED (376 observed records).
 - 01C.3c Module inventory — VERIFIED (142 fewer not-found records).
 - 01C.3d Alias resolution — VERIFIED (both Windows engines).
-- 01C.3d.1 Collision & resolution hardening — IMPLEMENTED, local tests NOT RUN; precedence deferred.
-- 01C.3e Windows PowerShell 5.1 — PLANNED.
+- 01C.3d.1 Collision & resolution hardening — VERIFIED (376 compared, zero classification changes).
+- 01C.3e Windows PowerShell 5.1 — IMPLEMENTED, local tests NOT RUN.
 - 01C.3f PowerShell 7.6 Windows — PLANNED.
 - 01C.3g PowerShell 7.6 Linux — PLANNED.
 - 01C.3h Reconciliation — PLANNED.

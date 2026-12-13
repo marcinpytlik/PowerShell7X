@@ -23,3 +23,5 @@ Runtime NOT_TESTED.
 - [01C.3c — Module Inventory](MODULE-INVENTORY.md)
 
 - [01C.3d — Command Resolution](COMMAND-RESOLUTION.md)
+
+- [01C.3e — WINPS51 Evidence](WINPS51-EVIDENCE.md)

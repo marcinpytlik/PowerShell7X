@@ -1,3 +1,3 @@
 # Phase 01C.3d.1 — Acceptance
 
-IMPLEMENTED; local tests NOT RUN. Eight collision fixtures, intermediate alias ambiguity, Windows/Linux path case fixtures, fabricated collision rejection and matrix integrity. Precedence deliberately remains NOT_EVALUATED; no candidate execution. Linux path fixture is synthetic, not a Linux host test.
+VERIFIED locally on 2097e0e, 2026-12-13. Both Windows engines passed all eight collision fixtures, intermediate alias ambiguity, path case and fabricated collision rejection. Regression PASS. 376 compared records, zero collision/alias-state changes. Notepad two distinct normalized path identities on both. Execution NOT_TESTED; precedence NOT_EVALUATED.
