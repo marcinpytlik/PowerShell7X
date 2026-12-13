@@ -31,7 +31,7 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.3d.1 Collision & resolution hardening — VERIFIED (376 compared, zero classification changes).
 - 01C.3e Windows PowerShell 5.1 — VERIFIED (stable package, nine hashes).
 - 01C.3f PowerShell 7.6 Windows — VERIFIED (both Windows packages, shared baseline).
-- 01C.3g PowerShell 7.6 Linux — IMPLEMENTED, local tests NOT RUN.
-- 01C.3h Reconciliation — PLANNED.
+- 01C.3g PowerShell 7.6 Linux — VERIFIED (three profiles, shared baseline).
+- 01C.3h Reconciliation — IMPLEMENTED, local tests NOT RUN.
 - 01C.3i Acceptance — PLANNED.
 - 01C.4 Runtime evidence — PLANNED.

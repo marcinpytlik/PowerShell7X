@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "scope": "DISCOVERY_ONLY",
+  "expectedStatuses": [
+    "NATIVE",
+    "MODULE_REQUIRED",
+    "WINDOWS_ONLY",
+    "COMPATIBILITY_LAYER",
+    "EXTERNAL_DEPENDENCY",
+    "LAB_SCRIPT",
+    "REMOVED",
+    "UNSUPPORTED",
+    "UNKNOWN"
+  ],
+  "observedStatuses": [
+    "FOUND_LOADED",
+    "FOUND_AVAILABLE_METADATA",
+    "NOT_FOUND_IN_SCOPE",
+    "AMBIGUOUS",
+    "SKIPPED",
+    "ERROR"
+  ],
+  "rules": [
+    {
+      "expected": "NATIVE",
+      "observed": "FOUND_LOADED",
+      "classification": "HYPOTHESIS_SUPPORTED"
+    },
+    {
+      "expected": "NATIVE",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "METADATA_ONLY_REVIEW"
+    },
+    {
+      "expected": "NATIVE",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "ABSENCE_REVIEW"
+    },
+    {
+      "expected": "NATIVE",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "NATIVE",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "NATIVE",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "MODULE_REQUIRED",
+      "observed": "FOUND_LOADED",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "MODULE_REQUIRED",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "MODULE_REQUIRED",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "MODULE_REQUIRED",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "MODULE_REQUIRED",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "MODULE_REQUIRED",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "WINDOWS_ONLY",
+      "observed": "FOUND_LOADED",
+      "classification": "PLATFORM_SEMANTICS_REVIEW"
+    },
+    {
+      "expected": "WINDOWS_ONLY",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "PLATFORM_SEMANTICS_REVIEW"
+    },
+    {
+      "expected": "WINDOWS_ONLY",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "ABSENCE_REVIEW"
+    },
+    {
+      "expected": "WINDOWS_ONLY",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "WINDOWS_ONLY",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "WINDOWS_ONLY",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "COMPATIBILITY_LAYER",
+      "observed": "FOUND_LOADED",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "COMPATIBILITY_LAYER",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "COMPATIBILITY_LAYER",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "COMPATIBILITY_LAYER",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "COMPATIBILITY_LAYER",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "COMPATIBILITY_LAYER",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "EXTERNAL_DEPENDENCY",
+      "observed": "FOUND_LOADED",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "EXTERNAL_DEPENDENCY",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "CONTRADICTION_REVIEW"
+    },
+    {
+      "expected": "EXTERNAL_DEPENDENCY",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "DEPENDENCY_REVIEW"
+    },
+    {
+      "expected": "EXTERNAL_DEPENDENCY",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "EXTERNAL_DEPENDENCY",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "EXTERNAL_DEPENDENCY",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "LAB_SCRIPT",
+      "observed": "FOUND_LOADED",
+      "classification": "CONTRADICTION_REVIEW"
+    },
+    {
+      "expected": "LAB_SCRIPT",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "CONTRADICTION_REVIEW"
+    },
+    {
+      "expected": "LAB_SCRIPT",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "LAB_SCRIPT",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "LAB_SCRIPT",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "LAB_SCRIPT",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "REMOVED",
+      "observed": "FOUND_LOADED",
+      "classification": "CONTRADICTION_REVIEW"
+    },
+    {
+      "expected": "REMOVED",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "CONTRADICTION_REVIEW"
+    },
+    {
+      "expected": "REMOVED",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "HYPOTHESIS_SUPPORTED"
+    },
+    {
+      "expected": "REMOVED",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "REMOVED",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "REMOVED",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "UNSUPPORTED",
+      "observed": "FOUND_LOADED",
+      "classification": "PLATFORM_SEMANTICS_REVIEW"
+    },
+    {
+      "expected": "UNSUPPORTED",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "PLATFORM_SEMANTICS_REVIEW"
+    },
+    {
+      "expected": "UNSUPPORTED",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "HYPOTHESIS_SUPPORTED"
+    },
+    {
+      "expected": "UNSUPPORTED",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "UNSUPPORTED",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "UNSUPPORTED",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "UNKNOWN",
+      "observed": "FOUND_LOADED",
+      "classification": "UNKNOWN_WITH_EVIDENCE"
+    },
+    {
+      "expected": "UNKNOWN",
+      "observed": "FOUND_AVAILABLE_METADATA",
+      "classification": "UNKNOWN_WITH_EVIDENCE"
+    },
+    {
+      "expected": "UNKNOWN",
+      "observed": "NOT_FOUND_IN_SCOPE",
+      "classification": "UNKNOWN_WITH_EVIDENCE"
+    },
+    {
+      "expected": "UNKNOWN",
+      "observed": "AMBIGUOUS",
+      "classification": "AMBIGUOUS_EVIDENCE"
+    },
+    {
+      "expected": "UNKNOWN",
+      "observed": "SKIPPED",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "expected": "UNKNOWN",
+      "observed": "ERROR",
+      "classification": "INSUFFICIENT_EVIDENCE"
+    }
+  ]
+}
