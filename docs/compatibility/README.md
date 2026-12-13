@@ -25,3 +25,5 @@ Runtime NOT_TESTED.
 - [01C.3d — Command Resolution](COMMAND-RESOLUTION.md)
 
 - [01C.3e — WINPS51 Evidence](WINPS51-EVIDENCE.md)
+
+- [01C.3f — PS76 Windows Evidence](PS76-WINDOWS-EVIDENCE.md)

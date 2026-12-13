@@ -8,9 +8,9 @@ function Write-EvidenceJson {
     param([string]$Path,$Data)
     [IO.File]::WriteAllText($Path,($Data | ConvertTo-Json -Depth 20),[Text.UTF8Encoding]::new($false))
 }
-function Assert-WinPS51Report {
-    param($Report,$Matrix,[string]$MatrixHash,$Contract)
-    if ($Report.profileId -cne 'WINPS51' -or $Report.evidenceKind -cne 'OBSERVED' -or $Report.records.Count -ne 188) { throw 'Unexpected evidence profile or coverage' }
+function Assert-ProfileReport {
+    param($Report,$Matrix,[string]$MatrixHash,$Contract,[ValidateSet('WINPS51','PS76_WINDOWS','PS76_LINUX')][string]$ProfileId)
+    if ($Report.profileId -cne $ProfileId -or $Report.evidenceKind -cne 'OBSERVED' -or $Report.records.Count -ne 188) { throw 'Unexpected evidence profile or coverage' }
     $null=Assert-ProbeEvidence -Report $Report -Matrix $Matrix -MatrixSha256 $MatrixHash -Contract $Contract
     $null=Assert-ProbeResolution -Report $Report
     if ($Report.moduleDiscoveryScope -cne 'LIST_AVAILABLE_EXPORT_METADATA' -or $Report.moduleInventory.Count -lt 1) { throw 'Missing module inventory' }
@@ -32,10 +32,10 @@ function Assert-WinPS51Report {
     }
     return $true
 }
-function Assert-WinPS51Package {
-    param([string]$Directory)
+function Assert-ProfilePackage {
+    param([string]$Directory,[ValidateSet('WINPS51','PS76_WINDOWS','PS76_LINUX')][string]$ProfileId)
     $manifest=Read-EvidenceJson (Join-Path $Directory 'evidence-manifest.json')
-    if ($manifest.schemaVersion -ne 1 -or $manifest.profileId -cne 'WINPS51' -or $manifest.collectorCommit -notmatch '^[0-9a-f]{40}$') { throw 'Invalid package manifest' }
+    if ($manifest.schemaVersion -ne 1 -or $manifest.profileId -cne $ProfileId -or $manifest.collectorCommit -notmatch '^[0-9a-f]{40}$') { throw 'Invalid package manifest' }
     $expected=@('matrix.json','contract.json','evidence.json','repeat-evidence.json','host-summary.json','discovery-summary.csv','module-summary.csv','resolution-summary.csv','validation.json')
     $seen=@{}
     if ($manifest.files.Count -ne $expected.Count) { throw 'Manifest coverage mismatch' }
@@ -51,15 +51,23 @@ function Assert-WinPS51Package {
     if ($hash -cne $manifest.matrixSha256) { throw 'Manifest matrix mismatch' }
     $first=Read-EvidenceJson (Join-Path $Directory 'evidence.json')
     $second=Read-EvidenceJson (Join-Path $Directory 'repeat-evidence.json')
-    $null=Assert-WinPS51Report $first $matrix $hash $contract
-    $null=Assert-WinPS51Report $second $matrix $hash $contract
+    $null=Assert-ProfileReport $first $matrix $hash $contract $ProfileId
+    $null=Assert-ProfileReport $second $matrix $hash $contract $ProfileId
     if ($first.runId -cne $manifest.runId -or $second.runId -cne $manifest.repeatRunId -or $first.runId -eq $second.runId -or $first.upstreamCommit -cne $manifest.upstreamCommit) { throw 'Manifest run mismatch' }
     $index=@{}; foreach ($row in $first.records) { $index.Add($row.key,$row.discovery) }
     $changes=@($second.records | Where-Object { $_.discovery -cne $index[$_.key] }).Count
     $resolution=@{}; foreach ($row in $first.resolution) { $resolution.Add($row.key,($row.collision+'|'+$row.alias.state+'|'+$row.aliasComparison)) }
     $resolutionChanges=@($second.resolution | Where-Object { ($_.collision+'|'+$_.alias.state+'|'+$_.aliasComparison) -cne $resolution[$_.key] }).Count
     $v=Read-EvidenceJson (Join-Path $Directory 'validation.json')
-    if ($v.discoveryChanges -ne $changes -or $v.resolutionChanges -ne $resolutionChanges -or $changes -ne 0 -or $resolutionChanges -ne 0 -or $v.status -cne 'PASS') { throw 'Repeat stability mismatch' }
+    if ($v.discoveryChanges -ne $changes -or $v.resolutionChanges -ne $resolutionChanges -or $changes -ne 0 -or $resolutionChanges -ne 0 -or $v.status -cne 'PASS' -or $v.records -ne 188 -or $v.execution -cne 'NOT_TESTED') { throw 'Repeat stability mismatch' }
     return $true
 }
-Export-ModuleMember -Function Read-EvidenceJson,Write-EvidenceJson,Assert-WinPS51Report,Assert-WinPS51Package
+function Assert-WinPS51Report {
+    param($Report,$Matrix,[string]$MatrixHash,$Contract)
+    Assert-ProfileReport $Report $Matrix $MatrixHash $Contract 'WINPS51'
+}
+function Assert-WinPS51Package {
+    param([string]$Directory)
+    Assert-ProfilePackage $Directory 'WINPS51'
+}
+Export-ModuleMember -Function Read-EvidenceJson,Write-EvidenceJson,Assert-ProfileReport,Assert-ProfilePackage,Assert-WinPS51Report,Assert-WinPS51Package
