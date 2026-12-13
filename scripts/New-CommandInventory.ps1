@@ -53,10 +53,13 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
     $c = @{errors=0;dynamic=0}
     $before = $hits.Count
     $mode = 'DATA'
+    $encoding = $null; $overrideApplied = $false
     if ($source.path -match '\.(md|txt|ps1)$') {
-        $text = Read-GitBlobUtf8 -RepositoryPath $UpstreamPath -BlobSha $hash
+        $decoded = Read-GitBlobText -RepositoryPath $UpstreamPath -BlobSha $hash -SourcePath $source.path
+    $text = $decoded.text
         $lines = @($text -split '\r\n|\n|\r')
         $mode = 'TEXT'
+        $encoding = $decoded.encoding; $overrideApplied = $decoded.overrideApplied
         for ($i=0; $i -lt $lines.Count; $i++) {
             foreach ($match in [regex]::Matches($lines[$i], '(?i)\b[A-Z][A-Z0-9]*-[A-Z][A-Z0-9]+\b')) {
                 Add-Hit $match.Value 'LEXICAL' ($i+1) $source
@@ -78,10 +81,10 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
             if ($inside -and $selected) { Read-Ast ($buffer -join "`n") $offset $source $c }
         } else { Read-Ast ($lines -join "`n") 0 $source $c }
     }
-    $coverage.Add([pscustomobject]@{path=$source.path;blobSha=$hash;mode=$mode;hits=$hits.Count-$before;parserErrors=$c.errors;dynamicCalls=$c.dynamic})
+    $coverage.Add([pscustomobject]@{path=$source.path;blobSha=$hash;mode=$mode;encoding=$encoding;overrideApplied=$overrideApplied;hits=$hits.Count-$before;parserErrors=$c.errors;dynamicCalls=$c.dynamic})
 }
 $unique = @($hits | Sort-Object -Property path,line,method,name -Unique)
-$result = [ordered]@{schemaVersion=1;reader='STRICT_UTF8_V1';upstreamCommit=$m.upstream.commit;coverage=@($coverage.ToArray());occurrences=$unique}
+$result = [ordered]@{schemaVersion=1;reader='EXPLICIT_ENCODING_V2';upstreamCommit=$m.upstream.commit;coverage=@($coverage.ToArray());occurrences=$unique}
 $directory = Split-Path -Parent ([IO.Path]::GetFullPath($OutputPath))
 $null = New-Item -ItemType Directory -Path $directory -Force
 $result | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $OutputPath -Encoding utf8

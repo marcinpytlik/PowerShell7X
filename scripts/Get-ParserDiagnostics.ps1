@@ -13,6 +13,7 @@ $m = Get-Content -LiteralPath (Join-Path $root 'docs/audit/upstream-inventory.js
 $tree = git -C $UpstreamPath rev-parse "$($m.upstream.commit)^{tree}"
 if ($LASTEXITCODE -ne 0 -or $tree -cne $m.upstream.tree) { throw 'Upstream baseline mismatch' }
 $diagnostics = [System.Collections.Generic.List[object]]::new()
+$encodings = [System.Collections.Generic.List[object]]::new()
 function Read-Ast([string]$Text,[int]$Offset,$Source) {
     $tokens = $null; $errors = $null
     $null = [System.Management.Automation.Language.Parser]::ParseInput($Text,[ref]$tokens,[ref]$errors)
@@ -30,7 +31,9 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
     if ($source.path -notmatch '\.(md|txt|ps1)$') { continue }
     $hash = git -C $UpstreamPath rev-parse "$($m.upstream.commit):$($source.path)"
     if ($LASTEXITCODE -ne 0 -or $hash -cne $source.blobSha) { throw "Blob mismatch: $($source.path)" }
-    $text = Read-GitBlobUtf8 -RepositoryPath $UpstreamPath -BlobSha $hash
+    $decoded = Read-GitBlobText -RepositoryPath $UpstreamPath -BlobSha $hash -SourcePath $source.path
+    $text = $decoded.text
+    $encodings.Add([pscustomobject]@{path=$source.path;blobSha=$hash;encoding=$decoded.encoding;overrideApplied=$decoded.overrideApplied})
     $lines = @($text -split '\r\n|\n|\r')
     if ($source.path -match '\.md$') {
         $inside = $false; $selected = $false; $offset = 0
@@ -48,7 +51,7 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
         if ($inside -and $selected) { Read-Ast ($buffer -join "`n") $offset $source }
     } else { Read-Ast ($lines -join "`n") 0 $source }
 }
-$result = [ordered]@{schemaVersion=1;reader='STRICT_UTF8_V1';upstreamCommit=$m.upstream.commit;diagnostics=@($diagnostics.ToArray())}
+$result = [ordered]@{schemaVersion=1;reader='EXPLICIT_ENCODING_V2';upstreamCommit=$m.upstream.commit;encodings=@($encodings.ToArray());diagnostics=@($diagnostics.ToArray())}
 $null = New-Item -ItemType Directory -Path (Split-Path -Parent ([IO.Path]::GetFullPath($OutputPath))) -Force
 $result | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $OutputPath -Encoding utf8
 Write-Host "PARSER DIAGNOSTICS — $($diagnostics.Count) errors; see classification per record."

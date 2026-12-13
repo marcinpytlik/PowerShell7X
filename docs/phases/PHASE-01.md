@@ -17,7 +17,9 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 
 - 01C.1 Command inventory — VERIFIED.
 - 01C.1a Normalization & Quality Gate — VERIFIED (historical CP437).
-- 01C.1b Encoding-safe reader — IMPLEMENTED, local tests NOT RUN.
+- 01C.1b Encoding-safe reader — IMPLEMENTED, initial run blocked by two legacy blobs.
+- 01C.1b.1 Mixed encoding verification — VERIFIED (local CP1252 round-trip and AST).
+- 01C.1b.2 Explicit encoding overrides — IMPLEMENTED, local regression NOT RUN.
 - 01C.2 Compatibility matrix — PLANNED.
 - 01C.3 Probe — PLANNED.
 - 01C.4 Runtime evidence — PLANNED.
