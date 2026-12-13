@@ -48,86 +48,8 @@ function Assert-ProfilePackage {
     }
     if ($ProfileId -eq 'PS76_LINUX') {
         $container=Read-EvidenceJson (Join-Path $Directory 'container-summary.json')
-        if ($container.imageReference -cnotmatch '^mcr\.microsoft\.com/(?:powershell|dotnet/sdk)@sha256:[0-9a-f]{64} (Join-Path $Directory 'matrix.json')
-    $contract=Read-EvidenceJson (Join-Path $Directory 'contract.json')
-    $hash=(Get-FileHash -LiteralPath (Join-Path $Directory 'matrix.json')).Hash
-    if ($hash -cne $manifest.matrixSha256) { throw 'Manifest matrix mismatch' }
-    $first=Read-EvidenceJson (Join-Path $Directory 'evidence.json')
-    $second=Read-EvidenceJson (Join-Path $Directory 'repeat-evidence.json')
-    $null=Assert-ProfileReport $first $matrix $hash $contract $ProfileId
-    $null=Assert-ProfileReport $second $matrix $hash $contract $ProfileId
-    if ($first.runId -cne $manifest.runId -or $second.runId -cne $manifest.repeatRunId -or $first.runId -eq $second.runId -or $first.upstreamCommit -cne $manifest.upstreamCommit) { throw 'Manifest run mismatch' }
-    $index=@{}; foreach ($row in $first.records) { $index.Add($row.key,$row.discovery) }
-    $changes=@($second.records | Where-Object { $_.discovery -cne $index[$_.key] }).Count
-    $resolution=@{}; foreach ($row in $first.resolution) { $resolution.Add($row.key,($row.collision+'|'+$row.alias.state+'|'+$row.aliasComparison)) }
-    $resolutionChanges=@($second.resolution | Where-Object { ($_.collision+'|'+$_.alias.state+'|'+$_.aliasComparison) -cne $resolution[$_.key] }).Count
-    $v=Read-EvidenceJson (Join-Path $Directory 'validation.json')
-    if ($v.discoveryChanges -ne $changes -or $v.resolutionChanges -ne $resolutionChanges -or $changes -ne 0 -or $resolutionChanges -ne 0 -or $v.status -cne 'PASS' -or $v.records -ne 188 -or $v.execution -cne 'NOT_TESTED') { throw 'Repeat stability mismatch' }
-    return $true
-}
-function Assert-WinPS51Report {
-    param($Report,$Matrix,[string]$MatrixHash,$Contract)
-    Assert-ProfileReport $Report $Matrix $MatrixHash $Contract 'WINPS51'
-}
-function Assert-WinPS51Package {
-    param([string]$Directory)
-    Assert-ProfilePackage $Directory 'WINPS51'
-}
-Export-ModuleMember -Function Read-EvidenceJson,Write-EvidenceJson,Assert-ProfileReport,Assert-ProfilePackage,Assert-WinPS51Report,Assert-WinPS51Package
- -or $container.imageId -cnotmatch '^sha256:[0-9a-f]{64} (Join-Path $Directory 'matrix.json')
-    $contract=Read-EvidenceJson (Join-Path $Directory 'contract.json')
-    $hash=(Get-FileHash -LiteralPath (Join-Path $Directory 'matrix.json')).Hash
-    if ($hash -cne $manifest.matrixSha256) { throw 'Manifest matrix mismatch' }
-    $first=Read-EvidenceJson (Join-Path $Directory 'evidence.json')
-    $second=Read-EvidenceJson (Join-Path $Directory 'repeat-evidence.json')
-    $null=Assert-ProfileReport $first $matrix $hash $contract $ProfileId
-    $null=Assert-ProfileReport $second $matrix $hash $contract $ProfileId
-    if ($first.runId -cne $manifest.runId -or $second.runId -cne $manifest.repeatRunId -or $first.runId -eq $second.runId -or $first.upstreamCommit -cne $manifest.upstreamCommit) { throw 'Manifest run mismatch' }
-    $index=@{}; foreach ($row in $first.records) { $index.Add($row.key,$row.discovery) }
-    $changes=@($second.records | Where-Object { $_.discovery -cne $index[$_.key] }).Count
-    $resolution=@{}; foreach ($row in $first.resolution) { $resolution.Add($row.key,($row.collision+'|'+$row.alias.state+'|'+$row.aliasComparison)) }
-    $resolutionChanges=@($second.resolution | Where-Object { ($_.collision+'|'+$_.alias.state+'|'+$_.aliasComparison) -cne $resolution[$_.key] }).Count
-    $v=Read-EvidenceJson (Join-Path $Directory 'validation.json')
-    if ($v.discoveryChanges -ne $changes -or $v.resolutionChanges -ne $resolutionChanges -or $changes -ne 0 -or $resolutionChanges -ne 0 -or $v.status -cne 'PASS' -or $v.records -ne 188 -or $v.execution -cne 'NOT_TESTED') { throw 'Repeat stability mismatch' }
-    return $true
-}
-function Assert-WinPS51Report {
-    param($Report,$Matrix,[string]$MatrixHash,$Contract)
-    Assert-ProfileReport $Report $Matrix $MatrixHash $Contract 'WINPS51'
-}
-function Assert-WinPS51Package {
-    param([string]$Directory)
-    Assert-ProfilePackage $Directory 'WINPS51'
-}
-Export-ModuleMember -Function Read-EvidenceJson,Write-EvidenceJson,Assert-ProfileReport,Assert-ProfilePackage,Assert-WinPS51Report,Assert-WinPS51Package
- -or $container.platform -cne 'linux/amd64' -or $container.network -cne 'none' -or $container.readOnlyInput -ne $true -or $container.readOnlyRoot -ne $true -or $container.freshContainers -ne 2 -or $container.containerIds.Count -ne 2 -or $container.containerIds[0] -ceq $container.containerIds[1]) { throw 'Invalid container evidence' }
-        foreach ($id in $container.containerIds) { if ($id -cnotmatch '^[0-9a-f]{64} (Join-Path $Directory 'matrix.json')
-    $contract=Read-EvidenceJson (Join-Path $Directory 'contract.json')
-    $hash=(Get-FileHash -LiteralPath (Join-Path $Directory 'matrix.json')).Hash
-    if ($hash -cne $manifest.matrixSha256) { throw 'Manifest matrix mismatch' }
-    $first=Read-EvidenceJson (Join-Path $Directory 'evidence.json')
-    $second=Read-EvidenceJson (Join-Path $Directory 'repeat-evidence.json')
-    $null=Assert-ProfileReport $first $matrix $hash $contract $ProfileId
-    $null=Assert-ProfileReport $second $matrix $hash $contract $ProfileId
-    if ($first.runId -cne $manifest.runId -or $second.runId -cne $manifest.repeatRunId -or $first.runId -eq $second.runId -or $first.upstreamCommit -cne $manifest.upstreamCommit) { throw 'Manifest run mismatch' }
-    $index=@{}; foreach ($row in $first.records) { $index.Add($row.key,$row.discovery) }
-    $changes=@($second.records | Where-Object { $_.discovery -cne $index[$_.key] }).Count
-    $resolution=@{}; foreach ($row in $first.resolution) { $resolution.Add($row.key,($row.collision+'|'+$row.alias.state+'|'+$row.aliasComparison)) }
-    $resolutionChanges=@($second.resolution | Where-Object { ($_.collision+'|'+$_.alias.state+'|'+$_.aliasComparison) -cne $resolution[$_.key] }).Count
-    $v=Read-EvidenceJson (Join-Path $Directory 'validation.json')
-    if ($v.discoveryChanges -ne $changes -or $v.resolutionChanges -ne $resolutionChanges -or $changes -ne 0 -or $resolutionChanges -ne 0 -or $v.status -cne 'PASS' -or $v.records -ne 188 -or $v.execution -cne 'NOT_TESTED') { throw 'Repeat stability mismatch' }
-    return $true
-}
-function Assert-WinPS51Report {
-    param($Report,$Matrix,[string]$MatrixHash,$Contract)
-    Assert-ProfileReport $Report $Matrix $MatrixHash $Contract 'WINPS51'
-}
-function Assert-WinPS51Package {
-    param([string]$Directory)
-    Assert-ProfilePackage $Directory 'WINPS51'
-}
-Export-ModuleMember -Function Read-EvidenceJson,Write-EvidenceJson,Assert-ProfileReport,Assert-ProfilePackage,Assert-WinPS51Report,Assert-WinPS51Package
-) { throw 'Invalid container identity' } }
+        if ($container.imageReference -cnotmatch '^mcr\.microsoft\.com/(?:powershell|dotnet/sdk)@sha256:[0-9a-f]{64}$' -or $container.imageId -cnotmatch '^sha256:[0-9a-f]{64}$' -or $container.platform -cne 'linux/amd64' -or $container.network -cne 'none' -or $container.readOnlyInput -ne $true -or $container.readOnlyRoot -ne $true -or $container.freshContainers -ne 2 -or $container.containerIds.Count -ne 2 -or $container.containerIds[0] -ceq $container.containerIds[1]) { throw 'Invalid container evidence' }
+        foreach ($id in $container.containerIds) { if ($id -cnotmatch '^[0-9a-f]{64}$') { throw 'Invalid container identity' } }
     }
     $matrix=Read-EvidenceJson (Join-Path $Directory 'matrix.json')
     $contract=Read-EvidenceJson (Join-Path $Directory 'contract.json')
