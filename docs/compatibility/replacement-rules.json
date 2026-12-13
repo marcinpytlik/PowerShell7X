@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "name": "Get-WmiObject",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "API_MIGRATION",
+      "replacement": "Get-CimInstance",
+      "dependency": "CimCmdlets",
+      "risk": "WMI object methods, DCOM vs WSMan, property and query semantics differ",
+      "validation": "Compare class, filters, returned properties and remote authentication in isolated Windows lab"
+    },
+    {
+      "name": "Invoke-WmiMethod",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "API_MIGRATION",
+      "replacement": "Invoke-CimMethod",
+      "dependency": "CimCmdlets",
+      "risk": "Named arguments and ReturnValue semantics differ",
+      "validation": "Validate method arguments and return codes on disposable Windows VM"
+    },
+    {
+      "name": "Get-EventLog",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "API_MIGRATION",
+      "replacement": "Get-WinEvent",
+      "dependency": "Microsoft.PowerShell.Diagnostics",
+      "risk": "Event schemas, filters, ordering and privileges differ",
+      "validation": "Compare log, event IDs, time ranges, ordering and output projection"
+    },
+    {
+      "name": "Register-ScheduledJob",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "ARCHITECTURE_CHANGE",
+      "replacement": "Register-ScheduledTask + New-ScheduledTaskAction + pwsh.exe",
+      "dependency": "ScheduledTasks",
+      "risk": "Task identity, persistence, output and job history differ",
+      "validation": "Register disposable task under dedicated identity; verify exit code, logs, cleanup"
+    },
+    {
+      "name": "Get-ScheduledJob",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "ARCHITECTURE_CHANGE",
+      "replacement": "Get-ScheduledTask + Get-ScheduledTaskInfo",
+      "dependency": "ScheduledTasks",
+      "risk": "Task state is not PowerShell job history",
+      "validation": "Compare task state, last run and explicit output logs"
+    },
+    {
+      "name": "New-JobTrigger",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "ARCHITECTURE_CHANGE",
+      "replacement": "New-ScheduledTaskTrigger",
+      "dependency": "ScheduledTasks",
+      "risk": "Trigger options and repetition differ",
+      "validation": "Validate trigger timing and repetition in isolated task"
+    },
+    {
+      "name": "New-ScheduledJobOption",
+      "platform": "PS76_WINDOWS",
+      "priority": "P1",
+      "strategy": "ARCHITECTURE_CHANGE",
+      "replacement": "New-ScheduledTaskSettingsSet",
+      "dependency": "ScheduledTasks",
+      "risk": "Settings and defaults are not one-to-one",
+      "validation": "Compare timeout, concurrency and power settings"
+    },
+    {
+      "name": "Connect-SPOService",
+      "platform": "PS76_WINDOWS",
+      "priority": "P2",
+      "strategy": "DEPENDENCY_REVIEW",
+      "replacement": "Verify installed SPO module; evaluate Windows compatibility or supported alternative API",
+      "dependency": "Microsoft.Online.SharePoint.PowerShell",
+      "risk": "Module versions, authentication and API coverage differ",
+      "validation": "Verify exact module version and connection in isolated tenant"
+    },
+    {
+      "name": "Get-WmiObject",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "Invoke-WmiMethod",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "Get-CimInstance",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "Get-CimClass",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "Invoke-CimMethod",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "New-CimSession",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "Remove-CimSession",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Windows management endpoint or Linux-native management API",
+      "dependency": "Windows lab or Linux distribution tools",
+      "risk": "No assumed native CIM/WMI equivalence",
+      "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+    },
+    {
+      "name": "Get-EventLog",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "journalctl or remote Windows event log endpoint",
+      "dependency": "systemd journal or Windows host",
+      "risk": "Event schemas and permissions differ",
+      "validation": "Verify distribution, filters, timestamps and access"
+    },
+    {
+      "name": "Get-WinEvent",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "journalctl or remote Windows event log endpoint",
+      "dependency": "systemd journal or Windows host",
+      "risk": "Event schemas and permissions differ",
+      "validation": "Verify distribution, filters, timestamps and access"
+    },
+    {
+      "name": "Register-ScheduledJob",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemd timers/services or cron + pwsh",
+      "dependency": "Distribution scheduler",
+      "risk": "Identity, schedules, persistence and history differ",
+      "validation": "Validate scheduling, exit code, output and cleanup"
+    },
+    {
+      "name": "Get-ScheduledJob",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemd timers/services or cron + pwsh",
+      "dependency": "Distribution scheduler",
+      "risk": "Identity, schedules, persistence and history differ",
+      "validation": "Validate scheduling, exit code, output and cleanup"
+    },
+    {
+      "name": "New-JobTrigger",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemd timers/services or cron + pwsh",
+      "dependency": "Distribution scheduler",
+      "risk": "Identity, schedules, persistence and history differ",
+      "validation": "Validate scheduling, exit code, output and cleanup"
+    },
+    {
+      "name": "New-ScheduledJobOption",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemd timers/services or cron + pwsh",
+      "dependency": "Distribution scheduler",
+      "risk": "Identity, schedules, persistence and history differ",
+      "validation": "Validate scheduling, exit code, output and cleanup"
+    },
+    {
+      "name": "Get-Service",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemctl on systemd distributions",
+      "dependency": "systemd",
+      "risk": "Service model and privilege requirements differ",
+      "validation": "Verify service state on disposable Linux host"
+    },
+    {
+      "name": "Set-Service",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemctl on systemd distributions",
+      "dependency": "systemd",
+      "risk": "Service model and privilege requirements differ",
+      "validation": "Verify service state on disposable Linux host"
+    },
+    {
+      "name": "Start-Service",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemctl on systemd distributions",
+      "dependency": "systemd",
+      "risk": "Service model and privilege requirements differ",
+      "validation": "Verify service state on disposable Linux host"
+    },
+    {
+      "name": "Stop-Service",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemctl on systemd distributions",
+      "dependency": "systemd",
+      "risk": "Service model and privilege requirements differ",
+      "validation": "Verify service state on disposable Linux host"
+    },
+    {
+      "name": "Restart-Service",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "systemctl on systemd distributions",
+      "dependency": "systemd",
+      "risk": "Service model and privilege requirements differ",
+      "validation": "Verify service state on disposable Linux host"
+    },
+    {
+      "name": "Set-ExecutionPolicy",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Document Linux execution model and file permissions",
+      "dependency": "Linux filesystem and shell",
+      "risk": "Windows execution policy has no equivalent enforcement on Linux",
+      "validation": "Verify permissions and script trust policy; do not weaken controls"
+    },
+    {
+      "name": "Enable-PSRemoting",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Configure PowerShell SSH remoting endpoint",
+      "dependency": "OpenSSH",
+      "risk": "SSH endpoint and authentication differ from Windows WSMan",
+      "validation": "Verify endpoint, identity, host key and session cleanup"
+    },
+    {
+      "name": "Get-ADUser",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Remote approved Windows AD management endpoint",
+      "dependency": "ActiveDirectory on Windows",
+      "risk": "AD DS is not interchangeable with Entra ID",
+      "validation": "Verify delegated permissions and isolated OU"
+    },
+    {
+      "name": "Set-ADUser",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Remote approved Windows AD management endpoint",
+      "dependency": "ActiveDirectory on Windows",
+      "risk": "AD DS is not interchangeable with Entra ID",
+      "validation": "Verify delegated permissions and isolated OU"
+    },
+    {
+      "name": "New-ADUser",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Remote approved Windows AD management endpoint",
+      "dependency": "ActiveDirectory on Windows",
+      "risk": "AD DS is not interchangeable with Entra ID",
+      "validation": "Verify delegated permissions and isolated OU"
+    },
+    {
+      "name": "Get-ADComputer",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Remote approved Windows AD management endpoint",
+      "dependency": "ActiveDirectory on Windows",
+      "risk": "AD DS is not interchangeable with Entra ID",
+      "validation": "Verify delegated permissions and isolated OU"
+    },
+    {
+      "name": "Get-NetFirewallRule",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "PLATFORM_REDESIGN",
+      "replacement": "Distribution-specific firewall inspection",
+      "dependency": "nftables or firewalld where applicable",
+      "risk": "Rule semantics and privileges differ",
+      "validation": "Compare read-only firewall inventory"
+    },
+    {
+      "name": "Connect-SPOService",
+      "platform": "PS76_LINUX",
+      "priority": "P2",
+      "strategy": "DEPENDENCY_REVIEW",
+      "replacement": "Remote Windows SPO administration or task-specific supported API",
+      "dependency": "Tenant and selected API",
+      "risk": "API coverage and auth are not equivalent",
+      "validation": "Verify supported operation and least privilege"
+    }
+  ]
+}

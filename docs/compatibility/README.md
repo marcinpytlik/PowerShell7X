@@ -13,3 +13,5 @@ Runtime NOT_TESTED.
 - [01C.2b — Command Classification](COMMAND-CLASSIFICATION.md)
 
 - [01C.2c — Platform Compatibility Matrix](PLATFORM-COMPATIBILITY-MATRIX.md)
+
+- [01C.2d — Replacement & Modernization Catalog](REPLACEMENT-CATALOG.md)
