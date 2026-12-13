@@ -1,3 +1,5 @@
 # Macierz kompatybilności
 
-Phase 01: host, OS, moduł, wersja, polecenie, wynik i dowód. Status domyślny: NOT TESTED.
+[01C.1 — Command Inventory](COMMAND-INVENTORY.md) · [Akceptacja](../acceptance/PHASE-01C1.md)
+
+Wyniki wykonania pozostają NOT_TESTED do 01C.4.

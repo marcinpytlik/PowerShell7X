@@ -3,7 +3,7 @@
 | Etap | Wynik | Status |
 |---|---|---|
 | 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | VERIFIED |
-| 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | IMPLEMENTED |
+| 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | VERIFIED |
 | 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | PLANNED |
 | 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
 | 01E | Audyt Az i Microsoft 365 | PLANNED |
@@ -12,3 +12,10 @@
 | 01H | Regresja, raport końcowy, PR i akceptacja | PLANNED |
 
 Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersji baseline i jawnego porównania. Wszystkie wyniki zgodności startują jako NOT TESTED.
+
+## Phase 01C
+
+- 01C.1 Command inventory — IMPLEMENTED, lokalny test NOT RUN.
+- 01C.2 Compatibility matrix — PLANNED.
+- 01C.3 Probe — PLANNED.
+- 01C.4 Runtime evidence — PLANNED.

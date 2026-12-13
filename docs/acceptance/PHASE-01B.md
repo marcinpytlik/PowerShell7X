@@ -1,8 +1,17 @@
 # Phase 01B — Acceptance
 
-- B01: 12 par, 24 referencje do przypiętej inwentaryzacji — IMPLEMENTED.
-- B02: obserwacje statyczne i priorytety — IMPLEMENTED.
-- B03: lokalna walidacja referencji — NOT RUN.
-- B04: regresja 00/01A — NOT RUN dla nowego commitu.
+- B01: 12 par i 24 referencje — PASS, walidacja lokalna.
+- B02: obserwacje statyczne i priorytety — IMPLEMENTED, przegląd treści.
+- B03: lokalna walidacja referencji — PASS.
+- B04: regresja 00/01A — PASS wraz z niezależnym Git.
 
-Uruchom `pwsh -NoProfile -File ./scripts/Test-Phase01B.ps1`. Nie jest to dowód kompatybilności runtime. Szczegółowa macierz poleceń, analiza Allfiles i testy środowiskowe pozostają otwarte.
+Dowód właściciela, 2026-12-13, commit 7d92a6d:
+```text
+PHASE 00 PASS — 22 required files, PowerShell syntax, README links.
+A05 independent Git comparison PASS
+PHASE 01A PASS — 101 files, 11 modules, 12 labs, 12 answer keys.
+PHASE 01B PASS — 24 references, 12 pairs; runtime NOT_TESTED.
+ExitCode: 0
+```
+
+Status: VERIFIED w zakresie statycznym. Nie jest to dowód zgodności runtime.
