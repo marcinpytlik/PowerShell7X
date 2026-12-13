@@ -1,5 +1,7 @@
 # Macierz kompatybilności
 
-[01C.1 — Command Inventory](COMMAND-INVENTORY.md) · [Akceptacja](../acceptance/PHASE-01C1.md)
+- [01C.1 — Command Inventory](COMMAND-INVENTORY.md)
+- [01C.1a — Normalization](NORMALIZATION.md)
+- [Akceptacja 01C.1a](../acceptance/PHASE-01C1A.md)
 
-Wyniki wykonania pozostają NOT_TESTED do 01C.4.
+Runtime NOT_TESTED.
