@@ -19,3 +19,5 @@ Runtime NOT_TESTED.
 - [01C.3a — Probe Architecture](PROBE-ARCHITECTURE.md)
 
 - [01C.3b — Command Discovery](COMMAND-DISCOVERY.md)
+
+- [01C.3c — Module Inventory](MODULE-INVENTORY.md)
