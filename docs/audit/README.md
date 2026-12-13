@@ -7,3 +7,7 @@
 - [Akceptacja 01A](../acceptance/PHASE-01A.md)
 
 W kolejnych etapach odczytujemy pliki z przypiętego commitu, nie z ruchomego master.
+
+- [Audyt 01B](LAB-CONTENT-AUDIT.md)
+- [JSON](lab-content-audit.json)
+- [Akceptacja 01B](../acceptance/PHASE-01B.md)

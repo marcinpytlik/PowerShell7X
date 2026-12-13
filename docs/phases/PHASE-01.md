@@ -2,8 +2,8 @@
 
 | Etap | Wynik | Status |
 |---|---|---|
-| 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | IMPLEMENTED |
-| 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | PLANNED |
+| 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | VERIFIED |
+| 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | IMPLEMENTED |
 | 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | PLANNED |
 | 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
 | 01E | Audyt Az i Microsoft 365 | PLANNED |
