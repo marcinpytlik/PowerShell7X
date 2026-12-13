@@ -9,3 +9,5 @@ Runtime NOT_TESTED.
 - [01C.1b — Encoding-safe reader](ENCODING-SAFE-GIT-READER.md)
 
 - [01C.2a — Unique Command Catalog](UNIQUE-COMMAND-CATALOG.md)
+
+- [01C.2b — Command Classification](COMMAND-CLASSIFICATION.md)

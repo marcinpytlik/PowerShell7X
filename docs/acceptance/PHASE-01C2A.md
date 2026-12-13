@@ -1,3 +1,3 @@
 # Phase 01C.2a — Acceptance
 
-Implementation complete; local tests NOT RUN. Expected 1183 source groups for the accepted V2 baseline; unique name count to be measured locally. Criteria: complete non-excluded group coverage, unique case-insensitive keys, original names and references retained, review-only candidates retained, confidence counters, deterministic reports and input preservation. Runtime NOT_TESTED.
+VERIFIED locally on d68547b, 2026-12-13. 229 unique names, 1183 groups, 179 candidate names, 50 review-only names; deterministic output, exit 0. Full regression Phase 00, 01A (independent Git), 01B, 01C.1, 01C.1a, 01C.1b PASS. Runtime NOT_TESTED.
