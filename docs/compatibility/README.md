@@ -17,3 +17,5 @@ Runtime NOT_TESTED.
 - [01C.2d — Replacement & Modernization Catalog](REPLACEMENT-CATALOG.md)
 
 - [01C.3a — Probe Architecture](PROBE-ARCHITECTURE.md)
+
+- [01C.3b — Command Discovery](COMMAND-DISCOVERY.md)

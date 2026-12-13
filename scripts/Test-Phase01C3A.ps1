@@ -47,4 +47,4 @@ $f.records[0].discovery='FOUND_AVAILABLE_METADATA'
 $f.records[0].matches=@([pscustomobject]@{name=$f.records[0].effectiveName;commandType='Cmdlet';moduleName='Synthetic.Module';moduleVersion='1.0';moduleLoaded=$false;resolvedName=$null;source='MODULE_EXPORT_METADATA'})
 if (-not (Assert-ProbeEvidence -Report $f -Matrix $m -MatrixSha256 $hash -Contract $p -AllowSynthetic)) { throw 'Metadata fixture failed' }
 Write-Host 'Available metadata fixture PASS'
-Write-Host 'PHASE 01C.3a PASS — 3 synthetic profiles, 9 negative cases, metadata fixture; runtime NOT_TESTED.'
+Write-Host 'PHASE 01C.3a PASS - 3 synthetic profiles, 9 negative cases, metadata fixture; runtime NOT_TESTED.'
