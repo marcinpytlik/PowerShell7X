@@ -38,7 +38,8 @@ $items = @(foreach ($row in $issues) {
         groupCount=$row.groupCount; securityFlags=@($row.securityFlags); references=@($entry.references)
         status='PROPOSED'; runtime='NOT_TESTED'
     }
-} | Sort-Object priority,platform,key)
+})
+$items = @($items | Sort-Object priority,platform,key)
 $unknown = @($a.matrix | Where-Object expectedAvailability -CEQ 'UNKNOWN')
 $dependencies = @($a.matrix | Where-Object expectedAvailability -In @('MODULE_REQUIRED','EXTERNAL_DEPENDENCY','LAB_SCRIPT'))
 $covered = [Collections.Generic.HashSet[int]]::new()
