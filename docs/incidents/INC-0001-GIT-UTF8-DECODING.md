@@ -4,3 +4,6 @@
 
 ## Mixed encoding follow-up
 Commit 36c375c correctly rejected two non-UTF-8 blobs. Local audit 95 text files: 93 valid UTF-8, 2 invalid. Both verified with CP1252 strict round-trip and zero AST errors (328 and 751 bytes). Explicit SHA/path/size exceptions added; no generic fallback. Incident remains open pending regression.
+
+## Closure — RESOLVED
+Local test on b1e7eaa: CP437, CP852, CP65001 identical reports, 2350 candidates, 1183 normalized groups, one documentation placeholder; invalid UTF-8 and changed SHA rejected. Phase 01C.1b PASS. Encoding incident closed; runtime compatibility not tested.

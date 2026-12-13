@@ -1,0 +1,5 @@
+# Phase 01C.2a — Unique Command Catalog
+
+Input: normalized-inventory.json from Phase 01C.1b. Output: artifacts/phase-01c2a/unique-command-catalog.json. Group by case-insensitive canonical name (invariant lower-case key); module-qualified names remain distinct to avoid conflating implementations. Alias normalization is inherited, not verified on hosts. Preserve all non-excluded groups including REVIEW_REQUIRED, raw indices, original names, module hints, source module, path, line and SHA. Counts refer to source-line groups, not execution frequency. Names are candidates, not verified commands. No Get-Command, module import of upstream dependencies or execution of upstream code. Classification NOT_CLASSIFIED, runtime NOT_TESTED.
+
+Run New-UniqueCommandCatalog.ps1 followed by Test-Phase01C2A.ps1. Validator checks one-to-one group coverage, keys, confidence counts, source trace, known names, input hash and deterministic output. Reports remain local. Next: classify names, then establish platform matrix and replacement catalog.
