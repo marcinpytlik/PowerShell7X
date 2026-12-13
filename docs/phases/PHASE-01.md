@@ -27,7 +27,8 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.3a Probe architecture & evidence schema — VERIFIED (PS 5.1 and 7.6).
 - 01C.3b Discovery engine — VERIFIED (376 observed records).
 - 01C.3c Module inventory — VERIFIED (142 fewer not-found records).
-- 01C.3d Alias resolution — IMPLEMENTED, local tests NOT RUN; collision coverage and precedence pending.
+- 01C.3d Alias resolution — VERIFIED (both Windows engines).
+- 01C.3d.1 Collision & resolution hardening — IMPLEMENTED, local tests NOT RUN; precedence deferred.
 - 01C.3e Windows PowerShell 5.1 — PLANNED.
 - 01C.3f PowerShell 7.6 Windows — PLANNED.
 - 01C.3g PowerShell 7.6 Linux — PLANNED.

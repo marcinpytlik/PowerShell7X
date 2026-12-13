@@ -1,3 +1,3 @@
 # Phase 01C.3d — Acceptance
 
-IMPLEMENTED; local tests NOT RUN. Expected 188 resolution records per Windows engine, alias fixtures and depth guard, original alias target checks, duplicate key rejection, matrix integrity. Collision classifications are preliminary; targeted collision tests and precedence evaluation remain outstanding. Execution NOT_TESTED.
+VERIFIED locally on 7ec1aaf, 2026-12-13. Both Windows engines passed alias fixtures, depth guard, original alias target checks, duplicate rejection and matrix integrity; 188 resolution records each. Earlier regression PASS. Collision hardening remains separate. Execution NOT_TESTED; precedence NOT_EVALUATED.
