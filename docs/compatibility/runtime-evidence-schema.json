@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "mode": "RUNTIME_SCENARIO_EVIDENCE",
+  "profiles": [
+    "WINPS51",
+    "PS76_WINDOWS",
+    "PS76_LINUX"
+  ],
+  "evidenceKinds": [
+    "SYNTHETIC",
+    "OBSERVED"
+  ],
+  "stages": [
+    "IMPORT",
+    "EXECUTION",
+    "SEMANTICS"
+  ],
+  "statuses": [
+    "NOT_TESTED",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "SKIPPED",
+    "TIMEOUT"
+  ],
+  "requiredReportFields": [
+    "schemaVersion",
+    "mode",
+    "evidenceKind",
+    "runId",
+    "profileId",
+    "upstreamCommit",
+    "matrixSha256",
+    "acceptanceManifestSha256",
+    "scenarioRegistrySha256",
+    "records"
+  ],
+  "requiredRecordFields": [
+    "scenarioId",
+    "key",
+    "stage",
+    "status",
+    "reason",
+    "durationMs",
+    "assertions"
+  ],
+  "requiredAssertionFields": [
+    "id",
+    "status"
+  ],
+  "assertionStatuses": [
+    "PASS",
+    "FAIL"
+  ]
+}

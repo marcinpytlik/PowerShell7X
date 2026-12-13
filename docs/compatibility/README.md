@@ -33,3 +33,5 @@ Runtime NOT_TESTED.
 - [01C.3h — Evidence Reconciliation](EVIDENCE-RECONCILIATION.md)
 
 - [01C.3i — Final Evidence Audit](FINAL-EVIDENCE-AUDIT.md)
+
+- [01C.4 — Runtime Architecture](RUNTIME-ARCHITECTURE.md)

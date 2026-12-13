@@ -34,4 +34,6 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.3g PowerShell 7.6 Linux — VERIFIED (three profiles, shared baseline).
 - 01C.3h Reconciliation — VERIFIED (564 cells, deterministic outputs).
 - 01C.3i Acceptance — VERIFIED (564 cells, 13 negative cases, five hashes).
-- 01C.4 Runtime evidence — PLANNED.
+- 01C.4 Runtime evidence — IN PROGRESS.
+- 01C.4a Runtime architecture & evidence schema — IMPLEMENTED, local tests NOT RUN.
+- 01C.4b–l Safety classification through runtime acceptance — PLANNED.
