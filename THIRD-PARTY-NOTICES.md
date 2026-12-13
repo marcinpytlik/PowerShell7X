@@ -6,4 +6,4 @@ Punkt odniesienia: [MicrosoftLearning/AZ-040T00-Automating-Administration-with-P
 
 Materiały MOC, logotypy i inne treści spoza repozytorium mają własne warunki; nie są automatycznie objęte MIT. Projekt nie jest sponsorowany ani zatwierdzony przez Microsoft.
 
-Licencja autorskiej części PowerShell7X pozostaje do decyzji właściciela. Publiczna widoczność nie jest zgodą na dowolną redystrybucję.
+Autorska część PowerShell7X jest dostępna na licencji [MIT](LICENSE). Materiały osób trzecich zachowują własne warunki i informacje o prawach autorskich.
