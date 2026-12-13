@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "mode": "DISCOVERY_ONLY",
+  "profiles": [
+    {
+      "id": "WINPS51",
+      "edition": "Desktop",
+      "versionPrefix": "5.1",
+      "os": "Windows"
+    },
+    {
+      "id": "PS76_WINDOWS",
+      "edition": "Core",
+      "versionPrefix": "7.6",
+      "os": "Windows"
+    },
+    {
+      "id": "PS76_LINUX",
+      "edition": "Core",
+      "versionPrefix": "7.6",
+      "os": "Linux"
+    }
+  ],
+  "discoveryStatuses": [
+    "FOUND_LOADED",
+    "FOUND_AVAILABLE_METADATA",
+    "NOT_FOUND_IN_SCOPE",
+    "AMBIGUOUS",
+    "SKIPPED",
+    "ERROR"
+  ],
+  "commandTypes": [
+    "Alias",
+    "Function",
+    "Filter",
+    "Cmdlet",
+    "Application",
+    "ExternalScript",
+    "Script",
+    "Configuration"
+  ],
+  "evidenceSources": [
+    "SESSION_COMMAND_TABLE",
+    "MODULE_EXPORT_METADATA",
+    "APPLICATION_PATH",
+    "NONE"
+  ],
+  "executionStatuses": [
+    "NOT_TESTED"
+  ],
+  "requiredReportFields": [
+    "schemaVersion",
+    "mode",
+    "evidenceKind",
+    "runId",
+    "capturedUtc",
+    "upstreamCommit",
+    "matrixSha256",
+    "profileId",
+    "host",
+    "records"
+  ],
+  "requiredHostFields": [
+    "psVersion",
+    "psEdition",
+    "os",
+    "osVersion",
+    "architecture",
+    "moduleAutoLoading",
+    "scope"
+  ],
+  "requiredRecordFields": [
+    "key",
+    "effectiveName",
+    "discovery",
+    "execution",
+    "matches",
+    "reason"
+  ],
+  "requiredMatchFields": [
+    "name",
+    "commandType",
+    "moduleName",
+    "moduleVersion",
+    "moduleLoaded",
+    "resolvedName",
+    "source"
+  ]
+}

@@ -23,6 +23,14 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.2a Unique command catalog — VERIFIED (229 names, 1183 groups).
 - 01C.2b Command classification — VERIFIED (188 candidates, 41 context review).
 - 01C.2c Platform matrix — VERIFIED (564 cells, 369 unknown).
-- 01C.2d Replacement catalog — IMPLEMENTED, local tests NOT RUN.
-- 01C.3 Probe — PLANNED.
+- 01C.2d Replacement catalog — VERIFIED (33 proposals).
+- 01C.3a Probe architecture & evidence schema — IMPLEMENTED, local tests NOT RUN.
+- 01C.3b Discovery engine — PLANNED.
+- 01C.3c Module inventory — PLANNED.
+- 01C.3d Alias resolution — PLANNED.
+- 01C.3e Windows PowerShell 5.1 — PLANNED.
+- 01C.3f PowerShell 7.6 Windows — PLANNED.
+- 01C.3g PowerShell 7.6 Linux — PLANNED.
+- 01C.3h Reconciliation — PLANNED.
+- 01C.3i Acceptance — PLANNED.
 - 01C.4 Runtime evidence — PLANNED.
