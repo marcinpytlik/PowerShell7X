@@ -4,7 +4,7 @@ param([Parameter(Mandatory)][string]$UpstreamPath,[string]$InputPath)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $InputPath) { $InputPath = Join-Path $root 'artifacts/phase-01c1/command-inventory.json' }
+if (-not $InputPath) { $InputPath = Join-Path $root 'artifacts/phase-01c1b/command-inventory.json' }
 $raw = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json
 $before = (Get-FileHash -LiteralPath $InputPath).Hash
 $temp = Join-Path ([IO.Path]::GetTempPath()) ("PowerShell7X-" + [guid]::NewGuid())
@@ -39,7 +39,7 @@ try {
     foreach ($source in $raw.coverage) {
         $errors = @($d.diagnostics | Where-Object path -CEQ $source.path)
         if ($errors.Count -ne $source.parserErrors) { throw "Parser count mismatch: $($source.path)" }
-        foreach ($e in $errors) { if ($e.blobSha -cne $source.blobSha -or $e.line -lt 1 -or $e.column -lt 1 -or $e.classification -cne 'REVIEW_REQUIRED') { throw 'Diagnostic trace mismatch' } }
+        foreach ($e in $errors) { if ($e.blobSha -cne $source.blobSha -or $e.line -lt 1 -or $e.column -lt 1 -or $e.classification -cnotin @('REVIEW_REQUIRED','DOCUMENTATION_PLACEHOLDER')) { throw 'Diagnostic trace mismatch' } }
     }
     Write-Host "PHASE 01C.1a PASS — $($n.records.Count) raw records preserved, $($n.groups.Count) groups, $($d.diagnostics.Count) parser diagnostics; runtime NOT_TESTED."
 } finally {

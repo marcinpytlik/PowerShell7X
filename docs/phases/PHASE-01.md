@@ -16,7 +16,8 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 ## Phase 01C
 
 - 01C.1 Command inventory — VERIFIED.
-- 01C.1a Normalization & Quality Gate — IMPLEMENTED, lokalny test NOT RUN.
+- 01C.1a Normalization & Quality Gate — VERIFIED (historical CP437).
+- 01C.1b Encoding-safe reader — IMPLEMENTED, local tests NOT RUN.
 - 01C.2 Compatibility matrix — PLANNED.
 - 01C.3 Probe — PLANNED.
 - 01C.4 Runtime evidence — PLANNED.

@@ -4,7 +4,11 @@ param([Parameter(Mandatory)][string]$UpstreamPath, [string]$OutputPath)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $OutputPath) { $OutputPath = Join-Path $root 'artifacts/phase-01c1/command-inventory.json' }
+Import-Module (Join-Path $PSScriptRoot 'Private/FileSystemPath.psm1') -ErrorAction Stop
+Import-Module (Join-Path $PSScriptRoot 'Private/GitBlobReader.psm1') -ErrorAction Stop
+if (-not $OutputPath) { $OutputPath = Join-Path $root 'artifacts/phase-01c1b/command-inventory.json' }
+$OutputPath = Resolve-InventoryPath $OutputPath
+$UpstreamPath = Resolve-InventoryPath $UpstreamPath
 $m = Get-Content -LiteralPath (Join-Path $root 'docs/audit/upstream-inventory.json') -Raw | ConvertFrom-Json
 $tree = git -C $UpstreamPath rev-parse "$($m.upstream.commit)^{tree}"
 if ($LASTEXITCODE -ne 0 -or $tree -cne $m.upstream.tree) { throw 'Upstream baseline mismatch' }
@@ -24,7 +28,7 @@ $coverage = [System.Collections.Generic.List[object]]::new()
 function Add-Hit([string]$Name,[string]$Method,[int]$Line,$Source) {
     if ([string]::IsNullOrWhiteSpace($Name)) { return }
     # Keep identifiers only, never paths, arbitrary strings or arguments.
-    if ($Name -notmatch '^(?:[\w.-]+\\)?[\w][\w.-]*$') { return }
+    if ($Name -notin @('?','%') -and $Name -notmatch '^(?:[\w.-]+\\)?[\w][\w.-]*$') { return }
     $parts = $Name -split '\\', 2
     $hint = $null
     $hintSource = 'UNKNOWN'
@@ -50,8 +54,8 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
     $before = $hits.Count
     $mode = 'DATA'
     if ($source.path -match '\.(md|txt|ps1)$') {
-        $lines = @(git -C $UpstreamPath cat-file blob $hash)
-        if ($LASTEXITCODE -ne 0) { throw "Cannot read: $($source.path)" }
+        $text = Read-GitBlobUtf8 -RepositoryPath $UpstreamPath -BlobSha $hash
+        $lines = @($text -split '\r\n|\n|\r')
         $mode = 'TEXT'
         for ($i=0; $i -lt $lines.Count; $i++) {
             foreach ($match in [regex]::Matches($lines[$i], '(?i)\b[A-Z][A-Z0-9]*-[A-Z][A-Z0-9]+\b')) {
@@ -77,7 +81,7 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
     $coverage.Add([pscustomobject]@{path=$source.path;blobSha=$hash;mode=$mode;hits=$hits.Count-$before;parserErrors=$c.errors;dynamicCalls=$c.dynamic})
 }
 $unique = @($hits | Sort-Object -Property path,line,method,name -Unique)
-$result = [ordered]@{schemaVersion=1;upstreamCommit=$m.upstream.commit;coverage=@($coverage.ToArray());occurrences=$unique}
+$result = [ordered]@{schemaVersion=1;reader='STRICT_UTF8_V1';upstreamCommit=$m.upstream.commit;coverage=@($coverage.ToArray());occurrences=$unique}
 $directory = Split-Path -Parent ([IO.Path]::GetFullPath($OutputPath))
 $null = New-Item -ItemType Directory -Path $directory -Force
 $result | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $OutputPath -Encoding utf8

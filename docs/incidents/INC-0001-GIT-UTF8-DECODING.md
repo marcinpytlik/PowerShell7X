@@ -1,0 +1,3 @@
+# INC-0001 — Git UTF-8 decoding
+
+2026-12-13, Windows PowerShell host pwsh 7.6.11, console CP437, OutputEncoding UTF-8. Historical scan: 2358 candidates, 13 diagnostics in six files. Controlled A/B with absolute output paths: CP437 13, UTF-8 1; only M09 answer key line 156 column 31 RedirectionNotSupported remains (documentation placeholder). 12 diagnostics were decoding-induced. First A/B attempt failed because relative output directory creation used .NET working directory, whereas Set-Content used PowerShell location; counts from missing JSON were invalid. Correction: common process byte reader, strict UTF-8 and provider-resolved paths. Local regression pending. Historical reports remain in phase-01c1 and phase-01c1a; new outputs use phase-01c1b.

@@ -4,9 +4,12 @@ param([string]$InputPath,[string]$OutputPath)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $InputPath) { $InputPath = Join-Path $root 'artifacts/phase-01c1/command-inventory.json' }
-if (-not $OutputPath) { $OutputPath = Join-Path $root 'artifacts/phase-01c1a/normalized-inventory.json' }
-if ([IO.Path]::GetFullPath($InputPath) -ieq [IO.Path]::GetFullPath($OutputPath)) { throw 'Refusing to overwrite raw inventory' }
+Import-Module (Join-Path $PSScriptRoot 'Private/FileSystemPath.psm1') -ErrorAction Stop
+if (-not $InputPath) { $InputPath = Join-Path $root 'artifacts/phase-01c1b/command-inventory.json' }
+if (-not $OutputPath) { $OutputPath = Join-Path $root 'artifacts/phase-01c1b/normalized-inventory.json' }
+$InputPath = Resolve-InventoryPath $InputPath
+$OutputPath = Resolve-InventoryPath $OutputPath
+if ($InputPath -ieq $OutputPath) { throw 'Refusing to overwrite raw inventory' }
 $raw = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json
 $aliasMap = @{
     where='Where-Object'; select='Select-Object'; sort='Sort-Object'; gci='Get-ChildItem'

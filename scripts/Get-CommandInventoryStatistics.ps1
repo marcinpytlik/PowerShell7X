@@ -2,8 +2,8 @@
 [CmdletBinding()]
 param([string]$NormalizedPath,[string]$DiagnosticsPath)
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $NormalizedPath) { $NormalizedPath = Join-Path $root 'artifacts/phase-01c1a/normalized-inventory.json' }
-if (-not $DiagnosticsPath) { $DiagnosticsPath = Join-Path $root 'artifacts/phase-01c1a/parser-diagnostics.json' }
+if (-not $NormalizedPath) { $NormalizedPath = Join-Path $root 'artifacts/phase-01c1b/normalized-inventory.json' }
+if (-not $DiagnosticsPath) { $DiagnosticsPath = Join-Path $root 'artifacts/phase-01c1b/parser-diagnostics.json' }
 $n = Get-Content -LiteralPath $NormalizedPath -Raw -ErrorAction Stop | ConvertFrom-Json
 $d = Get-Content -LiteralPath $DiagnosticsPath -Raw -ErrorAction Stop | ConvertFrom-Json
 $n.statistics | Format-List

@@ -4,7 +4,11 @@ param([Parameter(Mandatory)][string]$UpstreamPath, [string]$OutputPath)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $OutputPath) { $OutputPath = Join-Path $root 'artifacts/phase-01c1a/parser-diagnostics.json' }
+Import-Module (Join-Path $PSScriptRoot 'Private/FileSystemPath.psm1') -ErrorAction Stop
+Import-Module (Join-Path $PSScriptRoot 'Private/GitBlobReader.psm1') -ErrorAction Stop
+if (-not $OutputPath) { $OutputPath = Join-Path $root 'artifacts/phase-01c1b/parser-diagnostics.json' }
+$OutputPath = Resolve-InventoryPath $OutputPath
+$UpstreamPath = Resolve-InventoryPath $UpstreamPath
 $m = Get-Content -LiteralPath (Join-Path $root 'docs/audit/upstream-inventory.json') -Raw | ConvertFrom-Json
 $tree = git -C $UpstreamPath rev-parse "$($m.upstream.commit)^{tree}"
 if ($LASTEXITCODE -ne 0 -or $tree -cne $m.upstream.tree) { throw 'Upstream baseline mismatch' }
@@ -18,7 +22,7 @@ function Read-Ast([string]$Text,[int]$Offset,$Source) {
             line=$Offset+$e.Extent.StartLineNumber; column=$e.Extent.StartColumnNumber
             endLine=$Offset+$e.Extent.EndLineNumber; endColumn=$e.Extent.EndColumnNumber
             errorId=$e.ErrorId; incompleteInput=$e.IncompleteInput
-            classification='REVIEW_REQUIRED'
+            classification=if ($Source.path -ceq 'Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md' -and ($Offset+$e.Extent.StartLineNumber) -eq 156 -and $e.ErrorId -ceq 'RedirectionNotSupported') {'DOCUMENTATION_PLACEHOLDER'} else {'REVIEW_REQUIRED'}
         })
     }
 }
@@ -26,8 +30,8 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
     if ($source.path -notmatch '\.(md|txt|ps1)$') { continue }
     $hash = git -C $UpstreamPath rev-parse "$($m.upstream.commit):$($source.path)"
     if ($LASTEXITCODE -ne 0 -or $hash -cne $source.blobSha) { throw "Blob mismatch: $($source.path)" }
-    $lines = @(git -C $UpstreamPath cat-file blob $hash)
-    if ($LASTEXITCODE -ne 0) { throw "Cannot read: $($source.path)" }
+    $text = Read-GitBlobUtf8 -RepositoryPath $UpstreamPath -BlobSha $hash
+    $lines = @($text -split '\r\n|\n|\r')
     if ($source.path -match '\.md$') {
         $inside = $false; $selected = $false; $offset = 0
         $buffer = [System.Collections.Generic.List[string]]::new()
@@ -44,7 +48,7 @@ foreach ($source in $m.files | Where-Object kind -In @('lab','answer-key','demo-
         if ($inside -and $selected) { Read-Ast ($buffer -join "`n") $offset $source }
     } else { Read-Ast ($lines -join "`n") 0 $source }
 }
-$result = [ordered]@{schemaVersion=1;upstreamCommit=$m.upstream.commit;diagnostics=@($diagnostics.ToArray())}
+$result = [ordered]@{schemaVersion=1;reader='STRICT_UTF8_V1';upstreamCommit=$m.upstream.commit;diagnostics=@($diagnostics.ToArray())}
 $null = New-Item -ItemType Directory -Path (Split-Path -Parent ([IO.Path]::GetFullPath($OutputPath))) -Force
 $result | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $OutputPath -Encoding utf8
-Write-Host "PARSER DIAGNOSTICS — $($diagnostics.Count) errors; classification REVIEW_REQUIRED."
+Write-Host "PARSER DIAGNOSTICS — $($diagnostics.Count) errors; see classification per record."

@@ -5,3 +5,5 @@
 - [Akceptacja 01C.1a](../acceptance/PHASE-01C1A.md)
 
 Runtime NOT_TESTED.
+
+- [01C.1b — Encoding-safe reader](ENCODING-SAFE-GIT-READER.md)
