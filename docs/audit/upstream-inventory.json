@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "MicrosoftLearning/AZ-040T00-Automating-Administration-with-PowerShell",
+    "ref": "master",
+    "commit": "d0057f27222e9084e9555e1f184831627e023908",
+    "tree": "1b2ab7ecf416b10ebd6f20617b2503d5ab2e3f23",
+    "commitDate": "2026-08-27T17:39:52Z",
+    "retrievedDate": "2026-12-13",
+    "truncated": false
+  },
+  "counts": {
+    "blobs": 101,
+    "trees": 25,
+    "bytes": 272468,
+    "lab": 12,
+    "answer-key": 12,
+    "demo-asset": 54,
+    "lab-asset": 15,
+    "repository": 8
+  },
+  "modules": [
+    {
+      "module": "M01",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 4,
+      "lab-asset": 0
+    },
+    {
+      "module": "M02",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 3,
+      "lab-asset": 0
+    },
+    {
+      "module": "M03",
+      "lab": 2,
+      "answer-key": 2,
+      "demo-asset": 15,
+      "lab-asset": 0
+    },
+    {
+      "module": "M04",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 2,
+      "lab-asset": 0
+    },
+    {
+      "module": "M05",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 4,
+      "lab-asset": 0
+    },
+    {
+      "module": "M06",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 5,
+      "lab-asset": 1
+    },
+    {
+      "module": "M07",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 14,
+      "lab-asset": 7
+    },
+    {
+      "module": "M08",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 5,
+      "lab-asset": 7
+    },
+    {
+      "module": "M09",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 0,
+      "lab-asset": 0
+    },
+    {
+      "module": "M10",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 0,
+      "lab-asset": 0
+    },
+    {
+      "module": "M11",
+      "lab": 1,
+      "answer-key": 1,
+      "demo-asset": 2,
+      "lab-asset": 0
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/CONTRIBUTING.md",
+      "blobSha": "35b6033c219c325dc8795deeaba16a2b4fe90258",
+      "size": 2469,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE.md",
+      "blobSha": "4dd6247dace5e3d1d4f9ce30c8f3b986e996abba",
+      "size": 101,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "blobSha": "a593e5653fdb62a3ac00a71f76f081ae6fa80d92",
+      "size": 86,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": "Allfiles/Mod01/Democode/SearchCmdlets.ps1.txt",
+      "blobSha": "e92680f6f5bef5805e2e429fa4a312242a9a7d80",
+      "size": 208,
+      "module": "M01",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod01/Democode/UsingAboutFiles.ps1.txt",
+      "blobSha": "65e5ee3aad8ad34d957ac82949e40357be753c9e",
+      "size": 261,
+      "module": "M01",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod01/Democode/UsingAliases.ps1.txt",
+      "blobSha": "acf225a5e0d0dc967f5c04f71b8b22872b994220",
+      "size": 280,
+      "module": "M01",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod01/Democode/ViewingModules.ps1.txt",
+      "blobSha": "ef0be735a7616d1a9f0ccadeb81f05ba905f02fe",
+      "size": 280,
+      "module": "M01",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod02/Democode/CnfgNetSettings.ps1.txt",
+      "blobSha": "49c7876ee5fb75e9a5d245a32683499e7b8f334a",
+      "size": 674,
+      "module": "M02",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod02/Democode/MngADObjects.ps1.txt",
+      "blobSha": "174df20c9f9fc9cb7e38972649a10c9f66368c99",
+      "size": 561,
+      "module": "M02",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod02/Democode/MngUserGroups.ps1.txt",
+      "blobSha": "5d4dbad98080860576bebd382f93bf13bcf3c529",
+      "size": 588,
+      "module": "M02",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/AdvancedEnumeration.ps1.txt",
+      "blobSha": "d5ac64294e6c93080c134853b5be89bb234d28f9",
+      "size": 467,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/BasicEnumeration.ps1.txt",
+      "blobSha": "d8adc4b9988995089670cac2fa5e54af841b5e52",
+      "size": 246,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/ByPropertyName.ps1.txt",
+      "blobSha": "bbaa9ce920921c83770e3642c41d0068e222f39a",
+      "size": 362,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/ByValue.ps1.txt",
+      "blobSha": "a7226dbfdb675508ebb4892c53a74007ac5a9ad8",
+      "size": 260,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/ConvertingAndExporting.ps1.txt",
+      "blobSha": "01aea06781d6aa6283af358459fed5cf5c5cdcaa",
+      "size": 486,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/CreatingCalculatedProperties.ps1.txt",
+      "blobSha": "df7a6de6eee415d5cd70ec5dcd7941f6b3607871",
+      "size": 499,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/ExpandingProperties.ps1.txt",
+      "blobSha": "9315e9d34e33c15a9103efbae845b8234059fc5c",
+      "size": 794,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/Filtering.ps1.txt",
+      "blobSha": "8f1bf02ebcd605bf26fd4f1ae833ecb68b41eda5",
+      "size": 600,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/FormattingOutput.ps1.txt",
+      "blobSha": "26b5a1be676bfc84d017f5f84303798ccb220aab",
+      "size": 435,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/MeasuringObjects.ps1.txt",
+      "blobSha": "758618ef6276b83e0902db897f31ed701bec6db1",
+      "size": 288,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/Overridingpipeline.ps1.txt",
+      "blobSha": "2a8723677839e5741cb8b67eb5406d97a8312b76",
+      "size": 253,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/Parenthetical.ps1.txt",
+      "blobSha": "9d9a76821a93a177983d5d0876fe8eaff84e2c0d",
+      "size": 398,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/SelectingObjects.ps1.txt",
+      "blobSha": "73eb77f505c52e58dc3db905e67ea7b546a4d5a0",
+      "size": 574,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/SortingObjects.ps1.txt",
+      "blobSha": "0e8b50b4e50266f566304db62aa3c9946329d924",
+      "size": 693,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod03/Democode/ViewObjectMembers.ps1.txt",
+      "blobSha": "c054e5e83423813a45f9bcd7f6fda5011ea584cf",
+      "size": 328,
+      "module": "M03",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod04/Democode/FileSystem.ps1.txt",
+      "blobSha": "b2024681cd1315bf7396a0f0015d999609917fd7",
+      "size": 347,
+      "module": "M04",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod04/Democode/Registry.ps1.txt",
+      "blobSha": "a9a196ac57850def09731e1a9a788bac6c717d95",
+      "size": 345,
+      "module": "M04",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod05/Democode/Invoke.ps1.txt",
+      "blobSha": "2622d1b095a5e2abd635a19322c9c549c6735bf9",
+      "size": 334,
+      "module": "M05",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod05/Democode/Methods.ps1.txt",
+      "blobSha": "0cde3d53f482b1555c1d5ec622d0d060ec00ea7f",
+      "size": 736,
+      "module": "M05",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod05/Democode/Querying.ps1.txt",
+      "blobSha": "cdc1e78df538a55c4354c5127ab4965f349e9ba2",
+      "size": 487,
+      "module": "M05",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod05/Democode/Sessions.ps1.txt",
+      "blobSha": "a348e7b439cceade9e179c0c5707b056b7aba80e",
+      "size": 259,
+      "module": "M05",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod06/Democode/AZ-040_Mod06_Demo1.txt",
+      "blobSha": "d9d7c4ea0caff6c6e7816dac733907320b6ede0d",
+      "size": 1154,
+      "module": "M06",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod06/Democode/AZ-040_Mod06_Demo2.txt",
+      "blobSha": "0573e62d3eb3de591a60e387021290faa027fd5a",
+      "size": 709,
+      "module": "M06",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod06/Democode/AZ-040_Mod06_Demo3.txt",
+      "blobSha": "e2f0bf12264c0ef6cd03a582dd81939f94a56213",
+      "size": 360,
+      "module": "M06",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod06/Democode/AZ-040_Mod06_Demo4.txt",
+      "blobSha": "f032c3b57d8dd463727743d871922b6ec0f8a5dc",
+      "size": 594,
+      "module": "M06",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod06/Democode/AZ-040_Mod06_Demo5.txt",
+      "blobSha": "1154509d3968976e01387ca2bebadde9256b8b29",
+      "size": 658,
+      "module": "M06",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod06/Labfiles/AZ-040_Mod06_LAK.txt",
+      "blobSha": "6dbb8671fa89e0b177e872b2c74ffbc2bf51a185",
+      "size": 1399,
+      "module": "M06",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo1.txt",
+      "blobSha": "cba2b451687296678b38d98ca185ce641410ba30",
+      "size": 373,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo10.txt",
+      "blobSha": "0b913ec252eda59656822ef320da2d2499600e71",
+      "size": 551,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo3.txt",
+      "blobSha": "d19187d40b27f17cbb2a6619fd5bac1422b92689",
+      "size": 250,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo4.txt",
+      "blobSha": "faffc8d8daf78d6eee323c328bac6d04c53700f5",
+      "size": 328,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo5.txt",
+      "blobSha": "8258c7f3dd82c35c758a523ed2d9f383fb19482e",
+      "size": 383,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo6.txt",
+      "blobSha": "1850ea85a8e83103ed1a1de631e3affc731e370e",
+      "size": 607,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo7.txt",
+      "blobSha": "1207fdcc23d3692cd78ec76387385a9607d52851",
+      "size": 448,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo8.txt",
+      "blobSha": "d7f79eb1d42d7b55dbb9fc65bebfe26c7b167f9d",
+      "size": 164,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo9.txt",
+      "blobSha": "bdb0262aaef458f11698310a456bf127261b30e6",
+      "size": 196,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/HelloWorld.txt",
+      "blobSha": "73af1e4bbd6d493581ba6ce46d4648d59ae66c82",
+      "size": 26,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/Scope.txt",
+      "blobSha": "d70f4e1f58bd5be5c8533885ea1e09974286c8e1",
+      "size": 660,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/Users.xml",
+      "blobSha": "e861e54cb735dbc8139d636184e47b14209e2ddb",
+      "size": 1636,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/computers.txt",
+      "blobSha": "a05bf0bbe4fcd7d41087e15520d2e61330cbd004",
+      "size": 24,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Democode/users.csv",
+      "blobSha": "5326c11b01eda00a1d3a135cdad2df4c9082c023",
+      "size": 162,
+      "module": "M07",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/AZ-040_Mod07_Ex2_LAK.txt",
+      "blobSha": "d7284e04d8a1baa653df96ddf93be3669c72ea9b",
+      "size": 230,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/AZ-040_Mod07_Ex3_LAK.txt",
+      "blobSha": "bde44a08658db4b77f9a3ea09f2c3642b0b27d1c",
+      "size": 258,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/AZ-040_Mod07_Ex4_LAK.txt",
+      "blobSha": "930ed0f1ce74e62ebe63bce2eb08488f6fc547c2",
+      "size": 415,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/AZ-040_Mod07_Ex5_LAK.txt",
+      "blobSha": "5e631e6d63a1d58ea92d55801fa9ee2f47ba7502",
+      "size": 160,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/AZ-040_Mod07_Ex6_LAK.txt",
+      "blobSha": "8ed807a0826a34faff38d43b15475f8d33209d54",
+      "size": 430,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/HelloWorld.txt",
+      "blobSha": "73af1e4bbd6d493581ba6ce46d4648d59ae66c82",
+      "size": 26,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod07/Labfiles/users.csv",
+      "blobSha": "5326c11b01eda00a1d3a135cdad2df4c9082c023",
+      "size": 162,
+      "module": "M07",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/DemoCode/DisconnectedSessions.ps1.txt",
+      "blobSha": "2ab65d045d9497225e73d9c9b8e457c234b26a76",
+      "size": 393,
+      "module": "M08",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/DemoCode/EnablingAndUsingRemoting.ps1.txt",
+      "blobSha": "ee3385371117ef5986b13a02f2938a46419ecdf9",
+      "size": 548,
+      "module": "M08",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/DemoCode/ImplicitRemoting.ps1.txt",
+      "blobSha": "6376e66c30a7163ab0ebd6a31a5e4dbc0661755a",
+      "size": 608,
+      "module": "M08",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/DemoCode/SendingLocalVariablesToARemoteComputer.ps1.txt",
+      "blobSha": "f694153c1d51bec98971a106115eea7437ee7099",
+      "size": 318,
+      "module": "M08",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/DemoCode/UsingSessions.ps1.txt",
+      "blobSha": "f7d06b11ceb714bfee961bf536cc9bb8a68786c3",
+      "size": 519,
+      "module": "M08",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/ImplicitRemoting.ps1.txt",
+      "blobSha": "2808a564d9ed1f124e13236b5c4014dc3e06f60b",
+      "size": 562,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/LONCL1-CreateUser.ps1.txt",
+      "blobSha": "02d5f1380e11fc4790212e736185db4c7eb325d6",
+      "size": 433,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/LONDC1-RegisterSession.ps1.txt",
+      "blobSha": "cc5f9e5c09e357760d93cbb02a561f010691882c",
+      "size": 441,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/LONDC1-SessionConfig.ps1.txt",
+      "blobSha": "89b7e07d45e9038855f647c7ef077d66653c7787",
+      "size": 299,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/MultiComputer.ps1.txt",
+      "blobSha": "4f4ae6dad296055d4d890d7c31940adbe203cd28",
+      "size": 1171,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/OneToMany.ps1.txt",
+      "blobSha": "6e5a23937c7bfb1d068e7c7fe83044c4165cfdeb",
+      "size": 503,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/Using basic remoting.ps1.txt",
+      "blobSha": "f7be2ad650c3e5373c8e1b67ea3962dd325b4331",
+      "size": 751,
+      "module": "M08",
+      "kind": "lab-asset"
+    },
+    {
+      "path": "Allfiles/Mod11/Democode/Background.ps1.txt",
+      "blobSha": "357f2166939ca15cb10c34f9fc5d5530a7d249e5",
+      "size": 911,
+      "module": "M11",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Allfiles/Mod11/Democode/Scheduled.ps1.txt",
+      "blobSha": "26886bf787c10a531a917011d7efa0e677393061",
+      "size": 753,
+      "module": "M11",
+      "kind": "demo-asset"
+    },
+    {
+      "path": "Instructions/Labs/LAB_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+      "blobSha": "a5dd58cd4168d6074e06b7552ed1c3de4b97b864",
+      "size": 10174,
+      "module": "M01",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_02_Administering_local_systems_using_PowerShell.md",
+      "blobSha": "2c41bb57f9bd531fe67d5ad4d253edbcce30b6a9",
+      "size": 6774,
+      "module": "M02",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_03A_Working_with_Windows_PowerShell_Pipeline.md",
+      "blobSha": "4bb1476bd1632bb4137acd0c9f0b09d4a604293a",
+      "size": 9581,
+      "module": "M03",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_03B_Working_with_Windows_PowerShell_Pipeline.md",
+      "blobSha": "38810111f4d8cfe6ce1bdcdf137218e71fb0c74a",
+      "size": 5139,
+      "module": "M03",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_04_Using_PSProviders_and_PSDrives.md",
+      "blobSha": "eb394c4c6ae3135396b99fb4727309e6a7fe6609",
+      "size": 5884,
+      "module": "M04",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_05_Making_changes_by_using_CIM_and_WMI.md",
+      "blobSha": "4d50d6e761204744688d813529719782e0fe641c",
+      "size": 6491,
+      "module": "M05",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_06_Working_with_variables_arrays_and_hash_tables.md",
+      "blobSha": "0dc0bd7b7186f4a79b5bd9f2f0821502bf8f1894",
+      "size": 5494,
+      "module": "M06",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_07_Windows_PowerShell_Scripting.md",
+      "blobSha": "1acaa20f3d4c03120b6c76a222fb649c2f5d33db",
+      "size": 10617,
+      "module": "M07",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_08_Performing_remote_administration_with_PowerShell.md",
+      "blobSha": "3f4ab633c7601b5b3a3172727918a1603646b954",
+      "size": 8704,
+      "module": "M08",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+      "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+      "size": 7272,
+      "module": "M09",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+      "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+      "size": 8536,
+      "module": "M10",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_11_Using_background_jobs_and_scheduled_jobs.md",
+      "blobSha": "d8393999548c3c5c80e0036f90d9f13b790c08c9",
+      "size": 7422,
+      "module": "M11",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+      "blobSha": "1446861b89ebedbbe1f7372c0bbcb4129979f90a",
+      "size": 16833,
+      "module": "M01",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_02_Administering_local_systems_using_PowerShell.md",
+      "blobSha": "bd6bb48c057846737378b7a4f2e03ca4915cfcb9",
+      "size": 7325,
+      "module": "M02",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_03A_Working_with_Windows_PowerShell_Pipeline.md",
+      "blobSha": "25d2da25b54b606c40007c330bd5022815b84c73",
+      "size": 15783,
+      "module": "M03",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_03B_Working_with_Windows_PowerShell_Pipeline.md",
+      "blobSha": "c8722b7331ac62b10fffaf96c83aca01477c30b1",
+      "size": 7039,
+      "module": "M03",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_04_Using_PSProviders_and_PSDrives.md",
+      "blobSha": "86edfd70f5f27a41963436651feffc1946f860bf",
+      "size": 5330,
+      "module": "M04",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_05_Making_changes_by_using_CIM_and_WMI.md",
+      "blobSha": "7c68650dd8f6eef7b4c246e7303e60c43ea928f1",
+      "size": 10811,
+      "module": "M05",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_06_Working_with_variables_arrays_and_hash_tables.md",
+      "blobSha": "8a5b2d2e88e06b09f92cd1f2613e2b2eefe99a2e",
+      "size": 9419,
+      "module": "M06",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_07_Windows_PowerShell_Scripting.md",
+      "blobSha": "d89314fe80e510619b0ff74d4e701d5db39cf4a0",
+      "size": 10739,
+      "module": "M07",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_08_Performing_remote_administration_with_PowerShell.md",
+      "blobSha": "2d3cd76eedd27b169c760e1070c7e1330b51d8bb",
+      "size": 15756,
+      "module": "M08",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+      "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+      "size": 11185,
+      "module": "M09",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+      "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+      "size": 18037,
+      "module": "M10",
+      "kind": "answer-key"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_11_Using_background_jobs_and_scheduled_jobs.md",
+      "blobSha": "c1cb0cebfda7ec170d6de8edc4a671b8fbf61f64",
+      "size": 11035,
+      "module": "M11",
+      "kind": "answer-key"
+    },
+    {
+      "path": "LICENSE",
+      "blobSha": "9ac2500751749afc23d4ea7f40c798da059afbe7",
+      "size": 1070,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": "_build.yml",
+      "blobSha": "2d118cd7987177b688c4f65c546c922ffc2c0e59",
+      "size": 1258,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": "_config.yml",
+      "blobSha": "91272fc731fe3ac2ae78e84310962bff44717253",
+      "size": 339,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": "index.md",
+      "blobSha": "9107f2ccc9ed17f5b76b5c4c9ca6276a5b63ba17",
+      "size": 504,
+      "module": null,
+      "kind": "repository"
+    },
+    {
+      "path": "readme.md",
+      "blobSha": "8ac37fdc2ee2021621e147edaef517c3c68fa72e",
+      "size": 2645,
+      "module": null,
+      "kind": "repository"
+    }
+  ]
+}

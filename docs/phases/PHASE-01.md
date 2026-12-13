@@ -1,0 +1,37 @@
+# Phase 01 — Upstream Audit
+
+| Etap | Wynik | Status |
+|---|---|---|
+| 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | VERIFIED |
+| 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | VERIFIED |
+| 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | IN PROGRESS (01C.1–3 verified) |
+| 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
+| 01E | Audyt Az i Microsoft 365 | PLANNED |
+| 01F | Audyt środowiska, zależności i cleanup | PLANNED |
+| 01G | Priorytety modernizacji i backlog | PLANNED |
+| 01H | Regresja, raport końcowy, PR i akceptacja | PLANNED |
+
+Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersji baseline i jawnego porównania. Wszystkie wyniki zgodności startują jako NOT TESTED.
+
+## Phase 01C
+
+- 01C.1 Command inventory — VERIFIED.
+- 01C.1a Normalization & Quality Gate — VERIFIED (historical CP437).
+- 01C.1b Encoding-safe reader — VERIFIED (V2).
+- 01C.1b.1 Mixed encoding verification — VERIFIED (local CP1252 round-trip and AST).
+- 01C.1b.2 Explicit encoding overrides — VERIFIED (encoding acceptance).
+- 01C.2a Unique command catalog — VERIFIED (229 names, 1183 groups).
+- 01C.2b Command classification — VERIFIED (188 candidates, 41 context review).
+- 01C.2c Platform matrix — VERIFIED (564 cells, 369 unknown).
+- 01C.2d Replacement catalog — VERIFIED (33 proposals).
+- 01C.3a Probe architecture & evidence schema — VERIFIED (PS 5.1 and 7.6).
+- 01C.3b Discovery engine — VERIFIED (376 observed records).
+- 01C.3c Module inventory — VERIFIED (142 fewer not-found records).
+- 01C.3d Alias resolution — VERIFIED (both Windows engines).
+- 01C.3d.1 Collision & resolution hardening — VERIFIED (376 compared, zero classification changes).
+- 01C.3e Windows PowerShell 5.1 — VERIFIED (stable package, nine hashes).
+- 01C.3f PowerShell 7.6 Windows — VERIFIED (both Windows packages, shared baseline).
+- 01C.3g PowerShell 7.6 Linux — VERIFIED (three profiles, shared baseline).
+- 01C.3h Reconciliation — VERIFIED (564 cells, deterministic outputs).
+- 01C.3i Acceptance — VERIFIED (564 cells, 13 negative cases, five hashes).
+- 01C.4 Runtime evidence — PLANNED.

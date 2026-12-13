@@ -1,3 +1,13 @@
-# Audyt
+# Audyt AZ-040
 
-Phase 01: zamrożenie commit SHA upstream, inwentaryzacja, klasyfikacja ryzyka i śledzenie zmian. Brak wyników na etapie 00.
+- [Zamrożony baseline](UPSTREAM-BASELINE.md)
+- [Inwentaryzacja JSON](upstream-inventory.json)
+- [Inwentaryzacja CSV](upstream-inventory.csv)
+- [Plan Phase 01](../phases/PHASE-01.md)
+- [Akceptacja 01A](../acceptance/PHASE-01A.md)
+
+W kolejnych etapach odczytujemy pliki z przypiętego commitu, nie z ruchomego master.
+
+- [Audyt 01B](LAB-CONTENT-AUDIT.md)
+- [JSON](lab-content-audit.json)
+- [Akceptacja 01B](../acceptance/PHASE-01B.md)

@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "WINPS51",
+      "edition": "Desktop",
+      "version": "5.1",
+      "os": "Windows"
+    },
+    {
+      "id": "PS76_WINDOWS",
+      "edition": "Core",
+      "version": "7.6",
+      "os": "Windows"
+    },
+    {
+      "id": "PS76_LINUX",
+      "edition": "Core",
+      "version": "7.6",
+      "os": "Linux"
+    }
+  ],
+  "rules": [
+    {
+      "name": "Get-Help",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Command",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Member",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Select-Object",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Where-Object",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Sort-Object",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "ForEach-Object",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Format-List",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Format-Table",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Write-Host",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Read-Host",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Module",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Import-Module",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Invoke-Expression",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Job",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Date",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Process",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-ChildItem",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "New-Item",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Set-Location",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-Content",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Set-Content",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Invoke-RestMethod",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Invoke-WebRequest",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Core command family; parameter and provider differences not evaluated"
+    },
+    {
+      "name": "Get-WmiObject",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "Microsoft.PowerShell.Management",
+      "reason": "Legacy WMI cmdlets absent in PowerShell Core; CIM replacement requires separate assessment"
+    },
+    {
+      "name": "Invoke-WmiMethod",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "Microsoft.PowerShell.Management",
+      "reason": "Legacy WMI cmdlets absent in PowerShell Core; CIM replacement requires separate assessment"
+    },
+    {
+      "name": "Get-EventLog",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "Microsoft.PowerShell.Management",
+      "reason": "Legacy event log cmdlet absent in PowerShell Core"
+    },
+    {
+      "name": "Get-WinEvent",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "Microsoft.PowerShell.Diagnostics",
+      "reason": "Windows event log dependency"
+    },
+    {
+      "name": "Get-CimInstance",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "CimCmdlets",
+      "reason": "Bundled Windows CIM cmdlets; Linux native availability not expected"
+    },
+    {
+      "name": "Get-CimClass",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "CimCmdlets",
+      "reason": "Bundled Windows CIM cmdlets; Linux native availability not expected"
+    },
+    {
+      "name": "Invoke-CimMethod",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "CimCmdlets",
+      "reason": "Bundled Windows CIM cmdlets; Linux native availability not expected"
+    },
+    {
+      "name": "New-CimSession",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "CimCmdlets",
+      "reason": "Bundled Windows CIM cmdlets; Linux native availability not expected"
+    },
+    {
+      "name": "Remove-CimSession",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "CimCmdlets",
+      "reason": "Bundled Windows CIM cmdlets; Linux native availability not expected"
+    },
+    {
+      "name": "Register-ScheduledJob",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "PSScheduledJob",
+      "reason": "Legacy Windows PowerShell scheduled job module; no native Core support"
+    },
+    {
+      "name": "Get-ScheduledJob",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "PSScheduledJob",
+      "reason": "Legacy Windows PowerShell scheduled job module; no native Core support"
+    },
+    {
+      "name": "New-ScheduledJobOption",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "PSScheduledJob",
+      "reason": "Legacy Windows PowerShell scheduled job module; no native Core support"
+    },
+    {
+      "name": "New-JobTrigger",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "REMOVED",
+        "PS76_LINUX": "REMOVED"
+      },
+      "module": "PSScheduledJob",
+      "reason": "Legacy Windows PowerShell scheduled job module; no native Core support"
+    },
+    {
+      "name": "Get-Service",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Set-Service",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Start-Service",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Stop-Service",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Restart-Service",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Set-ExecutionPolicy",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Enable-PSRemoting",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": null,
+      "reason": "Windows service, execution policy or WSMan configuration; Linux equivalents not assessed"
+    },
+    {
+      "name": "Get-ADUser",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "ActiveDirectory",
+      "reason": "RSAT or AD module; version and native Core compatibility require verification"
+    },
+    {
+      "name": "Set-ADUser",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "ActiveDirectory",
+      "reason": "RSAT or AD module; version and native Core compatibility require verification"
+    },
+    {
+      "name": "New-ADUser",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "ActiveDirectory",
+      "reason": "RSAT or AD module; version and native Core compatibility require verification"
+    },
+    {
+      "name": "Get-ADComputer",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "ActiveDirectory",
+      "reason": "RSAT or AD module; version and native Core compatibility require verification"
+    },
+    {
+      "name": "Get-NetFirewallRule",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "NetSecurity",
+      "reason": "Windows network management module"
+    },
+    {
+      "name": "Invoke-Command",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Command availability only; transport, endpoint and authentication are separate prerequisites"
+    },
+    {
+      "name": "Enter-PSSession",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Command availability only; transport, endpoint and authentication are separate prerequisites"
+    },
+    {
+      "name": "Get-PSSession",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Command availability only; transport, endpoint and authentication are separate prerequisites"
+    },
+    {
+      "name": "New-PSSession",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Command availability only; transport, endpoint and authentication are separate prerequisites"
+    },
+    {
+      "name": "Remove-PSSession",
+      "expected": {
+        "WINPS51": "NATIVE",
+        "PS76_WINDOWS": "NATIVE",
+        "PS76_LINUX": "NATIVE"
+      },
+      "module": null,
+      "reason": "Command availability only; transport, endpoint and authentication are separate prerequisites"
+    },
+    {
+      "name": "Connect-AzAccount",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "MODULE_REQUIRED"
+      },
+      "module": "Az.Accounts",
+      "reason": "Module/version and authentication requirements unverified"
+    },
+    {
+      "name": "New-AzVM",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "MODULE_REQUIRED"
+      },
+      "module": "Az.Compute",
+      "reason": "Module/version requirements unverified"
+    },
+    {
+      "name": "Remove-AzResourceGroup",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "MODULE_REQUIRED"
+      },
+      "module": "Az.Resources",
+      "reason": "Module/version requirements unverified"
+    },
+    {
+      "name": "Connect-MgGraph",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "MODULE_REQUIRED"
+      },
+      "module": "Microsoft.Graph.Authentication",
+      "reason": "Module/version and permission requirements unverified"
+    },
+    {
+      "name": "Connect-ExchangeOnline",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "MODULE_REQUIRED"
+      },
+      "module": "ExchangeOnlineManagement",
+      "reason": "Module/version and OS prerequisites unverified"
+    },
+    {
+      "name": "Connect-MicrosoftTeams",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "MODULE_REQUIRED",
+        "PS76_LINUX": "MODULE_REQUIRED"
+      },
+      "module": "MicrosoftTeams",
+      "reason": "Module/version and OS prerequisites unverified"
+    },
+    {
+      "name": "Connect-SPOService",
+      "expected": {
+        "WINPS51": "MODULE_REQUIRED",
+        "PS76_WINDOWS": "COMPATIBILITY_LAYER",
+        "PS76_LINUX": "UNSUPPORTED"
+      },
+      "module": "Microsoft.Online.SharePoint.PowerShell",
+      "reason": "Provisional Windows compatibility hypothesis; verify actual module version"
+    }
+  ]
+}

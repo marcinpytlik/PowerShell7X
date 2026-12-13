@@ -1,0 +1,5 @@
+# Phase 01C.2b — Command Classification
+
+Separate static enrichment of 01C.2a. Preserve 229 names and 1183 source groups; no deletion or alias merging. EffectiveName maps additional aliases cd, iex, irm. Original module hints retained; dot and dot-dot removed from effective hints. Registry covers the 50 review-only names from local output and selected common candidates. Remaining candidates receive COMMAND_CANDIDATE, not a verified CommandType. CMDLET_OR_FUNCTION_CANDIDATE intentionally avoids guessing runtime type. All curated rules are hypotheses; prose/property/module classifications go to CONTEXT_REVIEW, not permanent exclusion. Security flags are review prompts, not findings of unsafe execution. No upstream code execution or dependency import. Next matrix may use effective names but must retain source identities and context-review entries.
+
+Run New-ClassifiedCommandCatalog.ps1 and Test-Phase01C2B.ps1. Output artifacts/phase-01c2b/classified-command-catalog.json. Runtime NOT_TESTED. Registry: [rules](command-classification-rules.json).

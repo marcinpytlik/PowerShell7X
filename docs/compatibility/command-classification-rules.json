@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "key": "cd",
+      "type": "ALIAS",
+      "reason": "Curated PowerShell alias hypothesis",
+      "target": "Set-Location"
+    },
+    {
+      "key": "iex",
+      "type": "ALIAS",
+      "reason": "Curated PowerShell alias hypothesis",
+      "target": "Invoke-Expression"
+    },
+    {
+      "key": "irm",
+      "type": "ALIAS",
+      "reason": "Curated PowerShell alias hypothesis",
+      "target": "Invoke-RestMethod"
+    },
+    {
+      "key": "mspaint",
+      "type": "EXTERNAL_APPLICATION",
+      "reason": "Windows application name; availability not probed",
+      "target": null
+    },
+    {
+      "key": "mstsc.exe",
+      "type": "EXTERNAL_APPLICATION",
+      "reason": "Windows application name; availability not probed",
+      "target": null
+    },
+    {
+      "key": "notepad",
+      "type": "EXTERNAL_APPLICATION",
+      "reason": "Windows application name; availability not probed",
+      "target": null
+    },
+    {
+      "key": ".\\helloworld.ps1",
+      "type": "SCRIPT",
+      "reason": "PowerShell script filename; resolution not probed",
+      "target": null
+    },
+    {
+      "key": "helloworld.ps1",
+      "type": "SCRIPT",
+      "reason": "PowerShell script filename; resolution not probed",
+      "target": null
+    },
+    {
+      "key": "testscope",
+      "type": "FUNCTION_CANDIDATE",
+      "reason": "Possible lab-defined function; definition not verified",
+      "target": null
+    },
+    {
+      "key": "net-security",
+      "type": "MODULE_NAME",
+      "reason": "Possible reference to NetSecurity; spelling requires review",
+      "target": null
+    },
+    {
+      "key": "city",
+      "type": "OBJECT_PROPERTY",
+      "reason": "Likely AD object property; context review required",
+      "target": null
+    },
+    {
+      "key": "department",
+      "type": "OBJECT_PROPERTY",
+      "reason": "Likely AD object property; context review required",
+      "target": null
+    },
+    {
+      "key": "lastlogondate",
+      "type": "OBJECT_PROPERTY",
+      "reason": "Likely AD object property; context review required",
+      "target": null
+    },
+    {
+      "key": "web-server",
+      "type": "CONFIGURATION_VALUE",
+      "reason": "Windows Server role identifier",
+      "target": null
+    },
+    {
+      "key": "day-hour",
+      "type": "UNKNOWN",
+      "reason": "Possible exercise identifier; context review required",
+      "target": null
+    },
+    {
+      "key": "year-month",
+      "type": "UNKNOWN",
+      "reason": "Possible exercise identifier; context review required",
+      "target": null
+    },
+    {
+      "key": "services-management",
+      "type": "UNKNOWN",
+      "reason": "Possible exercise identifier; context review required",
+      "target": null
+    },
+    {
+      "key": "verifieddomainshort-admin",
+      "type": "UNKNOWN",
+      "reason": "Possible exercise identifier; context review required",
+      "target": null
+    },
+    {
+      "key": "list",
+      "type": "UNKNOWN",
+      "reason": "Ambiguous name; may be text or invocation",
+      "target": null
+    },
+    {
+      "key": "azure-based",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "code-signing",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "command-line",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "graph-powershell",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "multi-hop",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "resource-group",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "self-signed",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "snap-in",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "snap-ins",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "ws-man",
+      "type": "TECHNICAL_TERM",
+      "reason": "Likely technical prose; context review required",
+      "target": null
+    },
+    {
+      "key": "already-established",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "case-sensitive",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "character-long",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "characters-long",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "comma-separated",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "double-click",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "drop-down",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "en-us",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "fixed-size",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "full-text",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "hands-on",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "instructor-led",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "long-running",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "lower-right",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "one-to",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "sign-in",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "single-pane",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "up-arrow",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "upper-left",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "video-conferencing",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "web-based",
+      "type": "FALSE_POSITIVE_CANDIDATE",
+      "reason": "Likely prose or UI instruction; not silently removed",
+      "target": null
+    },
+    {
+      "key": "get-help",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "select-object",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-member",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "where-object",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-aduser",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-childitem",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-wmiobject",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-ciminstance",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "invoke-command",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "sort-object",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-eventlog",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "write-host",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-service",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-command",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-process",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "format-list",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-adcomputer",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-netfirewallrule",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "new-item",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-date",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-job",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "format-table",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-module",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "set-location",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "read-host",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "get-pssession",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "enter-pssession",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "set-executionpolicy",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "foreach-object",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "invoke-expression",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "invoke-restmethod",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    },
+    {
+      "key": "connect-mggraph",
+      "type": "CMDLET_OR_FUNCTION_CANDIDATE",
+      "reason": "Known PowerShell command family; actual CommandType depends on host/module",
+      "target": null
+    }
+  ],
+  "securityFlags": [
+    {
+      "name": "Invoke-Expression",
+      "flag": "DYNAMIC_CODE_REVIEW"
+    },
+    {
+      "name": "Set-ExecutionPolicy",
+      "flag": "EXECUTION_POLICY_REVIEW"
+    },
+    {
+      "name": "Enable-PSRemoting",
+      "flag": "REMOTING_CONFIGURATION_REVIEW"
+    },
+    {
+      "name": "Invoke-Command",
+      "flag": "REMOTE_EXECUTION_REVIEW"
+    },
+    {
+      "name": "Enter-PSSession",
+      "flag": "REMOTE_EXECUTION_REVIEW"
+    },
+    {
+      "name": "Remove-AzResourceGroup",
+      "flag": "DESTRUCTIVE_OPERATION_REVIEW"
+    },
+    {
+      "name": "Connect-MgGraph",
+      "flag": "PERMISSION_SCOPE_REVIEW"
+    },
+    {
+      "name": "Invoke-RestMethod",
+      "flag": "EXTERNAL_REQUEST_REVIEW"
+    }
+  ]
+}

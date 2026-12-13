@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "defaultEncoding": "utf-8",
+  "unknownEncodingPolicy": "REJECT",
+  "overrides": [
+    {
+      "path": "Allfiles/Mod07/Democode/AZ-040_Mod07_Demo4.txt",
+      "blobSha": "faffc8d8daf78d6eee323c328bac6d04c53700f5",
+      "encoding": "windows-1252",
+      "byteCount": 328,
+      "roundTripVerified": true,
+      "parserErrors": 0,
+      "evidence": "0x93 and 0x94 quotation marks; local round-trip and AST PASS"
+    },
+    {
+      "path": "Allfiles/Mod08/Labfiles/Using basic remoting.ps1.txt",
+      "blobSha": "f7be2ad650c3e5373c8e1b67ea3962dd325b4331",
+      "encoding": "windows-1252",
+      "byteCount": 751,
+      "roundTripVerified": true,
+      "parserErrors": 0,
+      "evidence": "0x96 en dash; local round-trip and AST PASS"
+    }
+  ]
+}
