@@ -11,7 +11,11 @@ $phase=switch ($ProfileId) {'WINPS51' {'01C.3e'} 'PS76_WINDOWS' {'01C.3f'} 'PS76
 $containerData=$null
 if ($ProfileId -eq 'PS76_LINUX') {
     if ($ImageReference -cnotmatch '^mcr\.microsoft\.com/(?:powershell|dotnet/sdk)@sha256:[0-9a-f]{64}$') { throw 'Specify a locally available Microsoft image by immutable digest' }
-    $docker=(Get-Command docker -CommandType Application -ErrorAction Stop).Source
+    # Resolve a single native executable explicitly; PATH may contain several Docker clients.
+    $dockerCommand=Get-Command -Name docker.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1
+    $docker=[string]$dockerCommand.Source
+    if ([string]::IsNullOrWhiteSpace($docker) -or -not (Test-Path -LiteralPath $docker -PathType Leaf)) { throw 'Docker executable not found' }
+    Write-Host "Docker executable: $docker"
     if ((& $docker info --format '{{.OSType}}') -cne 'linux') { throw 'Docker must use Linux containers' }
     $image=@((& $docker image inspect $ImageReference | ConvertFrom-Json))
     if ($image.Count -ne 1 -or $image[0].Os -cne 'linux' -or $image[0].Architecture -cne 'amd64' -or $ImageReference -cnotin $image[0].RepoDigests) { throw 'Linux amd64 image identity mismatch' }
