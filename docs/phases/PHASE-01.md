@@ -1,0 +1,14 @@
+# Phase 01 — Upstream Audit
+
+| Etap | Wynik | Status |
+|---|---|---|
+| 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | IMPLEMENTED |
+| 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | PLANNED |
+| 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | PLANNED |
+| 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
+| 01E | Audyt Az i Microsoft 365 | PLANNED |
+| 01F | Audyt środowiska, zależności i cleanup | PLANNED |
+| 01G | Priorytety modernizacji i backlog | PLANNED |
+| 01H | Regresja, raport końcowy, PR i akceptacja | PLANNED |
+
+Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersji baseline i jawnego porównania. Wszystkie wyniki zgodności startują jako NOT TESTED.
