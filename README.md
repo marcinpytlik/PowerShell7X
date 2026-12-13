@@ -1,3 +1,27 @@
-# PowerShell 7X
+# PowerShell 7X — Modern Enterprise Administration & Automation
 
-Autorski projekt szkoleniowy SQLManiak: nowoczesna administracja i automatyzacja z PowerShell 7.
+Autorski projekt szkoleniowy SQLManiak. Punktem odniesienia jest AZ-040; nie jest to oficjalny kurs Microsoft ani zamiennik licencjonowanych materiałów MOC.
+
+## Jak czytać repozytorium
+
+1. [ROADMAP](ROADMAP.md) — etapy i bramki akceptacji.
+2. [Architektura](docs/architecture/README.md) — podział materiałów i środowisk.
+3. [Decyzje](docs/decisions/ADR-0001-baseline.md) — baseline technologiczny i dostęp.
+4. [Phase 00](docs/phases/PHASE-00.md) — zakres fundamentu.
+5. [Akceptacja](docs/acceptance/PHASE-00.md) — sposób weryfikacji.
+6. [Źródła](THIRD-PARTY-NOTICES.md) — pochodzenie materiałów.
+
+## Wymagania planowane
+
+PowerShell 7.6.x, Git, VS Code z rozszerzeniem PowerShell. Windows PowerShell 5.1 tylko do scenariuszy zgodności. Docelowo Windows 11, Windows Server 2025 i Linux; AD, Azure i Microsoft 365 tylko w dedykowanych środowiskach laboratoryjnych. Konkretne wersje modułów i macierz zgodności zostaną zatwierdzone po audycie.
+
+## Walidacja fundamentu
+
+```powershell
+pwsh -NoProfile -File ./scripts/Test-Phase00.ps1
+```
+
+Skrypt nie instaluje pakietów, nie łączy się z chmurą ani nie zmienia konfiguracji systemu. Na etapie Phase 00 nie ma jeszcze gotowych laboratoriów ani modułu produkcyjnego.
+
+Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym dostępem: odpowiedzi, prywatne notatki i klucze ocen nie trafią do publicznego repozytorium.
+
