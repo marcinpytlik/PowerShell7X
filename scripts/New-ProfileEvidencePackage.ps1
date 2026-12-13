@@ -10,7 +10,7 @@ if ($PSVersionTable.PSVersion.Major -ne 7 -or $PSVersionTable.PSVersion.Minor -n
 $phase=switch ($ProfileId) {'WINPS51' {'01C.3e'} 'PS76_WINDOWS' {'01C.3f'} 'PS76_LINUX' {'01C.3g'}}
 $containerData=$null
 if ($ProfileId -eq 'PS76_LINUX') {
-    if ($ImageReference -cnotmatch '^mcr\.microsoft\.com/powershell@sha256:[0-9a-f]{64}
+    if ($ImageReference -cnotmatch '^mcr\.microsoft\.com/(?:powershell|dotnet/sdk)@sha256:[0-9a-f]{64}
 if (-not $MatrixPath) { $MatrixPath=Join-Path $root 'artifacts/phase-01c2c/compatibility-matrix.json' }
 if (-not $OutputRoot) { $OutputRoot=Join-Path $root ('artifacts/phase-'+$phase.ToLowerInvariant().Replace('.','')+'/'+$ProfileId) }
 $MatrixPath=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($MatrixPath)

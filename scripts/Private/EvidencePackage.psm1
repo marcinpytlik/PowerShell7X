@@ -48,7 +48,7 @@ function Assert-ProfilePackage {
     }
     if ($ProfileId -eq 'PS76_LINUX') {
         $container=Read-EvidenceJson (Join-Path $Directory 'container-summary.json')
-        if ($container.imageReference -cnotmatch '^mcr\.microsoft\.com/powershell@sha256:[0-9a-f]{64} (Join-Path $Directory 'matrix.json')
+        if ($container.imageReference -cnotmatch '^mcr\.microsoft\.com/(?:powershell|dotnet/sdk)@sha256:[0-9a-f]{64} (Join-Path $Directory 'matrix.json')
     $contract=Read-EvidenceJson (Join-Path $Directory 'contract.json')
     $hash=(Get-FileHash -LiteralPath (Join-Path $Directory 'matrix.json')).Hash
     if ($hash -cne $manifest.matrixSha256) { throw 'Manifest matrix mismatch' }
