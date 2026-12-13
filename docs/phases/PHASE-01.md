@@ -4,7 +4,7 @@
 |---|---|---|
 | 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | VERIFIED |
 | 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | VERIFIED |
-| 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | PLANNED |
+| 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | IN PROGRESS (01C.1–3 verified) |
 | 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
 | 01E | Audyt Az i Microsoft 365 | PLANNED |
 | 01F | Audyt środowiska, zależności i cleanup | PLANNED |
@@ -33,5 +33,5 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.3f PowerShell 7.6 Windows — VERIFIED (both Windows packages, shared baseline).
 - 01C.3g PowerShell 7.6 Linux — VERIFIED (three profiles, shared baseline).
 - 01C.3h Reconciliation — VERIFIED (564 cells, deterministic outputs).
-- 01C.3i Acceptance — IMPLEMENTED, local tests NOT RUN.
+- 01C.3i Acceptance — VERIFIED (564 cells, 13 negative cases, five hashes).
 - 01C.4 Runtime evidence — PLANNED.
