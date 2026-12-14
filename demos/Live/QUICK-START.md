@@ -1,4 +1,4 @@
-# Instructor Quick Start — Training Release candidate
+# Instructor Quick Start — Training Release 1.0
 
 ## Przed szkoleniem
 
