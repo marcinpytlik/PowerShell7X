@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "scope": "CONSOLIDATED_AUDIT_EVIDENCE_AND_OPEN_ITEMS",
+  "baselineCommit": "d61dc37f2fb35f68d7643c2ebd9fff1f3b9fc145",
+  "baselineTree": "ce1b7dda9716cb86461341b447c45418b8627706",
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "stages": [
+    {
+      "id": "01A",
+      "scope": "UPSTREAM_BASELINE",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "101 files, 11 modules, 12 labs and 12 answer keys; reported independent Git comparison PASS.",
+      "limit": "Pinned inventory; not runtime.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01A.md",
+          "blobSha": "c3e09ff515f6b03807726b955bb711e68eb36fa8"
+        }
+      ]
+    },
+    {
+      "id": "01B",
+      "scope": "STATIC_CONTENT_AUDIT",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "24 references, 12 pairs; static audit.",
+      "limit": "Not exhaustive runtime evidence.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01B.md",
+          "blobSha": "b8b7597697e4851c51cd051da174a774d58aa8a9"
+        }
+      ]
+    },
+    {
+      "id": "01C",
+      "scope": "DISCOVERY_AND_SELECTED_RUNTIME",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "564 discovery cells; 72 selected runtime cells (54 PASS, 15 BLOCKED, 3 SKIPPED).",
+      "limit": "Local artifacts not hosted; no universal compatibility.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01C2D.md",
+          "blobSha": "b3f223fef97f368333039264402248ad4e78f524"
+        },
+        {
+          "path": "docs/acceptance/PHASE-01C3I.md",
+          "blobSha": "aba358e37460c0195c859d963e69588b17c54dbc"
+        },
+        {
+          "path": "docs/acceptance/PHASE-01C4F.md",
+          "blobSha": "5c107946c5428e6e40a76d60d0972737b08a1dba"
+        }
+      ]
+    },
+    {
+      "id": "01D",
+      "scope": "STATIC_SECURITY_DESIGN",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "20 findings, 14 standards, 20 planned tasks.",
+      "limit": "No security certification or deployed controls.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01D.md",
+          "blobSha": "062959a7015d9485d5730fb36217d00a484482e0"
+        }
+      ]
+    },
+    {
+      "id": "01E",
+      "scope": "STATIC_CLOUD_DESIGN",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "28 tasks, 19 permission candidates.",
+      "limit": "No verified cloud authorization.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01E.md",
+          "blobSha": "01a9ffe04cfab8e252b33b5842379ad720bbec4d"
+        }
+      ]
+    },
+    {
+      "id": "01F",
+      "scope": "STATIC_LAB_DESIGN",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "12 labs, 705 source minutes, 4 profiles, 16 tasks.",
+      "limit": "No provisioning or verified sizing.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01F.md",
+          "blobSha": "6aa5ecffc54056abeaba649728d5e660cd1a4eb5"
+        }
+      ]
+    },
+    {
+      "id": "01G",
+      "scope": "STRUCTURAL_PLANNING",
+      "status": "VERIFIED_REPORTED_LOCAL",
+      "summary": "98 records, 14 packages, 111 links, 5 waves, 7 pinned payloads.",
+      "limit": "All packages PLANNED / NOT_TESTED.",
+      "sources": [
+        {
+          "path": "docs/acceptance/PHASE-01G.md",
+          "blobSha": "356fc2d2c74a3e5333fc9518f4810db0f4775d1d"
+        }
+      ]
+    }
+  ],
+  "roadmap": {
+    "path": "docs/modernization/delivery-roadmap.json",
+    "blobSha": "41f373a61fcb531aa5eaae3590d5dd30ad8b9ff7",
+    "reviewObligations": [
+      {
+        "id": "REV01",
+        "count": 369,
+        "kind": "HISTORICAL_UNKNOWN_CELLS",
+        "targetPhase": "01H",
+        "status": "REVIEW_REQUIRED",
+        "execution": "NOT_TESTED"
+      },
+      {
+        "id": "REV02",
+        "count": 44,
+        "kind": "HISTORICAL_DEPENDENCY_CELLS",
+        "targetPhase": "01H",
+        "status": "REVIEW_REQUIRED",
+        "execution": "NOT_TESTED"
+      },
+      {
+        "id": "REV03",
+        "count": 41,
+        "kind": "HISTORICAL_CONTEXT_REVIEW",
+        "targetPhase": "01H",
+        "status": "REVIEW_REQUIRED",
+        "execution": "NOT_TESTED"
+      }
+    ]
+  },
+  "runtime": {
+    "path": "docs/compatibility/RUNTIME-COMPATIBILITY-REPORT.md",
+    "blobSha": "ca5249c8b9795e2ade146174ed7dac086518d8df",
+    "cells": 72,
+    "pass": 54,
+    "blocked": 15,
+    "skipped": 3,
+    "scope": "SELECTED_FIXTURES_ONLY"
+  },
+  "localPackages": [
+    {
+      "phase": "01C.3i",
+      "path": "artifacts/phase-01c3i/7cf1f7df-427b-43cd-a4bd-2831c11c0456",
+      "status": "REPORTED_ACCEPTED_NOT_RECHECKED"
+    },
+    {
+      "phase": "01C.4f",
+      "path": "artifacts/phase-01c4f/c764feb4-b09f-4c79-b65d-a521c35943eb",
+      "status": "REPORTED_ACCEPTED_NOT_RECHECKED"
+    }
+  ],
+  "openItems": [
+    {
+      "id": "REV01",
+      "title": "Compatibility unknowns",
+      "observation": "369 historical discovery cells; not runtime failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Select commands required by actual learning objectives; resolve supported alternatives or document exclusions before delivery; do not claim universal compatibility.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV02",
+      "title": "Dependency cells",
+      "observation": "44 historical dependency cells; not proven unavailable.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "06",
+        "08",
+        "10"
+      ],
+      "gate": "Pin selected module/application versions, platform, permissions and prerequisites; verify import and relevant operations in isolated environment.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV03",
+      "title": "Context review",
+      "observation": "41 historical context-review identities, not additional confirmed failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "07",
+        "10"
+      ],
+      "gate": "Review context of selected examples; classify aliases/scripts/dynamic commands; keep unsafe or unresolved cases excluded from execution.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN04",
+      "title": "Deferred runtime scenarios",
+      "observation": "15 BLOCKED and 3 SKIPPED cells; 6 distinct scenario IDs RT17, RT19–RT23.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "07",
+        "10"
+      ],
+      "gate": "Test selected supported scenarios only after approval and preflight; preserve SKIPPED/BLOCKED until evidence; no blanket promotion.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN05",
+      "title": "Security and identity implementation",
+      "observation": "20 tasks PLANNED / NOT_TESTED.",
+      "owner": "Security owner",
+      "targetPhase": "07",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Implement source-level least privilege, denial, cleanup and evidence before selected course delivery.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN06",
+      "title": "Cloud permissions and readiness",
+      "observation": "28 tasks and 19 unvalidated permission candidates.",
+      "owner": "Cloud lab owner",
+      "targetPhase": "08",
+      "supportingPhases": [
+        "05",
+        "07",
+        "10"
+      ],
+      "gate": "Independent Azure/M365 approval; exact scopes, entitlement, budget and cleanup; offline alternatives partial only.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN07",
+      "title": "Lab readiness and source fixtures",
+      "observation": "4 design profiles, 16 planned tasks; sizing, licensing, Allfiles review and pins unresolved.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "10"
+      ],
+      "gate": "Review source fixtures and licensing, verify isolation, sizing and actual selected profile preflight; no production connectivity.",
+      "disposition": "PROPOSED_DEFER_TO_DELIVERY",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN08",
+      "title": "Local evidence retention",
+      "observation": "Accepted 01C.3i and 01C.4f packages outside Git.",
+      "owner": "Repository owner",
+      "targetPhase": "01H",
+      "supportingPhases": [
+        "12"
+      ],
+      "gate": "Verify availability and integrity of accepted local packages before final audit acceptance, or record explicit evidence limitation; never substitute rejected package.",
+      "disposition": "VERIFY_OR_EXPLICITLY_DEFER_AT_01H",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    }
+  ]
+}
