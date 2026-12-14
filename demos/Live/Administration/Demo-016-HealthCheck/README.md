@@ -1,16 +1,27 @@
-# Demo 016 — HealthCheck
+# Demo 016-HealthCheck
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. Status: LD-03C, oczekuje na lokalną akceptację.
 
-Cel: Odczytaj podstawowe metryki Windows i zaprezentuj raport procesów i dysków.
+## Cel
 
-## Przebieg
+Raport OS, RAM, CPU, dysków i procesów.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
+## Uruchomienie
 
-## Bezpieczeństwo
+```powershell
+./Demo.ps1
+$report = ./Demo.ps1 -PassThru
+$report | Get-Member
+```
 
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Domyślnie czytelny raport konsolowy. PassThru zwraca jeden obiekt raportu do dalszego przetwarzania i testów.
+
+## Przebieg szkoleniowy
+
+Omów CIM i różne schematy obiektów. Pokaż pięć niezależnie formatowanych sekcji. Następnie uruchom z -PassThru i pokaż właściwości Memory oraz Disks.
+
+## Bezpieczeństwo i interpretacja
+
+Pamięć CIM jest raportowana w KiB, dyski w bajtach; GiB i MiB są jednostkami binarnymi. LoadPercent jest chwilową próbką. Working set nie jest pamięcią prywatną. Brak danych dysku pozostaje pustą wartością. Windows i dostęp do lokalnego CIM są wymagane.
+
+Nie instalujemy modułów ani nie wykonujemy zmian produkcyjnych.
