@@ -5,4 +5,9 @@
 - [Structured audit](azure-audit.json)
 - [Acceptance](../acceptance/PHASE-01E1.md)
 
-01E.2 M365 / Graph; 01E.3 cloud backlog. No live cloud execution.
+- [M365 audit](M365-AUDIT.md)
+- [Graph and service permission candidates](GRAPH-PERMISSIONS.md)
+- [Structured M365 audit](m365-audit.json)
+- [01E.2 acceptance](../acceptance/PHASE-01E2.md)
+
+01E.3 cloud backlog. No live cloud execution.

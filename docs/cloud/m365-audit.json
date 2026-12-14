@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "scope": "STATIC_M10_DESIGN_AUDIT",
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "sources": [
+    {
+      "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+      "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+      "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+      "kind": "answer-key"
+    }
+  ],
+  "references": {
+    "graph": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+    "user": "https://learn.microsoft.com/en-us/graph/api/user-post-users?view=graph-rest-1.0",
+    "update": "https://learn.microsoft.com/en-us/graph/api/user-update?view=graph-rest-1.0",
+    "sku": "https://learn.microsoft.com/en-us/graph/api/subscribedsku-list?view=graph-rest-1.0",
+    "license": "https://learn.microsoft.com/en-us/graph/api/user-assignlicense?view=graph-rest-1.0",
+    "group": "https://learn.microsoft.com/en-us/graph/api/group-post-groups?view=graph-rest-1.0",
+    "member": "https://learn.microsoft.com/en-us/graph/api/group-post-members?view=graph-rest-1.0",
+    "org": "https://learn.microsoft.com/en-us/graph/api/organization-list?view=graph-rest-1.0",
+    "exo": "https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell-v2?view=exchange-ps",
+    "spo": "https://learn.microsoft.com/powershell/sharepoint/sharepoint-online/connect-sharepoint-online",
+    "teams": "https://learn.microsoft.com/en-us/MicrosoftTeams/teams-powershell-install",
+    "teamslicense": "https://learn.microsoft.com/en-us/microsoftteams/user-access"
+  },
+  "findings": [
+    {
+      "id": "M36501",
+      "priority": "P1",
+      "area": "IDENTITY",
+      "source": {
+        "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+        "line": 47
+      },
+      "observation": "Global Administrator required for all exercises",
+      "recommendation": "Separate instructor provisioning from student task roles; no routine Global Administrator.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36502",
+      "priority": "P1",
+      "area": "GRAPH",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 98
+      },
+      "observation": "Six broad Graph scopes versus four in student guide",
+      "recommendation": "Split consent and sessions by task; omit unused application and site write scopes.",
+      "securityTask": "SBK15",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36503",
+      "priority": "P1",
+      "area": "HOST",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 85
+      },
+      "observation": "Unpinned Graph module in elevated legacy shell",
+      "recommendation": "Stage reviewed Graph v1.0 submodules and pin supported versions; no elevation or policy change by default.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36504",
+      "priority": "P1",
+      "area": "IDENTITY",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 116
+      },
+      "observation": "First verified domain selected implicitly",
+      "recommendation": "Use approved tenant ID and explicit verified lab domain; reject mismatch and use returned object IDs.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36505",
+      "priority": "P1",
+      "area": "IDENTITY",
+      "source": {
+        "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+        "line": 71
+      },
+      "observation": "Password profile and recording password",
+      "recommendation": "Unique disposable credentials through protected instructor workflow; no literals, logs or shared password files.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36506",
+      "priority": "P1",
+      "area": "IDENTITY",
+      "source": {
+        "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+        "line": 79
+      },
+      "observation": "New user assigned Global Administrator",
+      "recommendation": "Replace with ordinary user and task-specific delegated roles; privileged role assignment instructor-only optional lab.",
+      "securityTask": "SBK16",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36507",
+      "priority": "P1",
+      "area": "LICENSING",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 187
+      },
+      "observation": "Hard-coded E5 no Teams SKU",
+      "recommendation": "Discover actual SKU IDs, available units and service plans; validate usage location and Teams entitlement; skip if unavailable.",
+      "securityTask": "SBK15",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36508",
+      "priority": "P1",
+      "area": "GRAPH",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 213
+      },
+      "observation": "Group selected by display-name search",
+      "recommendation": "Capture returned group ID; verify ordinary non-role-assignable group and user ID; reject duplicates.",
+      "securityTask": "SBK15",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36509",
+      "priority": "P1",
+      "area": "EXCHANGE",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 253
+      },
+      "observation": "Exchange module install with Force and reused admin session",
+      "recommendation": "Separate approved EXO module process and scoped recipient RBAC; pin supported version.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36510",
+      "priority": "P1",
+      "area": "EXCHANGE",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 277
+      },
+      "observation": "Fixed room mailbox name and booking changes",
+      "recommendation": "Unique lab mailbox, scoped recipient write and calendar processing; verify booking using licensed lab sender.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36511",
+      "priority": "P1",
+      "area": "SHAREPOINT",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 331
+      },
+      "observation": "SharePoint admin URL derived from first verified domain",
+      "recommendation": "Instructor supplies exact approved admin URL and tenant identity; verify before writes.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36512",
+      "priority": "P2",
+      "area": "SHAREPOINT",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 353
+      },
+      "observation": "Legacy EHS#1 template, fixed site and asynchronous provisioning",
+      "recommendation": "Choose supported modern template after tenant check; unique URL, bounded polling and explicit owner; no assumption of fixed quota behavior.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36513",
+      "priority": "P1",
+      "area": "TEAMS",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 383
+      },
+      "observation": "Teams installation with Force and AllowClobber",
+      "recommendation": "Pin approved module in separate host; verify command origins, avoid blanket clobber and same privileged session.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36514",
+      "priority": "P1",
+      "area": "TEAMS",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 411
+      },
+      "observation": "Team selected by nonunique display name; assumes empty tenant",
+      "recommendation": "Capture GroupId, verify target and owner; use private disposable team and scoped membership.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36515",
+      "priority": "P1",
+      "area": "LICENSING",
+      "source": {
+        "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+        "line": 201
+      },
+      "observation": "Teams posting depends on user licensed with no-Teams SKU",
+      "recommendation": "Verify enabled Teams service plan separately; use synthetic harmless message; read-only fallback if license missing.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M36516",
+      "priority": "P1",
+      "area": "CLEANUP",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+        "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+        "line": 456
+      },
+      "observation": "Lab ends without full object or consent cleanup",
+      "recommendation": "Track IDs for users, groups, mailbox, site, team and grants; instructor-approved removal, retention-aware verification and disconnect all sessions.",
+      "securityTask": "SBK17",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "MP01",
+      "area": "GRAPH",
+      "operation": "Create ordinary user",
+      "permissionCandidate": "User.ReadWrite.All (delegated candidate); User.Create (application documented for create only)",
+      "roleCandidate": "User Administrator candidate; separate app-only design",
+      "source": "user",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP02",
+      "area": "GRAPH",
+      "operation": "Read approved verified domain",
+      "permissionCandidate": "Organization.Read.All (delegated candidate for required properties)",
+      "roleCandidate": "Instructor-provided domain preferred; User.Read returns limited organization fields",
+      "source": "org",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP03",
+      "area": "GRAPH",
+      "operation": "Update usage location",
+      "permissionCandidate": "User.ReadWrite.All (delegated candidate)",
+      "roleCandidate": "User Administrator candidate; property-specific restrictions apply",
+      "source": "update",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP04",
+      "area": "GRAPH",
+      "operation": "List subscribed SKUs",
+      "permissionCandidate": "LicenseAssignment.Read.All (delegated/application documented)",
+      "roleCandidate": "Supported directory role required for delegated use",
+      "source": "sku",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP05",
+      "area": "GRAPH",
+      "operation": "Assign license to ordinary user",
+      "permissionCandidate": "LicenseAssignment.ReadWrite.All (delegated/application documented)",
+      "roleCandidate": "License Administrator candidate",
+      "source": "license",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP06",
+      "area": "GRAPH",
+      "operation": "Create ordinary security group",
+      "permissionCandidate": "Group.ReadWrite.All (delegated); Group.Create (application create only)",
+      "roleCandidate": "Group creation policy and owner rules; Groups Administrator candidate if needed",
+      "source": "group",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP07",
+      "area": "GRAPH",
+      "operation": "Add user to ordinary group",
+      "permissionCandidate": "GroupMember.ReadWrite.All (delegated/application candidate)",
+      "roleCandidate": "Group owner or supported role; no role-assignable group",
+      "source": "member",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP08",
+      "area": "IDENTITY",
+      "operation": "Privileged role assignment (optional separate lab)",
+      "permissionCandidate": "Not requested in routine student Graph session",
+      "roleCandidate": "Instructor-only approved privileged role workflow; separate permission/role review before implementation",
+      "source": "graph",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP09",
+      "area": "EXCHANGE",
+      "operation": "Create room and configure booking",
+      "permissionCandidate": "Exchange recipient RBAC; no Graph scope substitution",
+      "roleCandidate": "Scoped recipient management roles candidate; test New-Mailbox and Set-CalendarProcessing separately",
+      "source": "exo",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP10",
+      "area": "SHAREPOINT",
+      "operation": "Create approved site",
+      "permissionCandidate": "SharePoint service authorization; no Graph scope substitution",
+      "roleCandidate": "SharePoint Administrator candidate for tenant provisioning; student site owner for site tasks",
+      "source": "spo",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP11",
+      "area": "TEAMS",
+      "operation": "Create team and manage members",
+      "permissionCandidate": "Teams service authorization; no Graph scope substitution",
+      "roleCandidate": "Approved team creator/owner subject to tenant policy; Teams Administrator only if required",
+      "source": "teams",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "MP12",
+      "area": "LICENSING",
+      "operation": "Verify Teams user entitlement",
+      "permissionCandidate": "Enabled Teams service plan and tenant policy; not an OAuth permission",
+      "roleCandidate": "Instructor verifies entitlement; no-Teams SKU alone insufficient",
+      "source": "teamslicense",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    }
+  ]
+}
