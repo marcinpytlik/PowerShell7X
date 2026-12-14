@@ -7,7 +7,7 @@
 | 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | VERIFIED (discovery and selected runtime fixtures) |
 | 01D | Audyt bezpieczeństwa i tożsamości | VERIFIED (static audit and design backlog) |
 | 01E | Audyt Az i Microsoft 365 | VERIFIED (static audit and design backlog) |
-| 01F | Audyt środowiska, zależności i cleanup | IN PROGRESS |
+| 01F | Audyt środowiska, zależności i cleanup | VERIFIED (static audit and design backlog) |
 | 01G | Priorytety modernizacji i backlog | PLANNED |
 | 01H | Regresja, raport końcowy, PR i akceptacja | PLANNED |
 
@@ -60,4 +60,4 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 
 - 01F.1 Upstream Laboratory Requirements Audit — VERIFIED (24 sources, 12 labs, 705 source minutes, six negative cases).
 - 01F.2 Modern Laboratory Architecture & Dependencies — VERIFIED (four profiles, three Windows VM roles, 12 lab mappings, eight negative cases).
-- 01F.3 Laboratory Backlog & Acceptance — IMPLEMENTED, local structural test pending.
+- 01F.3 Laboratory Backlog & Acceptance — VERIFIED (16 planned tasks, four profiles, 12 labs, 20 security and 28 cloud task IDs, acyclic prerequisites, eight negative cases; execution NOT_TESTED).
