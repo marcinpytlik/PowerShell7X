@@ -9,4 +9,8 @@
 - [Identity Modernization](IDENTITY-MODERNIZATION.md)
 - [Phase 01D.2 acceptance](../acceptance/PHASE-01D2.md)
 
- 01D.3: prioritized backlog and acceptance. No new runtime framework.
+- [01D.3 — Security Backlog](SECURITY-BACKLOG.md)
+- [Machine-readable backlog](security-backlog.json)
+- [Phase 01D acceptance](../acceptance/PHASE-01D.md)
+
+No new runtime framework.

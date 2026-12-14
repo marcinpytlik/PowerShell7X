@@ -47,5 +47,5 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 ## Phase 01D
 
 - 01D.1 Security & Identity Upstream Audit — VERIFIED (24 sources, 20 findings).
-- 01D.2 Modern Security Baseline & Identity Modernization — IMPLEMENTED, local structural test pending.
-- 01D.3 Security Backlog & Acceptance — PLANNED.
+- 01D.2 Modern Security Baseline & Identity Modernization — VERIFIED (14 standards, 20 findings covered, four negative cases).
+- 01D.3 Security Backlog & Acceptance — IMPLEMENTED, local structural test pending.

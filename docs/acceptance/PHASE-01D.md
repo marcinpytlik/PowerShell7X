@@ -1,0 +1,3 @@
+# Phase 01D — Security & Identity Audit Acceptance
+
+01D.1 and 01D.2 VERIFIED locally. 01D.3 IMPLEMENTED, local test pending. Scope: 24 traced source files, 20 audit findings (18 P1, 2 P2), 14 design standards, 20 modernization tasks, seven new negative cases. Final gate reuses 01D.1/01D.2 tests and checks task identity, priorities, exact traceability, environment, cleanup and execution policy. No runtime execution, no security certification, no cloud or AD configuration changes. All tasks remain PLANNED / NOT_TESTED; future delivery phases must implement and test them. Merge only after local acceptance.
