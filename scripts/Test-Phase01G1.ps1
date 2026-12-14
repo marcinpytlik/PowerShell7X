@@ -15,8 +15,31 @@ foreach ($kind in $expectedPaths.Keys) {
     $source=Read-Json $expectedPaths[$kind]
     $blob=git -C $root rev-parse ('ee8f6d105291650619495153c154450b02a54aba:'+$expectedPaths[$kind])
     if ($LASTEXITCODE -ne 0 -or $blob -cne $expectedHashes[$kind]) {throw 'Baseline Git blob mismatch'}
-    $baseline=git -C $root show ('ee8f6d105291650619495153c154450b02a54aba:'+$expectedPaths[$kind]) | Out-String | ConvertFrom-Json -DateKind String
-    if ($LASTEXITCODE -ne 0 -or ($source | ConvertTo-Json -Depth 40 -Compress) -cne ($baseline | ConvertTo-Json -Depth 40 -Compress)) {throw 'Working source differs from baseline'}
+    # Read raw Git bytes through a binary stream; do not use console code-page decoding.
+    $psi=[Diagnostics.ProcessStartInfo]::new()
+    $psi.FileName='git'
+    $psi.WorkingDirectory=$root
+    $psi.UseShellExecute=$false
+    $psi.RedirectStandardOutput=$true
+    $psi.RedirectStandardError=$true
+    foreach ($arg in @('cat-file','blob',$blob)) {$psi.ArgumentList.Add($arg)}
+    $process=[Diagnostics.Process]::new()
+    $process.StartInfo=$psi
+    $buffer=[IO.MemoryStream]::new()
+    try {
+        if (-not $process.Start()) {throw 'Git process failed to start'}
+        $stderr=$process.StandardError.ReadToEndAsync()
+        $process.StandardOutput.BaseStream.CopyTo($buffer)
+        $process.WaitForExit()
+        if ($process.ExitCode -ne 0) {throw "Git blob read failed: $kind $($stderr.GetAwaiter().GetResult())"}
+        $baselineText=[Text.UTF8Encoding]::new($false,$true).GetString($buffer.ToArray())
+        $baseline=$baselineText.TrimStart([char]0xFEFF) | ConvertFrom-Json -DateKind String
+    } finally {
+        $buffer.Dispose()
+        $process.Dispose()
+    }
+    if (($source | ConvertTo-Json -Depth 40 -Compress) -cne ($baseline | ConvertTo-Json -Depth 40 -Compress)) {throw "Working source differs from baseline: $kind ($($expectedPaths[$kind]))"}
+    Write-Host "Baseline source $kind PASS - $blob"
     $items=if ($kind -ceq 'COMPAT') {$source.rules} else {$source.tasks}
     if (@($items).Count -ne $expectedCounts[$kind]) {throw 'Source count mismatch'}
     foreach ($item in $items) {
