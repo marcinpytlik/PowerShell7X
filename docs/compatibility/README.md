@@ -41,3 +41,5 @@ Runtime NOT_TESTED.
 - [01C.4c — Training Runtime Scenarios](TRAINING-RUNTIME-SCENARIOS.md)
 
 - [01C.4d — Controlled Training Execution](CONTROLLED-TRAINING-EXECUTION.md)
+
+- [01C.4e — Cross-platform Training Tests](CROSS-PLATFORM-TRAINING.md)

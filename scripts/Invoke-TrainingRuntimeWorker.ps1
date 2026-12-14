@@ -1,8 +1,13 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidatePattern('^RT(?:0[1-9]|1[0-9]|2[0-4])$')][string]$ScenarioId)
+param([Parameter(Mandatory)][ValidatePattern('^RT(?:0[1-9]|1[0-9]|2[0-4])$')][string]$ScenarioId,[Parameter(Mandatory)][ValidateSet('WINPS51','PS76_WINDOWS','PS76_LINUX')][string]$ExpectedProfile)
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
+$v=$PSVersionTable.PSVersion
+$edition=$PSVersionTable.PSEdition
+$os=if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {'Windows'} elseif (Test-Path -LiteralPath '/proc/sys/kernel/ostype') {'Linux'} else {'Other'}
+$actualProfile=if ($edition -eq 'Desktop' -and $v.Major -eq 5 -and $v.Minor -eq 1 -and $os -eq 'Windows') {'WINPS51'} elseif ($edition -eq 'Core' -and $v.Major -eq 7 -and $v.Minor -eq 6 -and $os -eq 'Windows') {'PS76_WINDOWS'} elseif ($edition -eq 'Core' -and $v.Major -eq 7 -and $v.Minor -eq 6 -and $os -eq 'Linux') {'PS76_LINUX'} else {'UNSUPPORTED'}
+if ($actualProfile -cne $ExpectedProfile -or -not [Environment]::Is64BitProcess) { throw 'Worker engine identity mismatch' }
 $root=Split-Path -Parent $PSScriptRoot
 $plan=Get-Content -LiteralPath (Join-Path $root 'docs/compatibility/training-runtime-scenarios.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $bindings=Get-Content -LiteralPath (Join-Path $root 'docs/compatibility/local-runtime-bindings.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -27,4 +32,4 @@ try {
 if (Test-Path -LiteralPath $fixture) { throw 'Fixture cleanup failed' }
 if (-not $ok) { throw 'Fixture assertion failed' }
 # Emit only a bounded protocol token, not environment information.
-Write-Output ('TRAINING_PASS|'+$ScenarioId+'|'+$s[0].assertionId)
+Write-Output ('TRAINING_PASS|'+$ScenarioId+'|'+$s[0].assertionId+'|'+$actualProfile+'|'+$v.ToString()+'|'+$edition+'|'+$os+'|64')
