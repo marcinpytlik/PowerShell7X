@@ -1,24 +1,61 @@
 #Requires -Version 7.6
-<#
-.SYNOPSIS
-    Pokaż szyfrowanie DPAPI na Windows przy użyciu fikcyjnego sekretu; nie ujawniaj tekstu jawnego.
-.NOTES
-    Duration: 7 minutes. Training draft.
-#>
+[CmdletBinding()]
+param([switch]$PassThru)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$lab = Join-Path ([IO.Path]::GetTempPath()) ('SQLManiak-Demo-' + [guid]::NewGuid())
-[void](New-Item -ItemType Directory -Path $lab)
-try {
-    if (-not $IsWindows) { throw 'Windows DPAPI required' }
-    $secret=ConvertTo-SecureString 'lab-only-not-a-real-password' -AsPlainText -Force
-    $file=Join-Path $lab 'secret.txt'
+if (-not $IsWindows) { throw 'Windows DPAPI required' }
+
+# Compare UTF-16 code units without creating a managed plaintext string.
+function Test-LabSecureStringEqual {
+    param([Security.SecureString]$Left, [Security.SecureString]$Right)
+    if ($Left.Length -ne $Right.Length) { return $false }
+    $A = [IntPtr]::Zero
+    $B = [IntPtr]::Zero
     try {
-        $secret | ConvertFrom-SecureString | Set-Content -LiteralPath $file
-        $restored=Get-Content -LiteralPath $file | ConvertTo-SecureString
-        try { [pscustomobject]@{ RoundtripLengthMatches=($restored.Length -eq $secret.Length); Scope='Windows user/machine DPAPI' } }
-        finally { $restored.Dispose() }
-    } finally { $secret.Dispose() }
-} finally {
-    Remove-Item -LiteralPath $lab -Recurse -Force
+        $A = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Left)
+        $B = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Right)
+        $Diff = 0
+        for ($I = 0; $I -lt $Left.Length; $I++) {
+            $Diff = $Diff -bor (
+                [Runtime.InteropServices.Marshal]::ReadInt16($A, 2 * $I) -bxor
+                [Runtime.InteropServices.Marshal]::ReadInt16($B, 2 * $I)
+            )
+        }
+        return ($Diff -eq 0)
+    }
+    finally {
+        if ($A -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($A) }
+        if ($B -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($B) }
+    }
 }
+
+$Lab = Join-Path ([IO.Path]::GetTempPath()) ('SQLManiak-Demo-' + [guid]::NewGuid())
+[void](New-Item -ItemType Directory -Path $Lab)
+$Secret = $null
+$Different = $null
+$Restored = $null
+try {
+    # Deliberately fake fixtures of equal length.
+    $Secret = ConvertTo-SecureString 'lab-only-A' -AsPlainText -Force
+    $Different = ConvertTo-SecureString 'lab-only-B' -AsPlainText -Force
+    $File = Join-Path $Lab 'secret.txt'
+    $Secret | ConvertFrom-SecureString | Set-Content -LiteralPath $File
+    $Restored = Get-Content -LiteralPath $File | ConvertTo-SecureString
+    $Report = [pscustomobject]@{
+        RoundtripLengthMatches = ($Secret.Length -eq $Restored.Length)
+        RoundtripContentMatches = (Test-LabSecureStringEqual $Secret $Restored)
+        SameLengthDifferentContentRejected = (-not (Test-LabSecureStringEqual $Secret $Different))
+        Scope = 'Windows DPAPI current user'
+    }
+    if (-not $Report.RoundtripContentMatches -or -not $Report.SameLengthDifferentContentRejected) {
+        throw 'Secure string comparison failed'
+    }
+}
+finally {
+    if ($null -ne $Restored) { $Restored.Dispose() }
+    if ($null -ne $Different) { $Different.Dispose() }
+    if ($null -ne $Secret) { $Secret.Dispose() }
+    Remove-Item -LiteralPath $Lab -Recurse -Force
+}
+if ($PassThru) { return $Report }
+$Report | Format-List | Out-Host
