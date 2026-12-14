@@ -12,15 +12,11 @@ Phase 01C.3 is a frozen discovery baseline. Runtime evidence is a separate scena
 |---|---|
 | 01C.4a | Runtime Architecture & Evidence Schema |
 | 01C.4b | Command Safety Classification |
-| 01C.4c | Runtime Scenario Registry |
-| 01C.4d | Isolated Execution Engine |
-| 01C.4e | Module Importability Tests |
-| 01C.4f | Windows PowerShell 5.1 Runtime Tests |
-| 01C.4g | PowerShell 7.6 Windows Runtime Tests |
-| 01C.4h | PowerShell 7.6 Linux Runtime Tests |
-| 01C.4i | Functional & Semantic Comparison |
-| 01C.4j | Replacement Command Validation |
-| 01C.4k | Runtime Evidence Reconciliation |
-| 01C.4l | Quality Gate & Final Acceptance |
+| 01C.4c | Selected Training Runtime Scenarios |
+| 01C.4d | Controlled Execution |
+| 01C.4e | Cross-platform Tests |
+| 01C.4f | Runtime Report & Acceptance |
+
+Scope revised: 24 teaching scenarios rather than a universal runtime engine. Dedicated cloud and remoting labs remain separate.
 
 Test-Phase01C4A.ps1 takes explicit AcceptancePath from Phase 01C.3i and optional MatrixPath. It validates the saved acceptance manifest and matrix identity, not a repeat of full 3i independent audit. Synthetic registry hash is derived from serialized in-memory fixtures; no actual scenario approval or execution exists. All runtime statuses remain NOT_TESTED for real commands. Contract is a custom registry, not formal JSON Schema.

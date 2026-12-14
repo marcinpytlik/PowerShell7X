@@ -37,3 +37,5 @@ Runtime NOT_TESTED.
 - [01C.4 — Runtime Architecture](RUNTIME-ARCHITECTURE.md)
 
 - [01C.4b — Runtime Safety](RUNTIME-SAFETY.md)
+
+- [01C.4c — Training Runtime Scenarios](TRAINING-RUNTIME-SCENARIOS.md)

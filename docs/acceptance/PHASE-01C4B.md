@@ -1,3 +1,3 @@
 # Phase 01C.4b — Acceptance
 
-IMPLEMENTED; local tests NOT RUN. Static safety catalog for 188 candidates, 41 context review, 9 inherited flagged candidates, default deny on every row. Twelve fixtures, three negative policy cases, deterministic JSON/CSV. Actual category counts pending local generation; SX is an explicit unresolved classification, not a safety approval.
+VERIFIED locally on c9732ec, 2026-12-14. Phase 00 and 4a regression PASS on both Windows engines. Twelve safety fixtures, three negative cases, deterministic JSON/CSV and source identity PASS; exit 0. Formal catalog 70db6fb2-278d-44a2-9b57-1dc314984b33, 188 denied, 41 context review, 9 flagged identities. Counts S0=5, S1=19, S2=12, S3=9, S4=13, S5=28, S6=19, S7=2, SX=81. Clean Git. Execution NOT_TESTED.
