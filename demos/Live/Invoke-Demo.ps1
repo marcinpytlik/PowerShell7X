@@ -6,6 +6,8 @@ param(
     [Parameter(Mandatory,ParameterSetName='Instructor')]
     [Parameter(Mandatory,ParameterSetName='Expected')]
     [Parameter(Mandatory,ParameterSetName='RunSql')]
+    [Parameter(Mandatory,ParameterSetName='RunSigning')]
+    [Parameter(Mandatory,ParameterSetName='RunPreview')]
     [ValidatePattern('^\d{3}$')][string]$Id,
 
     [Parameter(Mandatory,ParameterSetName='RunGroup')]
@@ -25,7 +27,13 @@ param(
     [Parameter(ParameterSetName='Preflight')]
     [Parameter(ParameterSetName='Instructor')]
     [Parameter(ParameterSetName='Expected')]
-    [Parameter(ParameterSetName='RunSql')][switch]$PassThru,
+    [Parameter(ParameterSetName='RunSql')]
+    [Parameter(ParameterSetName='RunSigning')]
+    [Parameter(ParameterSetName='RunPreview')][switch]$PassThru,
+
+    [Parameter(Mandatory,ParameterSetName='RunSigning')][System.Security.Cryptography.X509Certificates.X509Certificate2]$LabCertificate,
+    [Parameter(Mandatory,ParameterSetName='RunSigning')][switch]$ApproveLabSigning,
+    [Parameter(Mandatory,ParameterSetName='RunPreview')][switch]$Preview,
 
     [Parameter(Mandatory,ParameterSetName='RunSql')][ValidateNotNullOrEmpty()][string]$ServerInstance,
     [Parameter(ParameterSetName='RunSql')][ValidateNotNullOrEmpty()][string]$Database = 'master',
@@ -38,6 +46,21 @@ Set-StrictMode -Version Latest
 $PSNativeCommandUseErrorActionPreference = $false
 
 $Mode = $PSCmdlet.ParameterSetName
+if ($Mode -eq 'RunPreview') {
+    if ($Id -cne '027' -or -not $Preview) { throw 'Preview requires explicit demo 027 and Preview switch' }
+}
+if ($Mode -eq 'RunSigning') {
+    if ($Id -cne '024') { throw 'Signing parameters require explicit demo 024' }
+    if (-not $ApproveLabSigning) { throw 'Explicit LAB signing approval required' }
+    if (-not $IsWindows) { throw 'Windows Authenticode required' }
+    if ($null -eq $LabCertificate -or -not $LabCertificate.HasPrivateKey) { throw 'Lab certificate requires private key' }
+    $Now = Get-Date
+    if ($LabCertificate.NotBefore -gt $Now -or $LabCertificate.NotAfter -le $Now) { throw 'Lab certificate is outside its validity period' }
+    $Eku = @($LabCertificate.Extensions | Where-Object { $_ -is [Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension] } | ForEach-Object { $_.EnhancedKeyUsages } | ForEach-Object { $_.Value })
+    if ('1.3.6.1.5.5.7.3.3' -notin $Eku) { throw 'Explicit code-signing EKU required' }
+    # Restrict optional runner signing to a self-issued LAB certificate.
+    if ($LabCertificate.Subject -cne $LabCertificate.Issuer) { throw 'Runner signing requires a self-issued LAB certificate' }
+}
 if ($Mode -eq 'RunSql') {
     if ($Id -cne '030') { throw 'SQL parameters require explicit demo 030' }
     if (-not $ApproveSqlLab) { throw 'Explicit SQL LAB approval required' }
@@ -115,7 +138,7 @@ $EnvironmentReport = if ($Mode -eq 'RunSql') {
     & (Join-Path $Root 'Test-DemoEnvironment.ps1') -PassThru
 }
 $Exe = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
-if ($Mode -ne 'RunSql' -and -not $EnvironmentReport.Checks.ChildPwsh) { throw 'Child PowerShell executable unavailable' }
+if ($Mode -notin @('RunSql','RunSigning','RunPreview') -and -not $EnvironmentReport.Checks.ChildPwsh) { throw 'Child PowerShell executable unavailable' }
 $Results = [Collections.Generic.List[object]]::new()
 $StopAfterFailure = $false
 foreach ($Demo in $Selected) {
@@ -128,6 +151,8 @@ foreach ($Demo in $Selected) {
     $ExecutionMode = 'None'
     $SqlHealth = $null
     $ErrorId = $null
+    $Signing = $null
+    $PreviewRequested = ($Mode -eq 'RunPreview')
 
     if ($StopAfterFailure) { $Reason = 'Not run after previous failure' }
     elseif ($Demo.id -ceq '030' -and $Mode -ne 'RunSql') { $Reason = 'SQL execution requires explicit endpoint and LAB approval; no connection attempted' }
@@ -178,6 +203,38 @@ foreach ($Demo in $Selected) {
     elseif ($Check[0].Status -ne 'READY') {
         $Reason = "Preflight $($Check[0].Status): " + ((@($Check[0].Missing) + @($Check[0].Review)) -join '; ')
     }
+    elseif ($Mode -eq 'RunPreview' -and (-not $EnvironmentReport.Checks.InteractiveHint -or [Console]::IsInputRedirected)) {
+        $Reason = 'Interactive preview requires an interactive host with nonredirected input'
+    }
+    elseif ($Mode -in @('RunSigning','RunPreview')) {
+        $ExecutionMode = 'InProcess'
+        $Watch = [Diagnostics.Stopwatch]::StartNew()
+        try {
+            if ($Mode -eq 'RunSigning') {
+                $Output = @(& (Get-DemoPath $Demo) -LabCertificate $LabCertificate -PassThru)
+                if ($Output.Count -ne 1 -or $Output[0].UnsignedStatus -ne 'NotSigned') { throw 'Unexpected signing report' }
+                $Evidence = $Output[0].OptionalSigning
+                if ($Evidence.Status -ne 'PASS' -or -not $Evidence.SignerMatches -or -not $Evidence.SignatureBlockPresent -or
+                    $Evidence.TamperedStatus -ne 'HashMismatch' -or -not $Evidence.HashChanged -or
+                    -not (($Evidence.SignedStatus -eq 'Valid' -and $Evidence.TrustEvidence -eq 'WindowsValid') -or
+                    ($Evidence.SignedStatus -in @('NotTrusted','UnknownError') -and $Evidence.TrustEvidence -eq 'UntrustedRootCorroborated'))) {
+                    throw 'Signing evidence rejected'
+                }
+                $Signing = $Output[0]
+            }
+            else {
+                # Demo 027 forbids Preview plus its own PassThru. Runner PassThru is independent.
+                & (Get-DemoPath $Demo) -Preview | Out-Host
+            }
+            $Status = 'PASS'
+        }
+        catch {
+            $Status = 'FAIL'
+            $Reason = 'Optional demonstration failed; inspect LAB diagnostics separately'
+            $ErrorId = $_.Exception.GetType().FullName
+        }
+        finally { $Watch.Stop(); $DurationMs = $Watch.ElapsedMilliseconds }
+    }
     else {
         $ExecutionMode = 'ChildProcess'
         $Watch = [Diagnostics.Stopwatch]::StartNew()
@@ -200,6 +257,7 @@ foreach ($Demo in $Selected) {
         Id = $Demo.id; Name = $Demo.name; Group = $Demo.group
         Status = $Status; ExitCode = $ExitCode; DurationMs = $DurationMs; Reason = $Reason
         ExecutionMode = $ExecutionMode; SqlHealth = $SqlHealth; ErrorType = $ErrorId
+        Signing = $Signing; PreviewRequested = $PreviewRequested
     })
 }
 $Report = [pscustomobject]@{
@@ -213,6 +271,10 @@ $Report = [pscustomobject]@{
 }
 if ($PassThru) { return $Report }
 foreach ($Row in $Report.Results) {
+    if ($null -ne $Row.Signing) {
+        $Row.Signing | Select-Object UnsignedStatus,RuntimeStatus | Format-List | Out-Host
+        $Row.Signing.OptionalSigning | Format-List | Out-Host
+    }
     if ($null -ne $Row.SqlHealth) {
         $Row.SqlHealth.Connection | Format-List | Out-Host
         $Row.SqlHealth.VisibleDatabases | Format-Table -AutoSize | Out-Host
@@ -222,4 +284,4 @@ foreach ($Row in $Report.Results) {
 $Report.Results | Select-Object Id,Name,Status,ExecutionMode,ExitCode,DurationMs,Reason | Format-Table -Wrap -AutoSize | Out-Host
 $Report.Summary | Format-List | Out-Host
 if ($Report.Summary.Failed -gt 0) { throw 'One or more demonstrations failed' }
-if ($Mode -in @('RunId','RunSql') -and $Report.Summary.Skipped -gt 0) { throw 'Requested demonstration was skipped' }
+if ($Mode -in @('RunId','RunSql','RunSigning','RunPreview') -and $Report.Summary.Skipped -gt 0) { throw 'Requested demonstration was skipped' }
