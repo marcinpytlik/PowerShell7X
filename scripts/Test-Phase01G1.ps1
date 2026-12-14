@@ -50,7 +50,11 @@ foreach ($kind in $expectedPaths.Keys) {
 function Assert-Consolidated($a) {
     if ($a.schemaVersion -ne 1 -or $a.scope -cne 'CONSOLIDATED_MODERNIZATION_TRACEABILITY' -or $a.baselineCommit -cne 'ee8f6d105291650619495153c154450b02a54aba' -or $a.sources.Count -ne 4 -or $a.sourceEntries.Count -ne 98 -or $a.packages.Count -ne 14) {throw 'Invalid header'}
     $q=$a.compatibilityReconciliation
-    if ($q.status -cne 'RECONCILIATION_REQUIRED' -or $q.trackedRules -ne 34 -or $q.previousGeneratedProposals -ne 33 -or $q.previousUnknownCells -ne 369 -or $q.previousDependencyCells -ne 44 -or $q.previousContextReview -ne 41 -or $q.generatedArtifact -cne 'artifacts/phase-01c2d/modernization-backlog.json' -or [string]::IsNullOrWhiteSpace($q.note)) {throw 'Invalid reconciliation state'}
+    if ($q.status -cne 'RECONCILED_REPORTED_LOCAL' -or $q.trackedRules -ne 34 -or $q.previousGeneratedProposals -ne 33 -or $q.previousUnknownCells -ne 369 -or $q.previousDependencyCells -ne 44 -or $q.previousContextReview -ne 41 -or $q.generatedArtifact -cne 'artifacts/phase-01c2d/modernization-backlog.json' -or [string]::IsNullOrWhiteSpace($q.note)) {throw 'Invalid reconciliation state'}
+    $evidence=$q.evidence
+    if ($evidence.acceptedCommit -cne '56fd2c3fe67c0517636559b1d1e2b3f3321ee85d' -or $evidence.upstreamCommit -cne 'd0057f27222e9084e9555e1f184831627e023908' -or $evidence.currentRulesSha256 -cne '3F2E6228315358EA40FD86A8B46E0AA8CF648A95CD1F5DD723E845C18E053218' -or $evidence.historicalRulesSha256 -cne $evidence.currentRulesSha256 -or $evidence.uniqueGeneratedKeys -ne 33 -or $evidence.onlyRules.Count -ne 1 -or $evidence.onlyRules[0] -cne 'restart-service|PS76_LINUX' -or $evidence.onlyGenerated.Count -ne 0 -or $evidence.sourceMatches -ne 0 -or $evidence.matrixMatches -ne 0 -or $evidence.additionalRulePackage -cne 'MWP05' -or $evidence.disposition -cne 'RETAIN_AS_EXTENSION_NOT_TESTED') {throw 'Invalid reconciliation evidence'}
+    $extraPackage=@($a.packages | Where-Object id -CEQ 'MWP05')
+    if ($extraPackage.Count -ne 1 -or @($extraPackage[0].sourceRefs | Where-Object {$_.source -ceq 'COMPAT' -and $_.id -ceq 'restart-service|PS76_LINUX'}).Count -ne 1) {throw 'Invalid reconciliation evidence'}
     $sources=@{}
     foreach ($s in $a.sources) {
         if ($s.id -cnotin $expectedPaths.Keys -or $sources.ContainsKey($s.id) -or $s.path -cne $expectedPaths[$s.id] -or $s.blobSha -cne $expectedHashes[$s.id] -or $s.count -ne $expectedCounts[$s.id]) {throw 'Invalid source descriptor'}
@@ -84,7 +88,7 @@ function Assert-Consolidated($a) {
 $a=Read-Json $path
 Assert-Consolidated $a
 Write-Host '98 tracked source records, 14 packages, exact preservation and unique primary traceability PASS'
-foreach ($case in @('wrong source blob','duplicate source','changed source record','duplicate mapping','missing mapping','unknown mapping','fabricated execution','wrong priority','fabricated reconciliation')) {
+foreach ($case in @('wrong source blob','duplicate source','changed source record','duplicate mapping','missing mapping','unknown mapping','fabricated execution','wrong priority','fabricated reconciliation','changed reconciliation evidence')) {
     $bad=Read-Json $path
     switch ($case) {
         'wrong source blob' {$bad.sources[0].blobSha='wrong'}
@@ -96,13 +100,14 @@ foreach ($case in @('wrong source blob','duplicate source','changed source recor
         'fabricated execution' {$bad.packages[0].execution='PASS'}
         'wrong priority' {$bad.packages[0].priority='P2'}
         'fabricated reconciliation' {$bad.compatibilityReconciliation.status='VERIFIED'}
+        'changed reconciliation evidence' {$bad.compatibilityReconciliation.evidence.sourceMatches=1}
     }
     $rejected=$false
     try {Assert-Consolidated $bad} catch {
-        if ($_.Exception.Message -cin @('Invalid source descriptor','Invalid source identity','Source record mismatch','Invalid primary mapping','Incomplete traceability','Invalid execution status','Invalid priority','Invalid reconciliation state')) {$rejected=$true} else {throw}
+        if ($_.Exception.Message -cin @('Invalid source descriptor','Invalid source identity','Source record mismatch','Invalid primary mapping','Incomplete traceability','Invalid execution status','Invalid priority','Invalid reconciliation state','Invalid reconciliation evidence')) {$rejected=$true} else {throw}
     }
     if (-not $rejected) {throw "Invalid consolidation accepted: $case"}
     Write-Host "Rejected: $case PASS"
 }
-Write-Host 'COMPATIBILITY RECONCILIATION_REQUIRED - 34 tracked rules versus 33 historical generated proposals.'
-Write-Host 'PHASE 01G.1 PASS - 98 tracked source records, 14 packages, 9 negative cases; execution NOT_TESTED.'
+Write-Host 'COMPATIBILITY RECONCILED_REPORTED_LOCAL - 33 matched keys, 1 retained extension rule; recorded evidence checked, historical artifacts not rerun.'
+Write-Host 'PHASE 01G.1 PASS - 98 tracked source records, 14 packages, 10 negative cases; execution NOT_TESTED.'

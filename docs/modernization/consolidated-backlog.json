@@ -29,14 +29,29 @@
     }
   ],
   "compatibilityReconciliation": {
-    "status": "RECONCILIATION_REQUIRED",
+    "status": "RECONCILED_REPORTED_LOCAL",
     "trackedRules": 34,
     "previousGeneratedProposals": 33,
     "previousUnknownCells": 369,
     "previousDependencyCells": 44,
     "previousContextReview": 41,
     "generatedArtifact": "artifacts/phase-01c2d/modernization-backlog.json",
-    "note": "Historical counts from Phase 01C; generated artifact not tracked. Compare exact effective command/platform pairs and source identities locally; identify unmatched rules or multiple source identities per rule. Do not infer the unmatched rule from counts or treat historical unknowns as current runtime failures."
+    "note": "User-reported local comparison on 56fd2c3: 33 unique generated command/platform pairs all match tracked rules; the single additional rule has no effective-name match in the historical source catalog or matrix. Retained as proposed extension, not a missing upstream migration. Historical artifacts not independently retrieved or rerun by the assistant.",
+    "evidence": {
+      "acceptedCommit": "56fd2c3fe67c0517636559b1d1e2b3f3321ee85d",
+      "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+      "currentRulesSha256": "3F2E6228315358EA40FD86A8B46E0AA8CF648A95CD1F5DD723E845C18E053218",
+      "historicalRulesSha256": "3F2E6228315358EA40FD86A8B46E0AA8CF648A95CD1F5DD723E845C18E053218",
+      "uniqueGeneratedKeys": 33,
+      "onlyRules": [
+        "restart-service|PS76_LINUX"
+      ],
+      "onlyGenerated": [],
+      "sourceMatches": 0,
+      "matrixMatches": 0,
+      "additionalRulePackage": "MWP05",
+      "disposition": "RETAIN_AS_EXTENSION_NOT_TESTED"
+    }
   },
   "sourceEntries": [
     {

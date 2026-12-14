@@ -1,7 +1,9 @@
 # Phase 01G.1 — Acceptance
 
-IMPLEMENTED; local structural test pending. 98 tracked source records (34 compatibility rules, 20 security, 28 cloud, 16 laboratory), 14 packages, exact source record preservation and unique primary traceability, nine negative cases. No execution. Historical generated compatibility backlog had 33 proposals; exact correspondence remains RECONCILIATION_REQUIRED, not a verified 97-item mapping. Unknown/dependency/context-review counts preserved as historical review obligations. Priorities provisional; dependencies and delivery plan deferred to 01G.2.
+Local structural validation PASS on 56fd2c3, 2026-12-14: four pinned source blobs, 98 exact source records, 14 packages, unique primary traceability, nine negative cases, Phase 00 and 01D–01F regression, clean Git. Initial 5c9b04d comparison failed; binary Git blob reading with strict UTF-8 corrected the observed failure. Exact underlying cause was not independently isolated.
 
-## Local validation correction
+## Compatibility reconciliation
 
-Initial local run at 5c9b04d failed while comparing a working source to a Git blob read through the native text pipeline (exit 1). The independent 98/98 mapping count and preceding regression passed. Root cause not yet proven; replace text-pipeline Git decoding with raw binary stream and strict UTF-8 decoding, preserve pinned blob and complete parsed-record comparisons, report source name on failure. Retest pending. Local diagnostic confirmed 34 tracked rules and 33 unique generated proposal keys; exact set difference not yet captured.
+User-reported local diagnostics: 34 tracked rules, 33 unique generated keys, 33 matched keys, zero generated-only keys, one rule-only key `restart-service|PS76_LINUX`. Both rules SHA256 values 3F2E6228315358EA40FD86A8B46E0AA8CF648A95CD1F5DD723E845C18E053218. Historical upstream d0057f27222e9084e9555e1f184831627e023908. Zero effective-name matches for Restart-Service in historical source catalog and matrix. Retained in MWP05 as an untested extension. Original local artifacts not independently retrieved. Historical 369 unknown cells, 44 dependency cells and 41 context-review entries remain separate review obligations.
+
+Updated validator checks recorded evidence and adds a tenth negative case; retest pending. All packages PLANNED / NOT_TESTED. No provisioning or runtime validation. Priorities provisional; roadmap next.
