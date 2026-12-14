@@ -2,9 +2,9 @@
 
 30 autorskich demonstracji (5–7 minut), niezależnych od demos/Runtime i głównej numeracji faz kursu. Publiczne materiały, bez prywatnych notatek i kluczy ocen.
 
-Status: rozwój Instructor Edition; 30 demonstracji z dokumentacją instruktorską, LD-03G.2 oczekuje na lokalną akceptację runnera. Wcześniejsze testy wykonawcze nie zastępują regresji nowego runnera.
+Status: rozwój Instructor Edition; 30 demonstracji z dokumentacją instruktorską, LD-03G.3A oczekuje na lokalną akceptację SQL guards. Wcześniejsze testy wykonawcze nie zastępują regresji nowego runnera.
 
-[Katalog](DEMO-CATALOG.md) · [Przewodnik](INSTRUCTOR-GUIDE.md) · [Preflight](PREFLIGHT.md) · [Runner](RUNNER.md)
+[Katalog](DEMO-CATALOG.md) · [Przewodnik](INSTRUCTOR-GUIDE.md) · [Preflight](PREFLIGHT.md) · [Runner](RUNNER.md) · [SQL Guards](SQL-GUARDS.md)
 
 ```powershell
 pwsh -NoProfile -File ./demos/Live/Invoke-Demo.ps1 -List
@@ -13,4 +13,4 @@ pwsh -NoProfile -File ./demos/Live/Invoke-Demo.ps1 -Id 011
 pwsh -NoProfile -File ./demos/Live/Test-Demos.ps1
 ```
 
-Wymagania: PowerShell 7.6 lub nowszy zgodnie z #Requires; wybrane demonstracje Windows, Pester 5, ThreadJob lub SqlServer (tylko zatwierdzony lab). Brak automatycznej instalacji modułów. Demo 030 jest pomijane przez runner do czasu wdrożenia jawnych bramek SQL w LD-03G.3.
+Wymagania: PowerShell 7.6 lub nowszy zgodnie z #Requires; wybrane demonstracje Windows, Pester 5, ThreadJob lub SqlServer (tylko zatwierdzony lab). Brak automatycznej instalacji modułów. Demo 030 wymaga jawnego trybu SQL, zatwierdzenia LAB i endpointu; wykonanie grupy zawsze je pomija.
