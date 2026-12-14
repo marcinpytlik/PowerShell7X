@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "mode": "TRAINING_PLAN_ONLY",
+  "executionPolicy": "DENY_ALL",
+  "scenarios": [
+    {
+      "id": "RT01",
+      "title": "Date and time",
+      "sourceKey": "get-date",
+      "trainingModule": "M02",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Fixed date, numeric fields only",
+      "assertionId": "YEAR_MONTH_DAY",
+      "expected": "2024-02-29",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT02",
+      "title": "Time intervals",
+      "sourceKey": "new-timespan",
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Fixed seconds and minutes",
+      "assertionId": "TOTAL_SECONDS",
+      "expected": "90",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT03",
+      "title": "Random numbers",
+      "sourceKey": "get-random",
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Integer range 1 through 9",
+      "assertionId": "INTEGER_IN_RANGE",
+      "expected": "1..9",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT04",
+      "title": "JSON serialization",
+      "sourceKey": "convertto-json",
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Primitive object with Name and Count",
+      "assertionId": "JSON_FIELDS",
+      "expected": "Name=Lab;Count=2",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT05",
+      "title": "CSV serialization",
+      "sourceKey": "convertto-csv",
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Two primitive objects; explicit NoTypeInformation",
+      "assertionId": "CSV_ROWS",
+      "expected": "2",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT06",
+      "title": "CliXML export",
+      "sourceKey": "export-clixml",
+      "trainingModule": "M06",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Non-secret primitive fixture in temporary directory",
+      "assertionId": "FILE_AND_ROUNDTRIP",
+      "expected": "Name=Lab",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT07",
+      "title": "CSV round trip",
+      "sourceKey": "import-csv",
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Two rows in temporary directory; explicit UTF8",
+      "assertionId": "CSV_ROUNDTRIP",
+      "expected": "2",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT08",
+      "title": "Filesystem navigation",
+      "sourceKey": "set-location",
+      "trainingModule": "M04",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Temporary directory; restore location",
+      "assertionId": "LOCATION_RESTORED",
+      "expected": "true",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT09",
+      "title": "Create test directory",
+      "sourceKey": "new-item",
+      "trainingModule": "M04",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Unique child directory under temporary root",
+      "assertionId": "DIRECTORY_EXISTS",
+      "expected": "true",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT10",
+      "title": "Rename test file",
+      "sourceKey": "rename-item",
+      "trainingModule": "M04",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Rename fixture file inside temporary root",
+      "assertionId": "RENAME_PRESERVES_CONTENT",
+      "expected": "true",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT11",
+      "title": "Read fixture content",
+      "sourceKey": "get-content",
+      "trainingModule": "M04",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "UTF8 fixture containing two lines",
+      "assertionId": "LINES_EQUAL",
+      "expected": "alpha,beta",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT12",
+      "title": "Write fixture output",
+      "sourceKey": "out-file",
+      "trainingModule": "M04",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Write literal text to temporary file; explicit UTF8",
+      "assertionId": "TEXT_EQUAL",
+      "expected": "Lab",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT13",
+      "title": "Aliases",
+      "sourceKey": "get-alias",
+      "trainingModule": "M01",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Read built-in cd alias only; no invocation of alias",
+      "assertionId": "ALIAS_TARGET",
+      "expected": "Set-Location",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT14",
+      "title": "Variables and scope",
+      "sourceKey": "get-variable",
+      "trainingModule": "M06",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Dedicated variable in fresh process",
+      "assertionId": "VARIABLE_VALUE",
+      "expected": "42",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT15",
+      "title": "Object inspection",
+      "sourceKey": "get-member",
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Primitive PSCustomObject fixture",
+      "assertionId": "PROPERTY_PRESENT",
+      "expected": "Name",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT16",
+      "title": "Processes",
+      "sourceKey": "get-process",
+      "trainingModule": "M02",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Current process ID only; no full process inventory",
+      "assertionId": "PID_MATCH",
+      "expected": "current-process",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT17",
+      "title": "Services",
+      "sourceKey": "get-service",
+      "trainingModule": "M02",
+      "route": "PLATFORM_LAB",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS"
+      ],
+      "fixture": "Read only named service in Windows lab; no state change",
+      "assertionId": "SERVICE_NAME",
+      "expected": "explicit-lab-service",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT18",
+      "title": "Pipeline",
+      "sourceKey": null,
+      "trainingModule": "M03",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Fixed integer array and fixed trusted predicate; no user scriptblocks",
+      "assertionId": "PIPELINE_RESULT",
+      "expected": "2,4",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT19",
+      "title": "WMI versus CIM",
+      "sourceKey": "get-wmiobject",
+      "trainingModule": "M05",
+      "route": "PLATFORM_LAB",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS"
+      ],
+      "fixture": "Local Windows lab; read Win32_OperatingSystem only; compare CIM on both Windows profiles",
+      "assertionId": "OS_QUERY_RESULT",
+      "expected": "nonempty",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT20",
+      "title": "Windows event logs",
+      "sourceKey": "get-winevent",
+      "trainingModule": "M02",
+      "route": "PLATFORM_LAB",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS"
+      ],
+      "fixture": "Dedicated Windows lab; bounded query; no raw events in evidence",
+      "assertionId": "EVENT_QUERY_CONTRACT",
+      "expected": "bounded",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT21",
+      "title": "Execution policy",
+      "sourceKey": null,
+      "trainingModule": "M07",
+      "route": "PLATFORM_LAB",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Read policy only; no policy modification; compare platform semantics",
+      "assertionId": "POLICY_READ_ONLY",
+      "expected": "true",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT22",
+      "title": "Background jobs",
+      "sourceKey": "get-job",
+      "trainingModule": "M11",
+      "route": "PLATFORM_LAB",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Trusted fixed computation in fresh process; bounded wait and cleanup",
+      "assertionId": "JOB_RESULT_AND_CLEANUP",
+      "expected": "42",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT23",
+      "title": "Module import and versions",
+      "sourceKey": null,
+      "trainingModule": "M07",
+      "route": "PLATFORM_LAB",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Reviewed local fixture module only; no package installation or network",
+      "assertionId": "PINNED_MODULE_VERSION",
+      "expected": "1.0.0",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    },
+    {
+      "id": "RT24",
+      "title": "Error handling",
+      "sourceKey": null,
+      "trainingModule": "M07",
+      "route": "LOCAL",
+      "profiles": [
+        "WINPS51",
+        "PS76_WINDOWS",
+        "PS76_LINUX"
+      ],
+      "fixture": "Fixed synthetic exception and catch; no arbitrary script text",
+      "assertionId": "ERROR_CAUGHT",
+      "expected": "true",
+      "timeoutSeconds": 30,
+      "approval": "DENIED",
+      "execution": "NOT_TESTED",
+      "network": "DENIED"
+    }
+  ]
+}

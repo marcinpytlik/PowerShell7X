@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "mode": "STATIC_SAFETY_CLASSIFICATION",
+  "executionPolicy": "DENY_ALL",
+  "categories": [
+    {
+      "id": "S0",
+      "category": "FIXTURE_COMPUTATION",
+      "sideEffects": "NONE",
+      "dependency": "NONE",
+      "privilege": "UNPRIVILEGED"
+    },
+    {
+      "id": "S1",
+      "category": "LOCAL_READ",
+      "sideEffects": "POTENTIAL_DATA_DISCLOSURE",
+      "dependency": "PARAMETER_DEPENDENT",
+      "privilege": "RESOURCE_ACL"
+    },
+    {
+      "id": "S2",
+      "category": "FIXTURE_MUTATION",
+      "sideEffects": "WRITE_OR_SESSION_STATE",
+      "dependency": "PARAMETER_DEPENDENT",
+      "privilege": "RESOURCE_ACL"
+    },
+    {
+      "id": "S3",
+      "category": "SYSTEM_MUTATION",
+      "sideEffects": "SYSTEM_OR_PROCESS_STATE",
+      "dependency": "PARAMETER_DEPENDENT",
+      "privilege": "MAY_REQUIRE_ELEVATION"
+    },
+    {
+      "id": "S4",
+      "category": "SECURITY_SENSITIVE",
+      "sideEffects": "SECURITY_OR_CODE_EXECUTION",
+      "dependency": "PARAMETER_DEPENDENT",
+      "privilege": "MAY_REQUIRE_ELEVATION"
+    },
+    {
+      "id": "S5",
+      "category": "EXTERNAL_DEPENDENCY",
+      "sideEffects": "NETWORK_OR_EXTERNAL_STATE",
+      "dependency": "EXTERNAL_OR_NETWORK",
+      "privilege": "EXTERNAL_AUTH_OR_ACL"
+    },
+    {
+      "id": "S6",
+      "category": "REMOTE_OR_DYNAMIC_EXECUTION",
+      "sideEffects": "ARBITRARY_OR_REMOTE_EXECUTION",
+      "dependency": "PARAMETER_DEPENDENT",
+      "privilege": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "S7",
+      "category": "DESTRUCTIVE",
+      "sideEffects": "DELETION_OR_IRREVERSIBLE_CHANGE",
+      "dependency": "PARAMETER_DEPENDENT",
+      "privilege": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "SX",
+      "category": "UNCLASSIFIED",
+      "sideEffects": "UNKNOWN",
+      "dependency": "UNKNOWN",
+      "privilege": "UNKNOWN"
+    }
+  ],
+  "rules": [
+    {
+      "name": "Add-ADGroupMember",
+      "category": "S5"
+    },
+    {
+      "name": "Add-AzVMDataDisk",
+      "category": "S5"
+    },
+    {
+      "name": "Add-Content",
+      "category": "S2"
+    },
+    {
+      "name": "Add-PSSnapin",
+      "category": "S4"
+    },
+    {
+      "name": "Clear-Content",
+      "category": "S7"
+    },
+    {
+      "name": "Clear-Disk",
+      "category": "S7"
+    },
+    {
+      "name": "Clear-EventLog",
+      "category": "S7"
+    },
+    {
+      "name": "Clear-History",
+      "category": "S7"
+    },
+    {
+      "name": "Clear-Variable",
+      "category": "S2"
+    },
+    {
+      "name": "Compare-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Connect-AzAccount",
+      "category": "S5"
+    },
+    {
+      "name": "Connect-ExchangeOnline",
+      "category": "S5"
+    },
+    {
+      "name": "Connect-MgGraph",
+      "category": "S5"
+    },
+    {
+      "name": "Connect-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "ConvertFrom-Csv",
+      "category": "S0"
+    },
+    {
+      "name": "ConvertFrom-Json",
+      "category": "S0"
+    },
+    {
+      "name": "ConvertFrom-SecureString",
+      "category": "S4"
+    },
+    {
+      "name": "ConvertTo-Csv",
+      "category": "S0"
+    },
+    {
+      "name": "ConvertTo-Json",
+      "category": "S0"
+    },
+    {
+      "name": "ConvertTo-SecureString",
+      "category": "S4"
+    },
+    {
+      "name": "Copy-Item",
+      "category": "S2"
+    },
+    {
+      "name": "Disable-NetFirewallRule",
+      "category": "S4"
+    },
+    {
+      "name": "Disable-PSRemoting",
+      "category": "S4"
+    },
+    {
+      "name": "Disable-ScheduledTask",
+      "category": "S3"
+    },
+    {
+      "name": "Disconnect-AzAccount",
+      "category": "S5"
+    },
+    {
+      "name": "Disconnect-ExchangeOnline",
+      "category": "S5"
+    },
+    {
+      "name": "Disconnect-MgGraph",
+      "category": "S5"
+    },
+    {
+      "name": "Disconnect-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "Enable-NetFirewallRule",
+      "category": "S4"
+    },
+    {
+      "name": "Enable-PSRemoting",
+      "category": "S4"
+    },
+    {
+      "name": "Enable-ScheduledTask",
+      "category": "S3"
+    },
+    {
+      "name": "Enter-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "Exit-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "Export-Clixml",
+      "category": "S2"
+    },
+    {
+      "name": "Export-Csv",
+      "category": "S2"
+    },
+    {
+      "name": "Find-Module",
+      "category": "S5"
+    },
+    {
+      "name": "ForEach-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Format-Custom",
+      "category": "SX"
+    },
+    {
+      "name": "Format-List",
+      "category": "SX"
+    },
+    {
+      "name": "Format-Table",
+      "category": "SX"
+    },
+    {
+      "name": "Format-Volume",
+      "category": "S7"
+    },
+    {
+      "name": "Format-Wide",
+      "category": "SX"
+    },
+    {
+      "name": "Get-Acl",
+      "category": "S4"
+    },
+    {
+      "name": "Get-ADComputer",
+      "category": "S5"
+    },
+    {
+      "name": "Get-ADGroup",
+      "category": "S5"
+    },
+    {
+      "name": "Get-ADGroupMember",
+      "category": "S5"
+    },
+    {
+      "name": "Get-ADOrganizationalUnit",
+      "category": "S5"
+    },
+    {
+      "name": "Get-ADUser",
+      "category": "S5"
+    },
+    {
+      "name": "Get-Alias",
+      "category": "S1"
+    },
+    {
+      "name": "Get-AuthenticodeSignature",
+      "category": "S4"
+    },
+    {
+      "name": "Get-AzNetworkInterface",
+      "category": "S5"
+    },
+    {
+      "name": "Get-AzPublicIpAddress",
+      "category": "S5"
+    },
+    {
+      "name": "Get-AzResourceGroup",
+      "category": "S5"
+    },
+    {
+      "name": "Get-AzSubscription",
+      "category": "S5"
+    },
+    {
+      "name": "Get-AzVM",
+      "category": "S5"
+    },
+    {
+      "name": "Get-ChildItem",
+      "category": "S1"
+    },
+    {
+      "name": "Get-CimInstance",
+      "category": "S6"
+    },
+    {
+      "name": "Get-Command",
+      "category": "SX"
+    },
+    {
+      "name": "Get-ComputerInfo",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Content",
+      "category": "S1"
+    },
+    {
+      "name": "Get-ControlPanelItem",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Credential",
+      "category": "S4"
+    },
+    {
+      "name": "Get-Culture",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Date",
+      "category": "S1"
+    },
+    {
+      "name": "Get-EventLog",
+      "category": "S1"
+    },
+    {
+      "name": "Get-ExecutionPolicy",
+      "category": "S4"
+    },
+    {
+      "name": "Get-FileHash",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Help",
+      "category": "SX"
+    },
+    {
+      "name": "Get-History",
+      "category": "S1"
+    },
+    {
+      "name": "Get-HotFix",
+      "category": "S1"
+    },
+    {
+      "name": "Get-InstalledModule",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Item",
+      "category": "S1"
+    },
+    {
+      "name": "Get-ItemProperty",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Job",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Location",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Mailbox",
+      "category": "S5"
+    },
+    {
+      "name": "Get-Member",
+      "category": "S1"
+    },
+    {
+      "name": "Get-MgGroup",
+      "category": "S5"
+    },
+    {
+      "name": "Get-MgUser",
+      "category": "S5"
+    },
+    {
+      "name": "Get-Module",
+      "category": "SX"
+    },
+    {
+      "name": "Get-NetAdapter",
+      "category": "S1"
+    },
+    {
+      "name": "Get-NetFirewallRule",
+      "category": "S1"
+    },
+    {
+      "name": "Get-NetIPAddress",
+      "category": "S1"
+    },
+    {
+      "name": "Get-NetIPConfiguration",
+      "category": "S1"
+    },
+    {
+      "name": "Get-PfxCertificate",
+      "category": "S4"
+    },
+    {
+      "name": "Get-Process",
+      "category": "S1"
+    },
+    {
+      "name": "Get-PSDrive",
+      "category": "S1"
+    },
+    {
+      "name": "Get-PSProvider",
+      "category": "S1"
+    },
+    {
+      "name": "Get-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "Get-Random",
+      "category": "S0"
+    },
+    {
+      "name": "Get-Service",
+      "category": "S1"
+    },
+    {
+      "name": "Get-TimeZone",
+      "category": "S1"
+    },
+    {
+      "name": "Get-UICulture",
+      "category": "S1"
+    },
+    {
+      "name": "Get-Variable",
+      "category": "S1"
+    },
+    {
+      "name": "Get-WindowsFeature",
+      "category": "S1"
+    },
+    {
+      "name": "Get-WinEvent",
+      "category": "S1"
+    },
+    {
+      "name": "Get-WmiObject",
+      "category": "S6"
+    },
+    {
+      "name": "Group-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Import-Clixml",
+      "category": "S4"
+    },
+    {
+      "name": "Import-Csv",
+      "category": "S2"
+    },
+    {
+      "name": "Import-Module",
+      "category": "S4"
+    },
+    {
+      "name": "Install-Module",
+      "category": "S4"
+    },
+    {
+      "name": "Install-WindowsFeature",
+      "category": "S3"
+    },
+    {
+      "name": "Invoke-CimMethod",
+      "category": "S6"
+    },
+    {
+      "name": "Invoke-Command",
+      "category": "S6"
+    },
+    {
+      "name": "Invoke-Expression",
+      "category": "S4"
+    },
+    {
+      "name": "Invoke-Item",
+      "category": "S6"
+    },
+    {
+      "name": "Invoke-RestMethod",
+      "category": "S5"
+    },
+    {
+      "name": "Invoke-WebRequest",
+      "category": "S5"
+    },
+    {
+      "name": "Invoke-WmiMethod",
+      "category": "S6"
+    },
+    {
+      "name": "Measure-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Move-Item",
+      "category": "S2"
+    },
+    {
+      "name": "New-ADGroup",
+      "category": "S5"
+    },
+    {
+      "name": "New-ADOrganizationalUnit",
+      "category": "S5"
+    },
+    {
+      "name": "New-ADUser",
+      "category": "S5"
+    },
+    {
+      "name": "New-Alias",
+      "category": "S2"
+    },
+    {
+      "name": "New-AzResourceGroup",
+      "category": "S5"
+    },
+    {
+      "name": "New-AzVM",
+      "category": "S5"
+    },
+    {
+      "name": "New-CimSession",
+      "category": "S6"
+    },
+    {
+      "name": "New-Item",
+      "category": "S2"
+    },
+    {
+      "name": "New-ItemProperty",
+      "category": "S2"
+    },
+    {
+      "name": "New-MgUser",
+      "category": "S5"
+    },
+    {
+      "name": "New-NetFirewallRule",
+      "category": "S4"
+    },
+    {
+      "name": "New-NetIPAddress",
+      "category": "S3"
+    },
+    {
+      "name": "New-Object",
+      "category": "S6"
+    },
+    {
+      "name": "New-PSDrive",
+      "category": "S2"
+    },
+    {
+      "name": "New-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "New-SelfSignedCertificate",
+      "category": "S4"
+    },
+    {
+      "name": "New-TimeSpan",
+      "category": "S0"
+    },
+    {
+      "name": "New-Variable",
+      "category": "S2"
+    },
+    {
+      "name": "Out-File",
+      "category": "S2"
+    },
+    {
+      "name": "Out-String",
+      "category": "S0"
+    },
+    {
+      "name": "Pop-Location",
+      "category": "S2"
+    },
+    {
+      "name": "Push-Location",
+      "category": "S2"
+    },
+    {
+      "name": "Receive-Job",
+      "category": "S6"
+    },
+    {
+      "name": "Register-PSRepository",
+      "category": "S4"
+    },
+    {
+      "name": "Register-ScheduledJob",
+      "category": "S3"
+    },
+    {
+      "name": "Register-ScheduledTask",
+      "category": "S3"
+    },
+    {
+      "name": "Remove-ADComputer",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-ADGroup",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-ADGroupMember",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-ADOrganizationalUnit",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-ADUser",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-AzResourceGroup",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-AzVM",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-CimSession",
+      "category": "S6"
+    },
+    {
+      "name": "Remove-Item",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-ItemProperty",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-Job",
+      "category": "S6"
+    },
+    {
+      "name": "Remove-MgUser",
+      "category": "S7"
+    },
+    {
+      "name": "Remove-NetFirewallRule",
+      "category": "S4"
+    },
+    {
+      "name": "Remove-PSDrive",
+      "category": "S2"
+    },
+    {
+      "name": "Remove-PSSession",
+      "category": "S6"
+    },
+    {
+      "name": "Remove-Variable",
+      "category": "S2"
+    },
+    {
+      "name": "Rename-Item",
+      "category": "S2"
+    },
+    {
+      "name": "Resolve-DnsName",
+      "category": "S5"
+    },
+    {
+      "name": "Resolve-Path",
+      "category": "S1"
+    },
+    {
+      "name": "Restart-Computer",
+      "category": "S3"
+    },
+    {
+      "name": "Restart-Service",
+      "category": "S3"
+    },
+    {
+      "name": "Resume-Service",
+      "category": "S3"
+    },
+    {
+      "name": "Save-Module",
+      "category": "S5"
+    },
+    {
+      "name": "Select-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Set-Acl",
+      "category": "S4"
+    },
+    {
+      "name": "Set-ADComputer",
+      "category": "S5"
+    },
+    {
+      "name": "Set-ADUser",
+      "category": "S5"
+    },
+    {
+      "name": "Set-Alias",
+      "category": "S2"
+    },
+    {
+      "name": "Set-AuthenticodeSignature",
+      "category": "S4"
+    },
+    {
+      "name": "Set-AzContext",
+      "category": "S5"
+    },
+    {
+      "name": "Set-Content",
+      "category": "S2"
+    },
+    {
+      "name": "Set-Date",
+      "category": "S3"
+    },
+    {
+      "name": "Set-ExecutionPolicy",
+      "category": "S4"
+    },
+    {
+      "name": "Set-Item",
+      "category": "S2"
+    },
+    {
+      "name": "Set-ItemProperty",
+      "category": "S2"
+    },
+    {
+      "name": "Set-Location",
+      "category": "S2"
+    },
+    {
+      "name": "Set-Mailbox",
+      "category": "S5"
+    },
+    {
+      "name": "Set-NetAdapter",
+      "category": "S3"
+    },
+    {
+      "name": "Set-NetFirewallRule",
+      "category": "S4"
+    },
+    {
+      "name": "Set-NetIPAddress",
+      "category": "S3"
+    },
+    {
+      "name": "Set-PSRepository",
+      "category": "S4"
+    },
+    {
+      "name": "Set-Service",
+      "category": "S3"
+    },
+    {
+      "name": "Set-TimeZone",
+      "category": "S3"
+    },
+    {
+      "name": "Set-Variable",
+      "category": "S2"
+    },
+    {
+      "name": "Sort-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Start-Job",
+      "category": "S6"
+    },
+    {
+      "name": "Start-Process",
+      "category": "S3"
+    },
+    {
+      "name": "Start-ScheduledTask",
+      "category": "S3"
+    },
+    {
+      "name": "Start-Service",
+      "category": "S3"
+    },
+    {
+      "name": "Start-ThreadJob",
+      "category": "S6"
+    },
+    {
+      "name": "Stop-Computer",
+      "category": "S7"
+    },
+    {
+      "name": "Stop-Job",
+      "category": "S6"
+    },
+    {
+      "name": "Stop-Process",
+      "category": "S7"
+    },
+    {
+      "name": "Stop-Service",
+      "category": "S3"
+    },
+    {
+      "name": "Suspend-Service",
+      "category": "S3"
+    },
+    {
+      "name": "Test-Connection",
+      "category": "S5"
+    },
+    {
+      "name": "Test-NetConnection",
+      "category": "S5"
+    },
+    {
+      "name": "Test-Path",
+      "category": "S1"
+    },
+    {
+      "name": "Uninstall-Module",
+      "category": "S4"
+    },
+    {
+      "name": "Uninstall-WindowsFeature",
+      "category": "S3"
+    },
+    {
+      "name": "Unregister-PSRepository",
+      "category": "S4"
+    },
+    {
+      "name": "Unregister-ScheduledJob",
+      "category": "S3"
+    },
+    {
+      "name": "Unregister-ScheduledTask",
+      "category": "S3"
+    },
+    {
+      "name": "Update-AzVM",
+      "category": "S5"
+    },
+    {
+      "name": "Update-Help",
+      "category": "S5"
+    },
+    {
+      "name": "Update-MgUser",
+      "category": "S5"
+    },
+    {
+      "name": "Update-Module",
+      "category": "S4"
+    },
+    {
+      "name": "Wait-Job",
+      "category": "S6"
+    },
+    {
+      "name": "Where-Object",
+      "category": "SX"
+    },
+    {
+      "name": "Write-Debug",
+      "category": "S0"
+    },
+    {
+      "name": "Write-Error",
+      "category": "S0"
+    },
+    {
+      "name": "Write-Host",
+      "category": "S0"
+    },
+    {
+      "name": "Write-Output",
+      "category": "S0"
+    },
+    {
+      "name": "Write-Verbose",
+      "category": "S0"
+    },
+    {
+      "name": "Write-Warning",
+      "category": "S0"
+    }
+  ]
+}

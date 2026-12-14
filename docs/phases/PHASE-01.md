@@ -4,7 +4,7 @@
 |---|---|---|
 | 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | VERIFIED |
 | 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | VERIFIED |
-| 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | IN PROGRESS (01C.1–3 verified) |
+| 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | VERIFIED (discovery and selected runtime fixtures) |
 | 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
 | 01E | Audyt Az i Microsoft 365 | PLANNED |
 | 01F | Audyt środowiska, zależności i cleanup | PLANNED |
@@ -34,4 +34,12 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.3g PowerShell 7.6 Linux — VERIFIED (three profiles, shared baseline).
 - 01C.3h Reconciliation — VERIFIED (564 cells, deterministic outputs).
 - 01C.3i Acceptance — VERIFIED (564 cells, 13 negative cases, five hashes).
-- 01C.4 Runtime evidence — PLANNED.
+- 01C.4 Runtime evidence — VERIFIED (selected local fixtures only).
+- 01C.4a Runtime architecture & evidence schema — VERIFIED (both Windows engines, 14 negative cases each).
+- 01C.4b Safety classification — VERIFIED (188 denied, 12 fixtures, 3 negative cases).
+- 01C.4c Selected training scenarios — VERIFIED (24 scenarios, eight negative cases).
+- 01C.4d Controlled execution — VERIFIED (18 Windows local assertions, six blocked).
+- 01C.4e Cross-platform tests — VERIFIED (54 PASS, 15 BLOCKED, 3 SKIPPED, five negative cases).
+- 01C.4f Runtime report & acceptance — VERIFIED (72 cells, 54 PASS, 15 BLOCKED, 3 SKIPPED, five negative cases, three hashed payloads).
+
+Scope reduced from twelve to six steps to prioritize training delivery; deferred universal runtime features are not required for this course.

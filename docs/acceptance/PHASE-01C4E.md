@@ -1,0 +1,3 @@
+# Phase 01C.4e — Acceptance
+
+VERIFIED locally on 788cf3c, 2026-12-14. Phase 00 and 4d regression PASS. WINPS51 5.1.26100.9818 Desktop Windows 64-bit, PS76_WINDOWS 7.6.11 Core Windows 64-bit, PS76_LINUX 7.6.11 Core Linux 64-bit. Each 18 PASS; aggregate 54 PASS, 15 BLOCKED, 3 SKIPPED. JSON/CSV consistency and five negative cases PASS; exit 0. Linux recorded pinned image, network none, read-only root/input; container absent from final listing. Clean Git. Accepted run IDs: 02518adb-f921-4c31-9c97-240a19e1a091; 76dd19e4-4b71-4fa7-8ea2-80ab5c126112; 5f42caba-4171-489d-b1bf-26f255ddf1b4. Scope selected local fixtures only.
