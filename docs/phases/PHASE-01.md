@@ -6,7 +6,7 @@
 | 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | VERIFIED |
 | 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | VERIFIED (discovery and selected runtime fixtures) |
 | 01D | Audyt bezpieczeństwa i tożsamości | VERIFIED (static audit and design backlog) |
-| 01E | Audyt Az i Microsoft 365 | IN PROGRESS |
+| 01E | Audyt Az i Microsoft 365 | VERIFIED (static audit and design backlog) |
 | 01F | Audyt środowiska, zależności i cleanup | PLANNED |
 | 01G | Priorytety modernizacji i backlog | PLANNED |
 | 01H | Regresja, raport końcowy, PR i akceptacja | PLANNED |
@@ -54,4 +54,4 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 
 - 01E.1 Azure PowerShell & Az Module Audit — VERIFIED (12 findings, seven permission candidates, five negative cases).
 - 01E.2 Microsoft 365 & Microsoft Graph Audit — VERIFIED (16 findings, 12 permission candidates, six negative cases).
-- 01E.3 Cloud Modernization Backlog & Acceptance — IMPLEMENTED, local structural test pending.
+- 01E.3 Cloud Modernization Backlog & Acceptance — VERIFIED (28 planned tasks, 19 permission candidates, five security tasks, eight negative cases; execution NOT_TESTED).
