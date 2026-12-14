@@ -58,6 +58,6 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 
 ## Phase 01F
 
-- 01F.1 Upstream Laboratory Requirements Audit — IMPLEMENTED, local structural test pending.
-- 01F.2 Modern Laboratory Architecture & Dependencies — PLANNED.
+- 01F.1 Upstream Laboratory Requirements Audit — VERIFIED (24 sources, 12 labs, 705 source minutes, six negative cases).
+- 01F.2 Modern Laboratory Architecture & Dependencies — IMPLEMENTED, local structural test pending.
 - 01F.3 Laboratory Backlog & Acceptance — PLANNED.

@@ -4,4 +4,9 @@
 - [Structured inventory](upstream-lab-audit.json)
 - [01F.1 acceptance](../acceptance/PHASE-01F1.md)
 
-01F.2 architecture and dependencies; 01F.3 backlog. Execution NOT_TESTED.
+- [Architecture](LAB-ARCHITECTURE.md)
+- [Dependencies](LAB-DEPENDENCIES.md)
+- [Profiles](lab-profiles.json)
+- [01F.2 acceptance](../acceptance/PHASE-01F2.md)
+
+01F.3 backlog. Execution NOT_TESTED.
