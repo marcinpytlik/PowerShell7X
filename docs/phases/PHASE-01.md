@@ -70,6 +70,6 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 
 ## Phase 01H
 
-- 01H.1 Consolidated Audit Evidence & Open Items Review — IMPLEMENTED, local structural test pending.
-- 01H.2 Final Audit Report & Training Architecture Handoff — PLANNED.
+- 01H.1 Consolidated Audit Evidence & Open Items Review — VERIFIED locally on ce2097e; eight final local payloads checked as reported.
+- 01H.2 Final Audit Report & Training Architecture Handoff — IMPLEMENTED, local structural test pending.
 - 01H.3 Final Regression & Acceptance — PLANNED.

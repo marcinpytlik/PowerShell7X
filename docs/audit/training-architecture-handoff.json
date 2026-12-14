@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "scope": "AUDIT_TO_TRAINING_ARCHITECTURE",
+  "baselineCommit": "ce2097eba9d5b99660ba61f93e90c8a3307ffa2c",
+  "baselineTree": "2ee1fdd72acce3e18bcd04c69965f356d81e7531",
+  "evidenceRegisterBlobSha": "40f91b5f151d24279e624c5540ceabf97d2f80b1",
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "decision": "READY_FOR_ARCHITECTURE_PENDING_FINAL_ACCEPTANCE",
+  "execution": "NOT_TESTED",
+  "localEvidence": {
+    "status": "PAYLOAD_INTEGRITY_PASS_REPORTED_LOCAL",
+    "date": "2026-12-14",
+    "packages": [
+      {
+        "phase": "01C.3i",
+        "path": "artifacts/phase-01c3i/7cf1f7df-427b-43cd-a4bd-2831c11c0456",
+        "status": "PAYLOAD_INTEGRITY_PASS_REPORTED_LOCAL",
+        "manifest": "acceptance-manifest.json",
+        "manifestSha256": "54512A065F2CCE1D870A680ED18D311BDA3A7C5FABF7CCA8F81CBC20DA45C2F7",
+        "filesVerified": 5
+      },
+      {
+        "phase": "01C.4f",
+        "path": "artifacts/phase-01c4f/c764feb4-b09f-4c79-b65d-a521c35943eb",
+        "status": "PAYLOAD_INTEGRITY_PASS_REPORTED_LOCAL",
+        "manifest": "runtime-acceptance-manifest.json",
+        "manifestSha256": "4A65F9A6C3C50852AF9CB8E593B27DC26DDDFD750EE9A8086EE88F8E796A280E",
+        "filesVerified": 3
+      }
+    ],
+    "filesVerified": 8,
+    "limit": "Reported final payload sizes and SHA256 match local manifests. Historical input files not rechecked; no independent attestation or runtime rerun."
+  },
+  "open08": {
+    "id": "OPEN08",
+    "status": "CLOSED_FINAL_PAYLOAD_INTEGRITY_SCOPE",
+    "owner": "Repository owner",
+    "retentionPhase": "12",
+    "limit": "Retain accepted local packages and manifest hashes; no claim of original input revalidation."
+  },
+  "deliveryItems": [
+    {
+      "id": "REV01",
+      "title": "Compatibility unknowns",
+      "observation": "369 historical discovery cells; not runtime failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Select commands required by actual learning objectives; resolve supported alternatives or document exclusions before delivery; do not claim universal compatibility.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV02",
+      "title": "Dependency cells",
+      "observation": "44 historical dependency cells; not proven unavailable.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "06",
+        "08",
+        "10"
+      ],
+      "gate": "Pin selected module/application versions, platform, permissions and prerequisites; verify import and relevant operations in isolated environment.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV03",
+      "title": "Context review",
+      "observation": "41 historical context-review identities, not additional confirmed failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "07",
+        "10"
+      ],
+      "gate": "Review context of selected examples; classify aliases/scripts/dynamic commands; keep unsafe or unresolved cases excluded from execution.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN04",
+      "title": "Deferred runtime scenarios",
+      "observation": "15 BLOCKED and 3 SKIPPED cells; 6 distinct scenario IDs RT17, RT19–RT23.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "07",
+        "10"
+      ],
+      "gate": "Test selected supported scenarios only after approval and preflight; preserve SKIPPED/BLOCKED until evidence; no blanket promotion.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN05",
+      "title": "Security and identity implementation",
+      "observation": "20 tasks PLANNED / NOT_TESTED.",
+      "owner": "Security owner",
+      "targetPhase": "07",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Implement source-level least privilege, denial, cleanup and evidence before selected course delivery.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN06",
+      "title": "Cloud permissions and readiness",
+      "observation": "28 tasks and 19 unvalidated permission candidates.",
+      "owner": "Cloud lab owner",
+      "targetPhase": "08",
+      "supportingPhases": [
+        "05",
+        "07",
+        "10"
+      ],
+      "gate": "Independent Azure/M365 approval; exact scopes, entitlement, budget and cleanup; offline alternatives partial only.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN07",
+      "title": "Lab readiness and source fixtures",
+      "observation": "4 design profiles, 16 planned tasks; sizing, licensing, Allfiles review and pins unresolved.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "10"
+      ],
+      "gate": "Review source fixtures and licensing, verify isolation, sizing and actual selected profile preflight; no production connectivity.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    }
+  ],
+  "architectureGates": [
+    "Preserve original 11 modules and 12 lab/answer-key pairs as traceable source objectives; extensions remain distinct.",
+    "PowerShell 7.6 primary; Windows PowerShell 5.1 compatibility; Linux alternatives explicit; no universal compatibility claim.",
+    "Select course objectives, delivery duration, profiles and scope before implementation; 705 source lab minutes are not a course duration.",
+    "Keep Windows full-delivery requirements distinct from optional Azure, M365 and SQL tracks; no live cloud prerequisites for core.",
+    "Carry all 98 source records and 14 packages; preserve source acceptance, denial, cleanup and evidence obligations.",
+    "Review REV01 and REV03 at Phase 02, with explicit exclusions or follow-up evidence; no blanket promotion to PASS."
+  ],
+  "runtime": {
+    "cells": 72,
+    "pass": 54,
+    "blocked": 15,
+    "skipped": 3,
+    "scope": "SELECTED_FIXTURES_ONLY"
+  },
+  "backlog": {
+    "records": 98,
+    "packages": 14,
+    "links": 111,
+    "status": "PLANNED",
+    "execution": "NOT_TESTED"
+  }
+}
