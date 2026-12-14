@@ -1,4 +1,4 @@
-# LD-03G.2 — Professional Demo Runner
+# LD-03G.3A — Professional Demo Runner
 
 Runner korzysta z catalog.json oraz Test-DemoEnvironment.ps1. Nie zmienia skryptów demonstracyjnych. Uruchamiaj wyłącznie w zatwierdzonym środowisku szkoleniowym.
 
@@ -18,11 +18,11 @@ Tryby są rozłączne. List może filtrować po Id i Group; brak dopasowania jes
 
 ## Wykonanie
 
-Przed wykonaniem runner wywołuje preflight raz. Demo z READY jest uruchamiane sekwencyjnie w osobnym pwsh z NoProfile, bez przekazywania dodatkowych argumentów; bieżący katalog nie jest zmieniany. Wyjście demonstracji trafia do hosta, nie do obiektu raportu. Pomiar DurationMs obejmuje wywołanie procesu i prezentację wyniku. Nie przechowujemy logu stdout/stderr. Wszystkie rekordy zawierają Id, Name, Group, Status, ExitCode, DurationMs i Reason.
+Przed wykonaniem runner wywołuje preflight raz. Standardowe demo z READY jest uruchamiane sekwencyjnie w osobnym pwsh z NoProfile, bez przekazywania dodatkowych argumentów; bieżący katalog nie jest zmieniany. Wyjście demonstracji trafia do hosta, nie do obiektu raportu. Pomiar DurationMs obejmuje wywołanie procesu i prezentację wyniku. Nie przechowujemy logu stdout/stderr. Wszystkie rekordy zawierają Id, Name, Group, Status, ExitCode, DurationMs i Reason.
 
 | Status | Znaczenie |
 |---|---|
-| PASS | Proces potomny zakończył się kodem 0; nie jest to niezależna weryfikacja semantyczna |
+| PASS | Proces potomny zakończył się kodem 0 lub SQL zwrócił raport zgodny z kontrolowanym kontekstem; nie jest to pełny audyt |
 | FAIL | Niezerowy kod wyjścia lub błąd wywołania |
 | SKIP | Brak gotowości, blokada SQL lub niewykonanie po wcześniejszym FAIL |
 
@@ -41,6 +41,6 @@ Tryb PassThru zwraca raport także przy FAIL/SKIP; odpowiedzialność za kod zak
 
 ## Bezpieczeństwo i ograniczenia
 
-Demo 030 jest zawsze SKIP w tej fazie, niezależnie od zmiennej środowiskowej. Nie ma parametrów poświadczeń, endpointu ani wyjątku zaufania. Opcjonalne podpisywanie i podgląd HTML nie są uruchamiane. Pełne bramki i przekazanie poświadczeń w bieżącym procesie są zadaniem LD-03G.3.
+Demo 030 bez jawnego trybu RunSql oraz w grupie jest SKIP, niezależnie od zmiennej środowiskowej. Opcjonalne podpisywanie i podgląd HTML nie są uruchamiane (LD-03G.3B). Szczegóły SQL: [SQL-GUARDS.md](SQL-GUARDS.md). Rekordy zawierają dodatkowo ExecutionMode (None/ChildProcess/InProcess), SqlHealth i ErrorType. Dla SQL ExitCode pozostaje null; nie powstaje proces potomny.
 
 Walidacja katalogu wymaga dokładnych 30 identyfikatorów i zgodności względnej ścieżki z grupą, nazwą i Id. Sprawdzenie leksykalne ścieżek nie chroni przed zmodyfikowanym repozytorium lub dowiązaniami/reparse points; uruchamiaj z zaufanego checkout. Nie ma timeoutu procesu potomnego ani automatycznego anulowania, nie jest to sandbox. Preflight jest migawką, nie gwarancją sprawności. Nie instalujemy modułów, nie zmieniamy konfiguracji, nie wykonujemy automatycznej naprawy. Testy wykonawcze runnera wymagają lokalnej akceptacji.
