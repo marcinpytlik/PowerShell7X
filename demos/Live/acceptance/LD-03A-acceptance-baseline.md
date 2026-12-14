@@ -29,7 +29,7 @@ Pierwotny błąd składni here-string w Demo 029 został naprawiony w 37fd911; 5
 - 006: poprawny wynik i odrzucenie niepoprawnego parametru.
 - 007: clean także przy Select-Object -First 1; end pominięty przy skróceniu pipeline.
 - 008–010: przechwycenie błędu, finally, WhatIf, filtrowanie JSONL.
-- 011: średnio 20,205 s sekwencyjnie i 1,61 s przy throttle 20; symulacja oczekiwania, nie test CPU.
+- 011: około 20,2 s sekwencyjnie i 1,61 s przy throttle 20; symulacja oczekiwania, nie test CPU.
 - 012–014: wynik 42, różne PID i serializacja Start-Job względem Start-ThreadJob, kwadraty 1–6 z runspace pool.
 - 015: średnio 111,22 ms array +=, 152,185 ms List, 10,65 ms natural output; dwie próby, brak podstaw do ogólnego wniosku.
 - 016–020: odczyt systemu, loopback TCP/ICMP, symulacja watchdog, grupowanie zdarzeń i retencja; formatowanie 016 wymaga poprawy.
@@ -48,3 +48,5 @@ PASS oznacza wykonanie w badanym środowisku, nie pełne pokrycie semantyczne. B
 ## Następny krok
 
 [Backlog LD-03](LD-03-backlog.md). LD-03A nie zmienia skryptów demonstracyjnych; dalsze zmiany wymagają regresji LD-04. Operator potwierdza commit, zakres zmian, zgodność danych JSON i parser przed zamknięciem LD-03A.
+
+Korekta metadanych przy przygotowaniu Training Release: dokładne czasy całych wykonań 011–015 w JSON zastąpiono null, ponieważ nie udało się potwierdzić ich w źródłowym logu. Statusy wykonania zachowano. Nie są to nowe pomiary.
