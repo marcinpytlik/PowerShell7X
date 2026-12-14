@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "scope": "MODERNIZATION_DELIVERY_PLAN",
+  "baselineCommit": "e63cc0114f9b7fe39318366bbff7e711764a5576",
+  "consolidatedBlobSha": "cd9178d43c43e47eced30f2255c271ff19140f68",
+  "packages": [
+    {
+      "id": "MWP01",
+      "priority": "P1",
+      "wave": 1,
+      "delivery": "CORE_REQUIRED",
+      "dependsOn": [],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "08",
+        "10",
+        "11"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "entry": "Approved host and pinned module manifest; cloud-specific pins only for selected track.",
+      "exit": "Host readiness and provenance evidence; reject unapproved package.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP02",
+      "priority": "P1",
+      "wave": 1,
+      "delivery": "CORE_REQUIRED",
+      "dependsOn": [
+        "MWP01"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "entry": "Owned fixture root and synthetic data; no real credentials.",
+      "exit": "Fixture and cleanup tests; source-specific evidence.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP03",
+      "priority": "P1",
+      "wave": 2,
+      "delivery": "WINDOWS_CONDITIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "07",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "entry": "Selected Windows profile, approved images and private network; MWP14 preflight/reset gates.",
+      "exit": "VM, network, AD/DNS/DHCP isolation and readiness evidence.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP04",
+      "priority": "P1",
+      "wave": 2,
+      "delivery": "WINDOWS_CONDITIONAL",
+      "dependsOn": [
+        "MWP02",
+        "MWP03"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "07",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "entry": "Scoped synthetic directory and verified domain; Linux remote subset only with approved endpoint.",
+      "exit": "Bounded updates, denial and restored attributes.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP05",
+      "priority": "P1",
+      "wave": 2,
+      "delivery": "WINDOWS_CONDITIONAL",
+      "dependsOn": [
+        "MWP02",
+        "MWP03"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "entry": "Approved Windows member server; Linux variants only when selected.",
+      "exit": "Service/log/share tests, ACL denial and cleanup; retain additional Restart-Service rule as extension.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP06",
+      "priority": "P1",
+      "wave": 3,
+      "delivery": "WINDOWS_CONDITIONAL",
+      "dependsOn": [
+        "MWP02",
+        "MWP03"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "10"
+      ],
+      "sourceTargetPhases": [],
+      "entry": "Verified CIM host and fixtures; remote tests additionally require MWP07 endpoint slice.",
+      "exit": "Compare WMI/CIM semantics, methods, output and authentication; no blanket replacement.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP07",
+      "priority": "P1",
+      "wave": 3,
+      "delivery": "PROFILE_CONDITIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02",
+        "MWP03"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "entry": "Windows WinRM slice requires MWP03; independent Linux SSH slice requires only MWP01/02.",
+      "exit": "Endpoint identity, denied access, bounded jobs and restoration; test selected transport.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP08",
+      "priority": "P1",
+      "wave": 3,
+      "delivery": "WINDOWS_CONDITIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02",
+        "MWP03"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "07",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "entry": "Approved disposable signing environment; Linux alternative separately selected.",
+      "exit": "Signature/tamper checks, policy and certificate cleanup.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP09",
+      "priority": "P1",
+      "wave": 3,
+      "delivery": "WINDOWS_CONDITIONAL",
+      "dependsOn": [
+        "MWP02",
+        "MWP03",
+        "MWP07",
+        "MWP08"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "entry": "Approved task identity, endpoint and trusted action; Linux alternative uses selected SSH/Linux slice, not Windows as prerequisite.",
+      "exit": "Trigger/action/settings/output and denial tests; remove lab tasks.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP10",
+      "priority": "P1",
+      "wave": 4,
+      "delivery": "AZURE_OPTIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "01E",
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "entry": "Azure-only MWP14 readiness gate, actual scoped identity and cost approval; no M365 prerequisite.",
+      "exit": "Source-level positive/denial, deallocation, cleanup and residual cost evidence.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP11",
+      "priority": "P1",
+      "wave": 4,
+      "delivery": "M365_OPTIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "01E",
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "entry": "M365-only MWP14 readiness gate, tenant identity, scoped consent and entitlements; no Azure prerequisite.",
+      "exit": "Role/consent/license evidence, denied escalation and revocation.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP12",
+      "priority": "P1",
+      "wave": 4,
+      "delivery": "M365_OPTIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02",
+        "MWP11"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "entry": "Verified workload-specific modules and permissions in selected M365 track.",
+      "exit": "Exchange/SPO/Teams results, exact IDs, denial and retention-aware cleanup.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP13",
+      "priority": "P2",
+      "wave": 4,
+      "delivery": "SQL_OPTIONAL",
+      "dependsOn": [
+        "MWP01",
+        "MWP02",
+        "MWP07"
+      ],
+      "targetPhases": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "09",
+        "10"
+      ],
+      "sourceTargetPhases": [
+        "05"
+      ],
+      "entry": "Only MWP07 Linux/SSH environment slice (LBK12), not Windows remoting; approved SQL Developer image and host.",
+      "exit": "Pinned image, loopback and nonproduction SQL validation; owned cleanup.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "MWP14",
+      "priority": "P1",
+      "wave": 5,
+      "delivery": "CROSS_CUTTING_REQUIRED",
+      "dependsOn": [
+        "MWP01",
+        "MWP02"
+      ],
+      "targetPhases": [
+        "02",
+        "05",
+        "10",
+        "11",
+        "12"
+      ],
+      "sourceTargetPhases": [
+        "05"
+      ],
+      "entry": "Define preflight/reset policy before mutation; evaluate selected profile gates before execution.",
+      "exit": "After selected work, collect evidence, reset/cleanup and redacted acceptance; no skipped-as-PASS.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "sourceLinks": [
+    {
+      "from": "CLOUD:CBK01",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK02",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK03",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK04",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK05",
+      "to": "SEC:SBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK06",
+      "to": "SEC:SBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK07",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK08",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK09",
+      "to": "SEC:SBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK10",
+      "to": "SEC:SBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK11",
+      "to": "SEC:SBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK12",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP10",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "CLOUD:CBK13",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK14",
+      "to": "SEC:SBK15",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK15",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK16",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK17",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK18",
+      "to": "SEC:SBK16",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK19",
+      "to": "SEC:SBK15",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK20",
+      "to": "SEC:SBK15",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP11",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK21",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK22",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP12",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK23",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP12",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK24",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP12",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK25",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK26",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP12",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK27",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP12",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "CLOUD:CBK28",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP12",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK02",
+      "to": "LAB:LBK01",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK02",
+      "to": "CLOUD:CBK01",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK02",
+      "to": "CLOUD:CBK02",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK02",
+      "to": "CLOUD:CBK15",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK02",
+      "to": "CLOUD:CBK21",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK02",
+      "to": "CLOUD:CBK25",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP01",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK03",
+      "to": "LAB:LBK01",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK03",
+      "to": "LAB:LBK04",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK04",
+      "to": "LAB:LBK01",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK04",
+      "to": "SEC:SBK02",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK05",
+      "to": "LAB:LBK03",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK05",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK05",
+      "to": "SEC:SBK02",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK05",
+      "to": "SEC:SBK12",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP07"
+    },
+    {
+      "from": "LAB:LBK06",
+      "to": "LAB:LBK04",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK06",
+      "to": "LAB:LBK05",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP03",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK07",
+      "to": "LAB:LBK05",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP04",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK07",
+      "to": "SEC:SBK05",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP04",
+      "toPackage": "MWP04"
+    },
+    {
+      "from": "LAB:LBK07",
+      "to": "SEC:SBK08",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP04",
+      "toPackage": "MWP04"
+    },
+    {
+      "from": "LAB:LBK07",
+      "to": "SEC:SBK20",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP04",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK08",
+      "to": "LAB:LBK03",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP05",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK08",
+      "to": "LAB:LBK05",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP05",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK08",
+      "to": "SEC:SBK06",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP05",
+      "toPackage": "MWP05"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "LAB:LBK05",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "SEC:SBK07",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP07"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "SEC:SBK10",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "SEC:SBK11",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP07"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "SEC:SBK12",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP07"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "SEC:SBK18",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP07"
+    },
+    {
+      "from": "LAB:LBK09",
+      "to": "SEC:SBK19",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP09"
+    },
+    {
+      "from": "LAB:LBK10",
+      "to": "LAB:LBK03",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP08",
+      "toPackage": "MWP03"
+    },
+    {
+      "from": "LAB:LBK10",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP08",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK10",
+      "to": "SEC:SBK03",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP08",
+      "toPackage": "MWP08"
+    },
+    {
+      "from": "LAB:LBK10",
+      "to": "SEC:SBK09",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP08",
+      "toPackage": "MWP08"
+    },
+    {
+      "from": "LAB:LBK11",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP02",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK11",
+      "to": "SEC:SBK01",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP02",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK11",
+      "to": "SEC:SBK04",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP02",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK11",
+      "to": "SEC:SBK10",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP02",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK11",
+      "to": "SEC:SBK20",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP02",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK12",
+      "to": "LAB:LBK01",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK12",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP07",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK13",
+      "to": "LAB:LBK12",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP13",
+      "toPackage": "MWP07"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "LAB:LBK11",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "SEC:SBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "SEC:SBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "SEC:SBK15",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "SEC:SBK16",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "SEC:SBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK01",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK02",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK03",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK04",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK05",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK06",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK07",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK08",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK09",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK10",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK11",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK12",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP10"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK13",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK14",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK15",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK16",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK17",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK18",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK19",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK20",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP11"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK21",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK22",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP12"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK23",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP12"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK24",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP12"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK25",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK26",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP12"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK27",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP12"
+    },
+    {
+      "from": "LAB:LBK14",
+      "to": "CLOUD:CBK28",
+      "kind": "TRACE_REFERENCE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP12"
+    },
+    {
+      "from": "LAB:LBK15",
+      "to": "LAB:LBK11",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK16",
+      "to": "LAB:LBK01",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK16",
+      "to": "LAB:LBK02",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP01"
+    },
+    {
+      "from": "LAB:LBK16",
+      "to": "LAB:LBK11",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP02"
+    },
+    {
+      "from": "LAB:LBK16",
+      "to": "LAB:LBK15",
+      "kind": "PREREQUISITE",
+      "fromPackage": "MWP14",
+      "toPackage": "MWP14"
+    }
+  ],
+  "conditionalDependencies": [
+    {
+      "from": "MWP07",
+      "to": "MWP03",
+      "condition": "WINDOWS_SLICE_ONLY"
+    },
+    {
+      "from": "MWP13",
+      "to": "MWP07",
+      "condition": "LINUX_LBK12_SLICE_ONLY"
+    },
+    {
+      "from": "MWP09",
+      "to": "MWP03",
+      "condition": "WINDOWS_SLICE_ONLY"
+    },
+    {
+      "from": "MWP09",
+      "to": "MWP07",
+      "condition": "SELECTED_PLATFORM_SLICE_ONLY"
+    },
+    {
+      "from": "MWP09",
+      "to": "MWP08",
+      "condition": "WINDOWS_SLICE_ONLY"
+    }
+  ],
+  "preflightGate": {
+    "package": "MWP14",
+    "timing": "BEFORE_MUTATION_AND_AFTER_SELECTED_WORK",
+    "cloudTracks": "INDEPENDENT_APPROVAL",
+    "policy": "DENY_IF_NOT_READY; OFFLINE_PARTIAL_ONLY"
+  },
+  "reviewObligations": [
+    {
+      "id": "REV01",
+      "count": 369,
+      "kind": "HISTORICAL_UNKNOWN_CELLS",
+      "targetPhase": "01H",
+      "status": "REVIEW_REQUIRED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "REV02",
+      "count": 44,
+      "kind": "HISTORICAL_DEPENDENCY_CELLS",
+      "targetPhase": "01H",
+      "status": "REVIEW_REQUIRED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "REV03",
+      "count": 41,
+      "kind": "HISTORICAL_CONTEXT_REVIEW",
+      "targetPhase": "01H",
+      "status": "REVIEW_REQUIRED",
+      "execution": "NOT_TESTED"
+    }
+  ]
+}

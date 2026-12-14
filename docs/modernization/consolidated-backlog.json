@@ -1,0 +1,3255 @@
+{
+  "schemaVersion": 1,
+  "scope": "CONSOLIDATED_MODERNIZATION_TRACEABILITY",
+  "baselineCommit": "ee8f6d105291650619495153c154450b02a54aba",
+  "sources": [
+    {
+      "id": "COMPAT",
+      "path": "docs/compatibility/replacement-rules.json",
+      "blobSha": "05fb8f2b2cbdcea1aeadc6f1e4c6981afa1cbeb5",
+      "count": 34
+    },
+    {
+      "id": "SEC",
+      "path": "docs/security/security-backlog.json",
+      "blobSha": "6ee9199ad4d343a3aebfba119b8ec214fe40a192",
+      "count": 20
+    },
+    {
+      "id": "CLOUD",
+      "path": "docs/cloud/cloud-backlog.json",
+      "blobSha": "25ec735c56407d05b5ae5b15add8f61546850384",
+      "count": 28
+    },
+    {
+      "id": "LAB",
+      "path": "docs/laboratory/lab-backlog.json",
+      "blobSha": "f7b1d0c515b405971c4cbcdbfacd08a6ac8e0167",
+      "count": 16
+    }
+  ],
+  "compatibilityReconciliation": {
+    "status": "RECONCILED_REPORTED_LOCAL",
+    "trackedRules": 34,
+    "previousGeneratedProposals": 33,
+    "previousUnknownCells": 369,
+    "previousDependencyCells": 44,
+    "previousContextReview": 41,
+    "generatedArtifact": "artifacts/phase-01c2d/modernization-backlog.json",
+    "note": "User-reported local comparison on 56fd2c3: 33 unique generated command/platform pairs all match tracked rules; the single additional rule has no effective-name match in the historical source catalog or matrix. Retained as proposed extension, not a missing upstream migration. Historical artifacts not independently retrieved or rerun by the assistant.",
+    "evidence": {
+      "acceptedCommit": "56fd2c3fe67c0517636559b1d1e2b3f3321ee85d",
+      "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+      "currentRulesSha256": "3F2E6228315358EA40FD86A8B46E0AA8CF648A95CD1F5DD723E845C18E053218",
+      "historicalRulesSha256": "3F2E6228315358EA40FD86A8B46E0AA8CF648A95CD1F5DD723E845C18E053218",
+      "uniqueGeneratedKeys": 33,
+      "onlyRules": [
+        "restart-service|PS76_LINUX"
+      ],
+      "onlyGenerated": [],
+      "sourceMatches": 0,
+      "matrixMatches": 0,
+      "additionalRulePackage": "MWP05",
+      "disposition": "RETAIN_AS_EXTENSION_NOT_TESTED"
+    }
+  },
+  "sourceEntries": [
+    {
+      "source": "COMPAT",
+      "id": "get-wmiobject|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "Get-WmiObject",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "API_MIGRATION",
+        "replacement": "Get-CimInstance",
+        "dependency": "CimCmdlets",
+        "risk": "WMI object methods, DCOM vs WSMan, property and query semantics differ",
+        "validation": "Compare class, filters, returned properties and remote authentication in isolated Windows lab"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "invoke-wmimethod|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "Invoke-WmiMethod",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "API_MIGRATION",
+        "replacement": "Invoke-CimMethod",
+        "dependency": "CimCmdlets",
+        "risk": "Named arguments and ReturnValue semantics differ",
+        "validation": "Validate method arguments and return codes on disposable Windows VM"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-eventlog|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "Get-EventLog",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "API_MIGRATION",
+        "replacement": "Get-WinEvent",
+        "dependency": "Microsoft.PowerShell.Diagnostics",
+        "risk": "Event schemas, filters, ordering and privileges differ",
+        "validation": "Compare log, event IDs, time ranges, ordering and output projection"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "register-scheduledjob|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "Register-ScheduledJob",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "ARCHITECTURE_CHANGE",
+        "replacement": "Register-ScheduledTask + New-ScheduledTaskAction + pwsh.exe",
+        "dependency": "ScheduledTasks",
+        "risk": "Task identity, persistence, output and job history differ",
+        "validation": "Register disposable task under dedicated identity; verify exit code, logs, cleanup"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-scheduledjob|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "Get-ScheduledJob",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "ARCHITECTURE_CHANGE",
+        "replacement": "Get-ScheduledTask + Get-ScheduledTaskInfo",
+        "dependency": "ScheduledTasks",
+        "risk": "Task state is not PowerShell job history",
+        "validation": "Compare task state, last run and explicit output logs"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "new-jobtrigger|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "New-JobTrigger",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "ARCHITECTURE_CHANGE",
+        "replacement": "New-ScheduledTaskTrigger",
+        "dependency": "ScheduledTasks",
+        "risk": "Trigger options and repetition differ",
+        "validation": "Validate trigger timing and repetition in isolated task"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "new-scheduledjoboption|PS76_WINDOWS",
+      "priority": "P1",
+      "record": {
+        "name": "New-ScheduledJobOption",
+        "platform": "PS76_WINDOWS",
+        "priority": "P1",
+        "strategy": "ARCHITECTURE_CHANGE",
+        "replacement": "New-ScheduledTaskSettingsSet",
+        "dependency": "ScheduledTasks",
+        "risk": "Settings and defaults are not one-to-one",
+        "validation": "Compare timeout, concurrency and power settings"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "connect-sposervice|PS76_WINDOWS",
+      "priority": "P2",
+      "record": {
+        "name": "Connect-SPOService",
+        "platform": "PS76_WINDOWS",
+        "priority": "P2",
+        "strategy": "DEPENDENCY_REVIEW",
+        "replacement": "Verify installed SPO module; evaluate Windows compatibility or supported alternative API",
+        "dependency": "Microsoft.Online.SharePoint.PowerShell",
+        "risk": "Module versions, authentication and API coverage differ",
+        "validation": "Verify exact module version and connection in isolated tenant"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-wmiobject|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-WmiObject",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "invoke-wmimethod|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Invoke-WmiMethod",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-ciminstance|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-CimInstance",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-cimclass|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-CimClass",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "invoke-cimmethod|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Invoke-CimMethod",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "new-cimsession|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "New-CimSession",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "remove-cimsession|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Remove-CimSession",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Windows management endpoint or Linux-native management API",
+        "dependency": "Windows lab or Linux distribution tools",
+        "risk": "No assumed native CIM/WMI equivalence",
+        "validation": "Identify target OS and task; verify remote endpoint or Linux-specific result"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-eventlog|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-EventLog",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "journalctl or remote Windows event log endpoint",
+        "dependency": "systemd journal or Windows host",
+        "risk": "Event schemas and permissions differ",
+        "validation": "Verify distribution, filters, timestamps and access"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-winevent|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-WinEvent",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "journalctl or remote Windows event log endpoint",
+        "dependency": "systemd journal or Windows host",
+        "risk": "Event schemas and permissions differ",
+        "validation": "Verify distribution, filters, timestamps and access"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "register-scheduledjob|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Register-ScheduledJob",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemd timers/services or cron + pwsh",
+        "dependency": "Distribution scheduler",
+        "risk": "Identity, schedules, persistence and history differ",
+        "validation": "Validate scheduling, exit code, output and cleanup"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-scheduledjob|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-ScheduledJob",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemd timers/services or cron + pwsh",
+        "dependency": "Distribution scheduler",
+        "risk": "Identity, schedules, persistence and history differ",
+        "validation": "Validate scheduling, exit code, output and cleanup"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "new-jobtrigger|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "New-JobTrigger",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemd timers/services or cron + pwsh",
+        "dependency": "Distribution scheduler",
+        "risk": "Identity, schedules, persistence and history differ",
+        "validation": "Validate scheduling, exit code, output and cleanup"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "new-scheduledjoboption|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "New-ScheduledJobOption",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemd timers/services or cron + pwsh",
+        "dependency": "Distribution scheduler",
+        "risk": "Identity, schedules, persistence and history differ",
+        "validation": "Validate scheduling, exit code, output and cleanup"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-service|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-Service",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemctl on systemd distributions",
+        "dependency": "systemd",
+        "risk": "Service model and privilege requirements differ",
+        "validation": "Verify service state on disposable Linux host"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "set-service|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Set-Service",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemctl on systemd distributions",
+        "dependency": "systemd",
+        "risk": "Service model and privilege requirements differ",
+        "validation": "Verify service state on disposable Linux host"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "start-service|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Start-Service",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemctl on systemd distributions",
+        "dependency": "systemd",
+        "risk": "Service model and privilege requirements differ",
+        "validation": "Verify service state on disposable Linux host"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "stop-service|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Stop-Service",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemctl on systemd distributions",
+        "dependency": "systemd",
+        "risk": "Service model and privilege requirements differ",
+        "validation": "Verify service state on disposable Linux host"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "restart-service|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Restart-Service",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "systemctl on systemd distributions",
+        "dependency": "systemd",
+        "risk": "Service model and privilege requirements differ",
+        "validation": "Verify service state on disposable Linux host"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "set-executionpolicy|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Set-ExecutionPolicy",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Document Linux execution model and file permissions",
+        "dependency": "Linux filesystem and shell",
+        "risk": "Windows execution policy has no equivalent enforcement on Linux",
+        "validation": "Verify permissions and script trust policy; do not weaken controls"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "enable-psremoting|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Enable-PSRemoting",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Configure PowerShell SSH remoting endpoint",
+        "dependency": "OpenSSH",
+        "risk": "SSH endpoint and authentication differ from Windows WSMan",
+        "validation": "Verify endpoint, identity, host key and session cleanup"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-aduser|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-ADUser",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Remote approved Windows AD management endpoint",
+        "dependency": "ActiveDirectory on Windows",
+        "risk": "AD DS is not interchangeable with Entra ID",
+        "validation": "Verify delegated permissions and isolated OU"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "set-aduser|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Set-ADUser",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Remote approved Windows AD management endpoint",
+        "dependency": "ActiveDirectory on Windows",
+        "risk": "AD DS is not interchangeable with Entra ID",
+        "validation": "Verify delegated permissions and isolated OU"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "new-aduser|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "New-ADUser",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Remote approved Windows AD management endpoint",
+        "dependency": "ActiveDirectory on Windows",
+        "risk": "AD DS is not interchangeable with Entra ID",
+        "validation": "Verify delegated permissions and isolated OU"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-adcomputer|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-ADComputer",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Remote approved Windows AD management endpoint",
+        "dependency": "ActiveDirectory on Windows",
+        "risk": "AD DS is not interchangeable with Entra ID",
+        "validation": "Verify delegated permissions and isolated OU"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "get-netfirewallrule|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Get-NetFirewallRule",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "PLATFORM_REDESIGN",
+        "replacement": "Distribution-specific firewall inspection",
+        "dependency": "nftables or firewalld where applicable",
+        "risk": "Rule semantics and privileges differ",
+        "validation": "Compare read-only firewall inventory"
+      }
+    },
+    {
+      "source": "COMPAT",
+      "id": "connect-sposervice|PS76_LINUX",
+      "priority": "P2",
+      "record": {
+        "name": "Connect-SPOService",
+        "platform": "PS76_LINUX",
+        "priority": "P2",
+        "strategy": "DEPENDENCY_REVIEW",
+        "replacement": "Remote Windows SPO administration or task-specific supported API",
+        "dependency": "Tenant and selected API",
+        "risk": "API coverage and auth are not equivalent",
+        "validation": "Verify supported operation and least privilege"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK01",
+      "priority": "P1",
+      "record": {
+        "id": "SBK01",
+        "findingId": "SEC01",
+        "module": "M01",
+        "priority": "P1",
+        "standards": [
+          "SB12"
+        ],
+        "title": "Safe transcription",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04"
+        ],
+        "acceptance": "Synthetic transcript in owned folder; no credentials; verify restricted access and Stop-Transcript on failure.",
+        "cleanup": "Remove owned transcript according to lab retention rules.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK02",
+      "priority": "P1",
+      "record": {
+        "id": "SBK02",
+        "findingId": "SEC02",
+        "module": "M02",
+        "priority": "P1",
+        "standards": [
+          "SB04",
+          "SB05",
+          "SB14"
+        ],
+        "title": "Delegated AD and network changes",
+        "environment": "WINDOWS_AD_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05"
+        ],
+        "acceptance": "Separate delegated OU exercise from network changes; demonstrate denied write outside OU, confirm VM console and saved network configuration.",
+        "cleanup": "Remove only created lab objects; restore network settings via console or approved snapshot.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK03",
+      "priority": "P2",
+      "record": {
+        "id": "SBK03",
+        "findingId": "SEC03",
+        "module": "M03",
+        "priority": "P2",
+        "standards": [
+          "SB02"
+        ],
+        "title": "Read-only certificate inventory",
+        "environment": "WINDOWS_LAB",
+        "targetPhases": [
+          "03",
+          "04"
+        ],
+        "acceptance": "Show certificate metadata without key export or elevation unless justified; explain expiry and private-key presence.",
+        "cleanup": "Remove only temporary report.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK04",
+      "priority": "P1",
+      "record": {
+        "id": "SBK04",
+        "findingId": "SEC04",
+        "module": "M03",
+        "priority": "P1",
+        "standards": [
+          "SB11",
+          "SB14"
+        ],
+        "title": "Replace dynamic report evaluation",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04"
+        ],
+        "acceptance": "Use known local report path and platform-specific viewer; no Invoke-Expression; test missing file and untrusted path rejection.",
+        "cleanup": "Remove generated report within owned fixture.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK05",
+      "priority": "P1",
+      "record": {
+        "id": "SBK05",
+        "findingId": "SEC05",
+        "module": "M03",
+        "priority": "P1",
+        "standards": [
+          "SB05"
+        ],
+        "title": "Bounded AD pipeline updates",
+        "environment": "WINDOWS_AD_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05"
+        ],
+        "acceptance": "Use explicit OU and approved identity list; validate count; preview WhatIf; test rejection of out-of-scope identity.",
+        "cleanup": "Restore recorded attributes on exact approved objects.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK06",
+      "priority": "P1",
+      "record": {
+        "id": "SBK06",
+        "findingId": "SEC06",
+        "module": "M04",
+        "priority": "P1",
+        "standards": [
+          "SB04",
+          "SB14"
+        ],
+        "title": "Scoped SMB share",
+        "environment": "WINDOWS_AD_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05"
+        ],
+        "acceptance": "Use dedicated share and ACL; prove allowed access and denied access to unrelated share; no administrative share.",
+        "cleanup": "Remove lab PSDrive and instructor-owned temporary share if provisioned.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK07",
+      "priority": "P1",
+      "record": {
+        "id": "SBK07",
+        "findingId": "SEC07",
+        "module": "M05",
+        "priority": "P1",
+        "standards": [
+          "SB07",
+          "SB14"
+        ],
+        "title": "WinRM service state and endpoint separation",
+        "environment": "WINDOWS_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05"
+        ],
+        "acceptance": "Record original startup type and service state; teach distinction from endpoint permissions; actual change only after approval.",
+        "cleanup": "Restore original service startup/state and verify access via VM console.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK08",
+      "priority": "P1",
+      "record": {
+        "id": "SBK08",
+        "findingId": "SEC08",
+        "module": "M06",
+        "priority": "P1",
+        "standards": [
+          "SB05"
+        ],
+        "title": "Reversible AD attribute update",
+        "environment": "WINDOWS_AD_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05"
+        ],
+        "acceptance": "Validate OU, target list and count; record non-secret original attributes; test preview and approved update.",
+        "cleanup": "Restore attributes and verify exact original values.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK09",
+      "priority": "P1",
+      "record": {
+        "id": "SBK09",
+        "findingId": "SEC09",
+        "module": "M07",
+        "priority": "P1",
+        "standards": [
+          "SB01",
+          "SB02",
+          "SB11"
+        ],
+        "title": "Execution policy and signing",
+        "environment": "WINDOWS_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "07"
+        ],
+        "acceptance": "Read policy scopes without modification by default; demonstrate signature validation and modified fixture rejection; explain policy is not boundary.",
+        "cleanup": "Restore approved temporary policy/trust changes in isolated VM; remove lab certificate only.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK10",
+      "priority": "P2",
+      "record": {
+        "id": "SBK10",
+        "findingId": "SEC10",
+        "module": "M07",
+        "priority": "P2",
+        "standards": [
+          "SB03"
+        ],
+        "title": "Explicit credentials and vault boundary",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04",
+          "07"
+        ],
+        "acceptance": "Use PSCredential interface and synthetic vault data; no secret output; distinguish local user vault from workload identity.",
+        "cleanup": "Remove synthetic vault entry and lab-owned registration; clear session references.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK11",
+      "priority": "P1",
+      "record": {
+        "id": "SBK11",
+        "findingId": "SEC11",
+        "module": "M08",
+        "priority": "P1",
+        "standards": [
+          "SB07",
+          "SB14"
+        ],
+        "title": "Restricted remoting configuration",
+        "environment": "WINDOWS_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "07"
+        ],
+        "acceptance": "Preconfigured lab listener, endpoint ACL and firewall; verify target and authentication; no wildcard TrustedHosts or blanket network exceptions.",
+        "cleanup": "Close sessions; instructor restores only lab-owned changes.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK12",
+      "priority": "P1",
+      "record": {
+        "id": "SBK12",
+        "findingId": "SEC12",
+        "module": "M08",
+        "priority": "P1",
+        "standards": [
+          "SB06",
+          "SB07",
+          "SB08"
+        ],
+        "title": "Remote identity and second hop",
+        "environment": "WINDOWS_AD_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "07"
+        ],
+        "acceptance": "Test allowed/denied endpoint actions and second-hop behavior; document actual execution identity; separate JEA and SSH limitations.",
+        "cleanup": "Remove lab sessions and temporary role assignments; instructor restores lab endpoint.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK13",
+      "priority": "P1",
+      "record": {
+        "id": "SBK13",
+        "findingId": "SEC13",
+        "module": "M09",
+        "priority": "P1",
+        "standards": [
+          "SB09",
+          "SB10"
+        ],
+        "title": "Azure interactive context and VM credentials",
+        "environment": "CLOUD_LAB",
+        "targetPhases": [
+          "01E",
+          "03",
+          "04",
+          "05",
+          "08"
+        ],
+        "acceptance": "Verify exact tenant/subscription and approved role; supported MFA, unique lab credentials, no token/password output; permissions verified in 01E.",
+        "cleanup": "Disconnect lab context; revoke temporary access and dispose of lab credentials.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK14",
+      "priority": "P1",
+      "record": {
+        "id": "SBK14",
+        "findingId": "SEC14",
+        "module": "M09",
+        "priority": "P1",
+        "standards": [
+          "SB14"
+        ],
+        "title": "Guarded Azure cleanup",
+        "environment": "CLOUD_LAB",
+        "targetPhases": [
+          "01E",
+          "03",
+          "04",
+          "05",
+          "08"
+        ],
+        "acceptance": "Preview exact resource IDs and ownership tags; reject mismatched subscription or ownership; instructor approval before destructive action.",
+        "cleanup": "Remove only verified disposable resources; verify remaining inventory and cost exposure.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK15",
+      "priority": "P1",
+      "record": {
+        "id": "SBK15",
+        "findingId": "SEC15",
+        "module": "M10",
+        "priority": "P1",
+        "standards": [
+          "SB09",
+          "SB10"
+        ],
+        "title": "Task-scoped Graph permissions",
+        "environment": "CLOUD_LAB",
+        "targetPhases": [
+          "01E",
+          "03",
+          "04",
+          "08"
+        ],
+        "acceptance": "Document delegated versus application permissions per operation; verify minimum supported scope/role in 01E; test denied excess operation.",
+        "cleanup": "Revoke temporary consent/assignments using approved lab procedure; disconnect.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK16",
+      "priority": "P1",
+      "record": {
+        "id": "SBK16",
+        "findingId": "SEC16",
+        "module": "M10",
+        "priority": "P1",
+        "standards": [
+          "SB04",
+          "SB09"
+        ],
+        "title": "Replace routine Global Administrator assignment",
+        "environment": "CLOUD_LAB",
+        "targetPhases": [
+          "01E",
+          "03",
+          "04",
+          "08"
+        ],
+        "acceptance": "Use appropriate narrow role for routine task; privileged assignment only separately approved in disposable tenant; verify denied unauthorized role change.",
+        "cleanup": "Remove only temporary assignments; verify recovery administrator remains available.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK17",
+      "priority": "P1",
+      "record": {
+        "id": "SBK17",
+        "findingId": "SEC17",
+        "module": "M10",
+        "priority": "P1",
+        "standards": [
+          "SB04",
+          "SB08",
+          "SB09",
+          "SB10"
+        ],
+        "title": "Separate tenant provisioning and student identity",
+        "environment": "CLOUD_LAB",
+        "targetPhases": [
+          "01E",
+          "03",
+          "04",
+          "08"
+        ],
+        "acceptance": "Instructor provisions resources; students use scoped identities; verify unauthorized task denied; JEA is separate Windows model, not cloud role control.",
+        "cleanup": "Revoke student lab grants and verify instructor recovery access.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK18",
+      "priority": "P1",
+      "record": {
+        "id": "SBK18",
+        "findingId": "SEC18",
+        "module": "M11",
+        "priority": "P1",
+        "standards": [
+          "SB07",
+          "SB13",
+          "SB14"
+        ],
+        "title": "Bounded remote jobs",
+        "environment": "WINDOWS_AD_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05"
+        ],
+        "acceptance": "Fixed approved host list, explicit identity, timeout and job result handling; reject unknown host; no broad AD discovery followed by execution.",
+        "cleanup": "Stop/remove only lab-owned jobs and sessions; verify no residual job.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK19",
+      "priority": "P1",
+      "record": {
+        "id": "SBK19",
+        "findingId": "SEC19",
+        "module": "M11",
+        "priority": "P1",
+        "standards": [
+          "SB01",
+          "SB10",
+          "SB13"
+        ],
+        "title": "Trusted scheduled task",
+        "environment": "WINDOWS_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "07"
+        ],
+        "acceptance": "Approved absolute script path, explicit task identity, restrictive ACL, no routine Bypass; test result and exit code; cloud workload identity separate.",
+        "cleanup": "Remove only named lab task and its fixture; verify task absent.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "SEC",
+      "id": "SBK20",
+      "priority": "P1",
+      "record": {
+        "id": "SBK20",
+        "findingId": "SEC20",
+        "module": "M01",
+        "priority": "P1",
+        "standards": [
+          "SB03",
+          "SB12",
+          "SB14"
+        ],
+        "title": "Unique disposable lab credentials",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "07"
+        ],
+        "acceptance": "Use instructor-provisioned unique lab credentials; no literal passwords in new materials, logs or repository; synthetic examples only.",
+        "cleanup": "Revoke disposable credentials and remove lab-owned secret artifacts.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK01",
+      "priority": "P1",
+      "record": {
+        "id": "CBK01",
+        "findingId": "AZ01",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK13",
+        "permissionIds": [],
+        "title": "Reviewed host provisioning",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "10"
+        ],
+        "prerequisites": "Isolated local fixture and approved module/host manifest; no cloud access required.",
+        "costControl": "No cloud consumption or purchase.",
+        "acceptance": "Approved installer/package and provenance; no admin download-and-evaluate.",
+        "denial": "Reject unapproved installer or hash.",
+        "cleanup": "Remove temporary installer staging only.",
+        "fallback": "Review synthetic package manifest.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK02",
+      "priority": "P1",
+      "record": {
+        "id": "CBK02",
+        "findingId": "AZ02",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK13",
+        "permissionIds": [],
+        "title": "Pinned Az modules",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "10"
+        ],
+        "prerequisites": "Isolated local fixture and approved module/host manifest; no cloud access required.",
+        "costControl": "No cloud consumption or purchase.",
+        "acceptance": "Pin supported versions/dependencies; verify imports on Windows and Linux and command origins.",
+        "denial": "Reject missing or different version.",
+        "cleanup": "Remove lab-owned staging; no host-wide uninstall.",
+        "fallback": "Compare synthetic module inventory.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK03",
+      "priority": "P1",
+      "record": {
+        "id": "CBK03",
+        "findingId": "AZ03",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK13",
+        "permissionIds": [
+          "AP01"
+        ],
+        "title": "Explicit Azure context",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Verify MFA sign-in and exact tenant/subscription; process-local context.",
+        "denial": "Reject wrong tenant or subscription before mutation.",
+        "cleanup": "Disconnect dedicated context; no shared token-cache deletion.",
+        "fallback": "Compare synthetic context IDs.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK04",
+      "priority": "P2",
+      "record": {
+        "id": "CBK04",
+        "findingId": "AZ04",
+        "module": "M09",
+        "priority": "P2",
+        "securityTask": "SBK13",
+        "permissionIds": [
+          "AP01",
+          "AP07"
+        ],
+        "title": "Cloud Shell mode",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Record shell mode, modules, context and storage consequences; instructor handles registration.",
+        "denial": "Reject unapproved subscription or persistent storage.",
+        "cleanup": "Close session; remove only separately approved lab storage.",
+        "fallback": "Compare ephemeral and persistent manifests.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK05",
+      "priority": "P1",
+      "record": {
+        "id": "CBK05",
+        "findingId": "AZ05",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK14",
+        "permissionIds": [
+          "AP01"
+        ],
+        "title": "Assigned resource scope",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Verify exact RG ID and lab ownership, even in nonempty subscription.",
+        "denial": "Reject unrelated RG.",
+        "cleanup": "Leave unrelated resources untouched; close session.",
+        "fallback": "Filter synthetic RG inventory.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK06",
+      "priority": "P1",
+      "record": {
+        "id": "CBK06",
+        "findingId": "AZ06",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK14",
+        "permissionIds": [
+          "AP02"
+        ],
+        "title": "Instructor resource provisioning",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Unique RG, approved region, tags, scoped student role; instructor provisions.",
+        "denial": "Reject student attempt at provisioning outside scope.",
+        "cleanup": "Revoke temporary grants; instructor-approved RG cleanup.",
+        "fallback": "Review fake provisioning manifest.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK07",
+      "priority": "P2",
+      "record": {
+        "id": "CBK07",
+        "findingId": "AZ07",
+        "module": "M09",
+        "priority": "P2",
+        "securityTask": "SBK13",
+        "permissionIds": [
+          "AP03",
+          "AP07"
+        ],
+        "title": "VM image and quota",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Consistent narrative and explicit approved image/SKU; region, quota and cost estimate checked.",
+        "denial": "Reject unavailable or unapproved image/SKU.",
+        "cleanup": "No deployment on failed preflight; approved cleanup if created.",
+        "fallback": "Validate synthetic SKU and quota table.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK08",
+      "priority": "P1",
+      "record": {
+        "id": "CBK08",
+        "findingId": "AZ08",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK13",
+        "permissionIds": [
+          "AP03",
+          "AP04",
+          "AP07"
+        ],
+        "title": "Private VM networking",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "No public IP or public inbound RDP; approved private access, cost review.",
+        "denial": "Reject public inbound exposure or unapproved subnet.",
+        "cleanup": "Remove approved lab networking dependencies after VM cleanup.",
+        "fallback": "Review synthetic network/NSG design.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK09",
+      "priority": "P1",
+      "record": {
+        "id": "CBK09",
+        "findingId": "AZ09",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK14",
+        "permissionIds": [
+          "AP05",
+          "AP07"
+        ],
+        "title": "Verify VM deallocation",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Observe deallocated state; account for remaining storage/network costs.",
+        "denial": "Reject guest shutdown as proof of deallocation.",
+        "cleanup": "Verify residual resources and delayed billing.",
+        "fallback": "Classify synthetic VM states.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK10",
+      "priority": "P1",
+      "record": {
+        "id": "CBK10",
+        "findingId": "AZ10",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK14",
+        "permissionIds": [
+          "AP03",
+          "AP07"
+        ],
+        "title": "Safe disk attachment",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Exact VM ID, approved disk SKU/size, free LUN; verify resulting attachment.",
+        "denial": "Reject occupied LUN, wrong VM or quota violation.",
+        "cleanup": "Detach/delete only approved lab data disk if safe; verify.",
+        "fallback": "Validate synthetic disk/LUN records.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK11",
+      "priority": "P1",
+      "record": {
+        "id": "CBK11",
+        "findingId": "AZ11",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK14",
+        "permissionIds": [
+          "AP06",
+          "AP07"
+        ],
+        "title": "Guarded RG cleanup",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Instructor approves exact RG ID, ownership, inventory and dependencies; verify absence and residual charges.",
+        "denial": "Reject mismatch, missing approval, lock or unknown dependency.",
+        "cleanup": "Delete only approved disposable RG; deletion irreversible, no rollback promise.",
+        "fallback": "Simulate cleanup decision on fake IDs.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK12",
+      "priority": "P1",
+      "record": {
+        "id": "CBK12",
+        "findingId": "AZ12",
+        "module": "M09",
+        "priority": "P1",
+        "securityTask": "SBK13",
+        "permissionIds": [
+          "AP03"
+        ],
+        "title": "Disposable VM credentials",
+        "environment": "AZURE_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+        "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+        "acceptance": "Unique credentials via protected prompt; no plaintext in files/logs.",
+        "denial": "Reject literal or shared credential fixtures.",
+        "cleanup": "Revoke/dispose lab credentials and remove owned secret artifacts.",
+        "fallback": "Use dummy credential metadata, no actual secret.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK13",
+      "priority": "P1",
+      "record": {
+        "id": "CBK13",
+        "findingId": "M36501",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP01",
+          "MP08",
+          "MP09",
+          "MP10",
+          "MP11"
+        ],
+        "title": "Separated tenant identities",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Instructor provisions tenant; student task-specific role; dedicated tenant; verify actual permissions.",
+        "denial": "Reject routine Global Administrator student context.",
+        "cleanup": "Remove temporary grants; preserve recovery account.",
+        "fallback": "Compare synthetic role matrix.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK14",
+      "priority": "P1",
+      "record": {
+        "id": "CBK14",
+        "findingId": "M36502",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK15",
+        "permissionIds": [
+          "MP01",
+          "MP03",
+          "MP04",
+          "MP05",
+          "MP06",
+          "MP07"
+        ],
+        "title": "Graph task consent",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Inspect actual task-specific delegated scopes and consent; no unused broad write scopes.",
+        "denial": "Reject extra/unapproved scope or wrong tenant.",
+        "cleanup": "Disconnect; instructor revokes only lab-owned consent.",
+        "fallback": "Compare synthetic granted-scope sets.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK15",
+      "priority": "P1",
+      "record": {
+        "id": "CBK15",
+        "findingId": "M36503",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [],
+        "title": "Pinned Graph modules",
+        "environment": "LOCAL_FIXTURE",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "10"
+        ],
+        "prerequisites": "Isolated local fixture and approved module/host manifest; no cloud access required.",
+        "costControl": "No cloud consumption or purchase.",
+        "acceptance": "Reviewed Graph v1.0 submodules in supported host, no elevation by default.",
+        "denial": "Reject missing dependency or mismatched module version.",
+        "cleanup": "Remove only lab-owned staging.",
+        "fallback": "Compare synthetic module manifest.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK16",
+      "priority": "P1",
+      "record": {
+        "id": "CBK16",
+        "findingId": "M36504",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP02",
+          "MP01"
+        ],
+        "title": "Explicit verified domain",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Instructor supplies approved domain and tenant ID; capture created user ID.",
+        "denial": "Reject wrong tenant or domain.",
+        "cleanup": "Disconnect and remove only created user via approved cleanup.",
+        "fallback": "Validate synthetic tenant/domain records.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK17",
+      "priority": "P1",
+      "record": {
+        "id": "CBK17",
+        "findingId": "M36505",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP01"
+        ],
+        "title": "Protected lab credentials",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Unique temporary credentials, protected instructor workflow, no recorded plaintext.",
+        "denial": "Reject literal credentials or shared credential files.",
+        "cleanup": "Revoke temporary credentials and remove owned secret artifacts.",
+        "fallback": "Inspect dummy password-profile schema without real secrets.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK18",
+      "priority": "P1",
+      "record": {
+        "id": "CBK18",
+        "findingId": "M36506",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK16",
+        "permissionIds": [
+          "MP08"
+        ],
+        "title": "Remove routine GA assignment",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Ordinary user and scoped role by default; optional privileged lab separate and instructor-only.",
+        "denial": "Reject student role assignment and unexpected privileged grant.",
+        "cleanup": "Remove temporary approved role grants; preserve recovery account.",
+        "fallback": "Compare synthetic directory role assignments.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK19",
+      "priority": "P1",
+      "record": {
+        "id": "CBK19",
+        "findingId": "M36507",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK15",
+        "permissionIds": [
+          "MP03",
+          "MP04",
+          "MP05",
+          "MP12"
+        ],
+        "title": "License and service plan preflight",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Verify usage location, available units, SKU and enabled service plans; no automatic purchase.",
+        "denial": "Reject unavailable SKU or absent required service plan.",
+        "cleanup": "Remove only lab-assigned licenses after dependency review.",
+        "fallback": "Evaluate synthetic SKU and service plan table.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK20",
+      "priority": "P1",
+      "record": {
+        "id": "CBK20",
+        "findingId": "M36508",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK15",
+        "permissionIds": [
+          "MP06",
+          "MP07"
+        ],
+        "title": "Group identity by ID",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Capture exact group/user IDs; ordinary non-role-assignable group; verify membership.",
+        "denial": "Reject duplicate name selection or role-assignable group.",
+        "cleanup": "Remove only approved lab membership/group.",
+        "fallback": "Compare synthetic group IDs and types.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK21",
+      "priority": "P1",
+      "record": {
+        "id": "CBK21",
+        "findingId": "M36509",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP09"
+        ],
+        "title": "Pinned Exchange process",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Separate supported module process; scoped recipient RBAC and approved tenant.",
+        "denial": "Reject wrong tenant or missing approved cmdlet role.",
+        "cleanup": "Disconnect EXO; remove only lab-owned staging.",
+        "fallback": "Review synthetic command and role inventory.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK22",
+      "priority": "P1",
+      "record": {
+        "id": "CBK22",
+        "findingId": "M36510",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP09"
+        ],
+        "title": "Room mailbox and booking",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Unique mailbox, approved calendar settings, licensed sender; verify booking.",
+        "denial": "Reject unrelated mailbox or missing license.",
+        "cleanup": "Cancel lab meeting; remove approved mailbox subject to retention.",
+        "fallback": "Evaluate synthetic booking results.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK23",
+      "priority": "P1",
+      "record": {
+        "id": "CBK23",
+        "findingId": "M36511",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP10"
+        ],
+        "title": "Explicit SharePoint admin URL",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Approved admin endpoint and tenant identity; no domain-derived assumption.",
+        "denial": "Reject unapproved host/tenant.",
+        "cleanup": "Disconnect SPO; no site mutation on failed preflight.",
+        "fallback": "Validate synthetic URL allowlist.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK24",
+      "priority": "P2",
+      "record": {
+        "id": "CBK24",
+        "findingId": "M36512",
+        "module": "M10",
+        "priority": "P2",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP10"
+        ],
+        "title": "Modern SharePoint provisioning",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Supported template, unique URL/owner, bounded polling, approved quota policy.",
+        "denial": "Reject unsupported template or duplicate URL; timeout is not success.",
+        "cleanup": "Remove only approved site respecting retention and soft delete.",
+        "fallback": "Evaluate synthetic site state transitions.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK25",
+      "priority": "P1",
+      "record": {
+        "id": "CBK25",
+        "findingId": "M36513",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP11"
+        ],
+        "title": "Pinned Teams process",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Separate approved module process and command origins; avoid blanket clobber.",
+        "denial": "Reject unexpected module source or wrong tenant.",
+        "cleanup": "Disconnect Teams; remove only lab-owned staging.",
+        "fallback": "Review fake module manifest.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK26",
+      "priority": "P1",
+      "record": {
+        "id": "CBK26",
+        "findingId": "M36514",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP11"
+        ],
+        "title": "Team membership by GroupId",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Capture exact GroupId and owner; private disposable team; verify membership.",
+        "denial": "Reject unknown team or unauthorized membership operation.",
+        "cleanup": "Remove approved membership/team; avoid duplicate group deletion.",
+        "fallback": "Compare synthetic team and membership records.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK27",
+      "priority": "P1",
+      "record": {
+        "id": "CBK27",
+        "findingId": "M36515",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP12",
+          "MP11"
+        ],
+        "title": "Teams entitlement and readiness",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Verify enabled Teams service plan, policy and readiness; harmless synthetic post.",
+        "denial": "Reject absent plan or external/nonlab target.",
+        "cleanup": "Remove lab post where supported; approved team cleanup.",
+        "fallback": "Evaluate synthetic entitlement and readiness.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "CLOUD",
+      "id": "CBK28",
+      "priority": "P1",
+      "record": {
+        "id": "CBK28",
+        "findingId": "M36516",
+        "module": "M10",
+        "priority": "P1",
+        "securityTask": "SBK17",
+        "permissionIds": [
+          "MP01",
+          "MP05",
+          "MP07",
+          "MP08",
+          "MP09",
+          "MP10",
+          "MP11"
+        ],
+        "title": "Retention-aware tenant cleanup",
+        "environment": "M365_LAB",
+        "targetPhases": [
+          "03",
+          "04",
+          "05",
+          "08",
+          "10"
+        ],
+        "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+        "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+        "acceptance": "Instructor approves exact IDs and dependency order; disconnect all workloads; verify residual grants and objects.",
+        "denial": "Reject unknown ownership, shared consent or recovery account target.",
+        "cleanup": "Remove only lab-owned resources/grants; respect retention, soft delete; no permanent deletion promise.",
+        "fallback": "Simulate dependency-aware cleanup registry.",
+        "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK01",
+      "priority": "P1",
+      "record": {
+        "id": "LBK01",
+        "title": "Host Readiness & Virtualization",
+        "priority": "P1",
+        "profiles": [
+          "LAB-CORE",
+          "LAB-WINDOWS",
+          "LAB-CROSSPLATFORM"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11"
+        ],
+        "dependsOn": [],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Measure host resources and verify supported virtualization/OS, guest entitlements, console access and disk reserve; reject insufficient capacity.",
+        "cleanup": "Read-only capacity report and approved host plan; no host configuration changes.",
+        "fallback": "Use local fixtures or instructor demonstration.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK02",
+      "priority": "P1",
+      "record": {
+        "id": "LBK02",
+        "title": "PowerShell & Module Baseline",
+        "priority": "P1",
+        "profiles": [
+          "LAB-CORE",
+          "LAB-WINDOWS",
+          "LAB-CROSSPLATFORM",
+          "LAB-CLOUD"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK01"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [
+          "CBK01",
+          "CBK02",
+          "CBK15",
+          "CBK21",
+          "CBK25"
+        ],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Pin reviewed engine, modules and dependencies; check command origins and supported host; separate explicit 5.1 legacy tasks; reject mismatch.",
+        "cleanup": "Remove only lab-owned staging; no global module uninstall.",
+        "fallback": "Compare synthetic module manifests.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK03",
+      "priority": "P1",
+      "record": {
+        "id": "LBK03",
+        "title": "Windows VM Provisioning",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK01",
+          "LBK04"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Create three approved disposable VMs from licensed images; verify identity, OS, sizing and console; reject unrelated host or VM.",
+        "cleanup": "Remove only inventoried lab VMs/disks after approval; retain baseline evidence.",
+        "fallback": "Instructor demonstrates VM topology.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK04",
+      "priority": "P1",
+      "record": {
+        "id": "LBK04",
+        "title": "Isolated Network & Addressing",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK01"
+        ],
+        "securityTasks": [
+          "SBK02"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Verify private switch, no production bridge/gateway, collision-free addresses and denied external connectivity; test console recovery before network changes.",
+        "cleanup": "Restore lab NIC settings and remove only owned switch after dependent VMs are removed.",
+        "fallback": "Review synthetic topology and address plan.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK05",
+      "priority": "P1",
+      "record": {
+        "id": "LBK05",
+        "title": "Active Directory & DNS",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK03",
+          "LBK02"
+        ],
+        "securityTasks": [
+          "SBK02",
+          "SBK12"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Verify disposable psx.test domain, DNS, time and member secure channels; scoped identity and denied unauthorized operation.",
+        "cleanup": "Remove scoped objects or rebuild coordinated domain; no independent DC rollback assumption.",
+        "fallback": "Use synthetic directory and DNS records.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK06",
+      "priority": "P1",
+      "record": {
+        "id": "LBK06",
+        "title": "DHCP Configuration",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L03A"
+        ],
+        "dependsOn": [
+          "LBK04",
+          "LBK05"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Verify DHCP service only on private network, scope .100–.149 and exclusions; reject external bridge; verify scope query.",
+        "cleanup": "Remove lab scope/leases only; stop service before network teardown.",
+        "fallback": "Synthetic DHCP scope inventory.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK07",
+      "priority": "P1",
+      "record": {
+        "id": "LBK07",
+        "title": "Synthetic Directory Data",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L06",
+          "L07",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK05"
+        ],
+        "securityTasks": [
+          "SBK05",
+          "SBK08",
+          "SBK20"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Generate unique lab OU, users and groups; validate IT/Marketing datasets and scoped writes; reject production objects.",
+        "cleanup": "Restore recorded attributes and remove only owned synthetic objects.",
+        "fallback": "Use synthetic CSV/JSON objects.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK08",
+      "priority": "P1",
+      "record": {
+        "id": "LBK08",
+        "title": "IIS & SMB Services",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L02",
+          "L04",
+          "L08",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK03",
+          "LBK05"
+        ],
+        "securityTasks": [
+          "SBK06"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Provision approved IIS test site and scoped SMB share on member server; verify ACL and denied access; no admin share dependency.",
+        "cleanup": "Remove owned site/share/files, restore changed features only if safe.",
+        "fallback": "Review synthetic site/share metadata.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK09",
+      "priority": "P1",
+      "record": {
+        "id": "LBK09",
+        "title": "WinRM & Remote Administration",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L05",
+          "L07",
+          "L08",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK05",
+          "LBK02"
+        ],
+        "securityTasks": [
+          "SBK07",
+          "SBK10",
+          "SBK11",
+          "SBK12",
+          "SBK18",
+          "SBK19"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Verify endpoint identity, Kerberos/WSMan, constrained scope, bounded jobs and trusted scheduled tasks; reject unknown targets; demonstrate second-hop boundary.",
+        "cleanup": "Stop jobs, remove lab tasks/sessions and restore endpoint, firewall and service baseline.",
+        "fallback": "Inspect synthetic session/job results; no live auth claim.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK10",
+      "priority": "P1",
+      "record": {
+        "id": "LBK10",
+        "title": "Code Signing & Certificates",
+        "priority": "P1",
+        "profiles": [
+          "LAB-WINDOWS"
+        ],
+        "labIds": [
+          "L03A",
+          "L07"
+        ],
+        "dependsOn": [
+          "LBK03",
+          "LBK02"
+        ],
+        "securityTasks": [
+          "SBK03",
+          "SBK09"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Verify lab certificate trust and Authenticode signature; reject tampered script; optional AD CS separate and validated; no export of private keys.",
+        "cleanup": "Remove only lab-owned certificates/trust entries and restore policy.",
+        "fallback": "Inspect synthetic certificate and signature metadata.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK11",
+      "priority": "P1",
+      "record": {
+        "id": "LBK11",
+        "title": "Laboratory Fixtures",
+        "priority": "P1",
+        "profiles": [
+          "LAB-CORE",
+          "LAB-WINDOWS",
+          "LAB-CROSSPLATFORM",
+          "LAB-CLOUD"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK02"
+        ],
+        "securityTasks": [
+          "SBK01",
+          "SBK04",
+          "SBK10",
+          "SBK20"
+        ],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Inventory required Allfiles assets, review provenance, create safe fixtures and portable roots; verify ownership, hashes, no literal secrets; reject path escape.",
+        "cleanup": "Remove run-owned fixture root and transcripts under approved retention.",
+        "fallback": "Use supplied synthetic fixtures once implemented.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK12",
+      "priority": "P2",
+      "record": {
+        "id": "LBK12",
+        "title": "Linux & SSH Environment",
+        "priority": "P2",
+        "profiles": [
+          "LAB-CROSSPLATFORM"
+        ],
+        "labIds": [],
+        "dependsOn": [
+          "LBK01",
+          "LBK02"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Validate supported x64 Linux, PS7.6 and SSH host key/identity; restrict lab network and reject unknown host.",
+        "cleanup": "Remove lab sessions/keys and owned VM only.",
+        "fallback": "Local cross-platform fixtures; extension mapping deferred to Phase 02.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK13",
+      "priority": "P2",
+      "record": {
+        "id": "LBK13",
+        "title": "Docker & SQL Server Environment",
+        "priority": "P2",
+        "profiles": [
+          "LAB-CROSSPLATFORM"
+        ],
+        "labIds": [],
+        "dependsOn": [
+          "LBK12"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Verify supported Linux container host, nonproduction SQL Developer terms, pinned digest, loopback binding, resource limits and synthetic secrets; reject public exposure.",
+        "cleanup": "Remove only approved lab containers/networks/volumes; no global prune.",
+        "fallback": "Synthetic SQL metadata; extension mapping deferred to Phase 02.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK14",
+      "priority": "P1",
+      "record": {
+        "id": "LBK14",
+        "title": "Azure & Microsoft 365 Readiness",
+        "priority": "P1",
+        "profiles": [
+          "LAB-CLOUD"
+        ],
+        "labIds": [
+          "L09",
+          "L10"
+        ],
+        "dependsOn": [
+          "LBK02",
+          "LBK11"
+        ],
+        "securityTasks": [
+          "SBK13",
+          "SBK14",
+          "SBK15",
+          "SBK16",
+          "SBK17"
+        ],
+        "cloudTasks": [
+          "CBK01",
+          "CBK02",
+          "CBK03",
+          "CBK04",
+          "CBK05",
+          "CBK06",
+          "CBK07",
+          "CBK08",
+          "CBK09",
+          "CBK10",
+          "CBK11",
+          "CBK12",
+          "CBK13",
+          "CBK14",
+          "CBK15",
+          "CBK16",
+          "CBK17",
+          "CBK18",
+          "CBK19",
+          "CBK20",
+          "CBK21",
+          "CBK22",
+          "CBK23",
+          "CBK24",
+          "CBK25",
+          "CBK26",
+          "CBK27",
+          "CBK28"
+        ],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Independently gate Azure and M365 by approved scope, actual permissions, license/service plans, budget and private access; reject wrong tenant, insufficient entitlement or unapproved spending.",
+        "cleanup": "Apply existing CBK cleanup and grant revocation; verify residual costs/retention; no automatic purchase.",
+        "fallback": "Use existing CBK offline alternatives; no live authorization claim.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK15",
+      "priority": "P1",
+      "record": {
+        "id": "LBK15",
+        "title": "Environment Reset & Recovery",
+        "priority": "P1",
+        "profiles": [
+          "LAB-CORE",
+          "LAB-WINDOWS",
+          "LAB-CROSSPLATFORM",
+          "LAB-CLOUD"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK11"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Require profile-specific reset runbook before any mutating lab; verify ownership and baseline, test recovery of selected profile after provisioning; coordinated domain rebuild and retention-aware cloud cleanup.",
+        "cleanup": "Stop sessions/jobs; record residuals and verify baseline health; do not delete shared resources.",
+        "fallback": "Simulate reset decision and ownership checks.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    },
+    {
+      "source": "LAB",
+      "id": "LBK16",
+      "priority": "P1",
+      "record": {
+        "id": "LBK16",
+        "title": "Preflight & Acceptance Tests",
+        "priority": "P1",
+        "profiles": [
+          "LAB-CORE",
+          "LAB-WINDOWS",
+          "LAB-CROSSPLATFORM",
+          "LAB-CLOUD"
+        ],
+        "labIds": [
+          "L01",
+          "L02",
+          "L03A",
+          "L03B",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11"
+        ],
+        "dependsOn": [
+          "LBK01",
+          "LBK02",
+          "LBK11",
+          "LBK15"
+        ],
+        "securityTasks": [],
+        "cloudTasks": [],
+        "owner": "Instructor",
+        "targetPhase": "05",
+        "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+        "acceptance": "Before provisioning verify relevant readiness gates; after selected profile setup record actual versions, resource observations, positive and denial tests and cleanup evidence; fail closed when unknown.",
+        "cleanup": "Verify cleanup evidence and retain redacted acceptance report; no fabricated PASS.",
+        "fallback": "Run structural/fixture tests separately from live tests.",
+        "status": "PLANNED",
+        "execution": "NOT_TESTED"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "MWP01",
+      "title": "Host, engine and trusted module baseline",
+      "scope": "Host readiness, reviewed packages and explicit engine/module compatibility.",
+      "sourceRefs": [
+        {
+          "source": "CLOUD",
+          "id": "CBK01"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK02"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK15"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK21"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK25"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK01"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK02"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP02",
+      "title": "Local fixtures, data and safe scripting",
+      "scope": "Portable fixture roots, transcription, report viewing and disposable credentials.",
+      "sourceRefs": [
+        {
+          "source": "SEC",
+          "id": "SBK01"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK04"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK10"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK20"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK11"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP03",
+      "title": "Windows infrastructure and network isolation",
+      "scope": "Disposable VMs, private network, AD DNS and DHCP baseline.",
+      "sourceRefs": [
+        {
+          "source": "SEC",
+          "id": "SBK02"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK03"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK04"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK05"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK06"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP04",
+      "title": "Scoped directory administration",
+      "scope": "Synthetic AD objects and bounded attribute updates; Windows endpoint for Linux callers.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "get-aduser|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "set-aduser|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "new-aduser|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-adcomputer|PS76_LINUX"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK05"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK08"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK07"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP05",
+      "title": "Windows services and inventory",
+      "scope": "IIS/SMB, event logs, service control and firewall inspection; platform-specific alternatives.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "get-eventlog|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-eventlog|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-winevent|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-service|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "set-service|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "start-service|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "stop-service|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "restart-service|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-netfirewallrule|PS76_LINUX"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK06"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK08"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP06",
+      "title": "CIM and WMI migration",
+      "scope": "Validate query, methods, properties and authentication, not mechanical substitution.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "get-wmiobject|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "invoke-wmimethod|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-wmiobject|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "invoke-wmimethod|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-ciminstance|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-cimclass|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "invoke-cimmethod|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "new-cimsession|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "remove-cimsession|PS76_LINUX"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP07",
+      "title": "Remoting and endpoint security",
+      "scope": "WinRM, second hop, bounded remote jobs and Linux SSH alternative.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "enable-psremoting|PS76_LINUX"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK07"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK11"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK12"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK18"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK09"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK12"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP08",
+      "title": "Signing and execution policy",
+      "scope": "Read-only certificate inventory, signing trust and platform-specific execution semantics.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "set-executionpolicy|PS76_LINUX"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK03"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK09"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK10"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP09",
+      "title": "Scheduling and job lifecycle",
+      "scope": "Modern scheduled tasks, explicit identity, action, output and cleanup; Linux scheduling alternatives.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "register-scheduledjob|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-scheduledjob|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "new-jobtrigger|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "new-scheduledjoboption|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "register-scheduledjob|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "get-scheduledjob|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "new-jobtrigger|PS76_LINUX"
+        },
+        {
+          "source": "COMPAT",
+          "id": "new-scheduledjoboption|PS76_LINUX"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK19"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP10",
+      "title": "Azure scope, identity and lifecycle",
+      "scope": "Independent optional Azure track; budget, scoped access, private network and cleanup.",
+      "sourceRefs": [
+        {
+          "source": "SEC",
+          "id": "SBK13"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK14"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK03"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK04"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK05"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK06"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK07"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK08"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK09"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK10"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK11"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK12"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP11",
+      "title": "Microsoft 365 identity and licensing",
+      "scope": "Independent optional M365 track; consent, tenant identity, scoped roles and entitlements.",
+      "sourceRefs": [
+        {
+          "source": "SEC",
+          "id": "SBK15"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK16"
+        },
+        {
+          "source": "SEC",
+          "id": "SBK17"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK13"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK14"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK16"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK17"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK18"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK19"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK20"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP12",
+      "title": "Microsoft 365 workload administration",
+      "scope": "Exchange, SPO and Teams operations with platform-specific dependencies and retention-aware cleanup.",
+      "sourceRefs": [
+        {
+          "source": "COMPAT",
+          "id": "connect-sposervice|PS76_WINDOWS"
+        },
+        {
+          "source": "COMPAT",
+          "id": "connect-sposervice|PS76_LINUX"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK22"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK23"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK24"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK26"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK27"
+        },
+        {
+          "source": "CLOUD",
+          "id": "CBK28"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP13",
+      "title": "SQL Server container extension",
+      "scope": "Nonproduction SQL Developer, pinned image and isolated container lifecycle.",
+      "sourceRefs": [
+        {
+          "source": "LAB",
+          "id": "LBK13"
+        }
+      ],
+      "priority": "P2",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    },
+    {
+      "id": "MWP14",
+      "title": "Environment readiness, recovery and acceptance",
+      "scope": "Profile-specific readiness, reset and evidence; cloud gate shared but tracks independent.",
+      "sourceRefs": [
+        {
+          "source": "LAB",
+          "id": "LBK14"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK15"
+        },
+        {
+          "source": "LAB",
+          "id": "LBK16"
+        }
+      ],
+      "priority": "P1",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED",
+      "acceptance": "Preserve and satisfy each applicable source acceptance/validation and denial, cleanup, cost and scope condition; record evidence per source ID; no package-level PASS substitutes for individual obligations."
+    }
+  ]
+}
