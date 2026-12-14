@@ -12,4 +12,4 @@
 - [Acceptance manifest](acceptance-manifest.json)
 - [Phase 01G acceptance](../acceptance/PHASE-01G.md)
 
-01G.3 implemented; local acceptance pending. Compatibility rule/proposal discrepancy reconciled from reported local evidence; see structured record.
+01G.3 VERIFIED locally on e16ca7b. See dated Phase 01G acceptance for final workflow status; frozen manifest preserves its pre-acceptance snapshot. Merge pending approval. Compatibility rule/proposal discrepancy reconciled from reported local evidence; see structured record.
