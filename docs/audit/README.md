@@ -19,3 +19,6 @@ W kolejnych etapach odczytujemy pliki z przypiętego commitu, nie z ruchomego ma
 - [Structured handoff](training-architecture-handoff.json)
 - [Akceptacja 01H.1](../acceptance/PHASE-01H1.md)
 - [Akceptacja 01H.2](../acceptance/PHASE-01H2.md)
+
+- [Final acceptance manifest](final-acceptance-manifest.json)
+- [Phase 01 final acceptance](../acceptance/PHASE-01.md)

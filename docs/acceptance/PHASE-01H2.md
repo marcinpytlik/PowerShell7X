@@ -1,3 +1,3 @@
 # Phase 01H.2 — Acceptance
 
-IMPLEMENTED; local structural test pending. Final audit report and architecture handoff candidate; seven open delivery obligations carried without weakening owner roles, target phases, supporting phases or acceptance gates. OPEN08 closed only in reported final-payload integrity scope, eight payloads, two pinned manifest hashes. Eight negative cases. Final decision pending 01H.3; no implementation or new runtime validation.
+VERIFIED locally on 82ca1f4, 2026-12-14. Exact commit/tree, Phase 00 and 01D–01H.2 regression PASS, seven open delivery obligations preserved, two recorded manifest hashes, eight reported final payloads, OPEN08 scoped closure, eight negative cases, clean Git. 90 negative cases across 01D–01H.2. No new runtime tests; final decision pending 01H.3.
