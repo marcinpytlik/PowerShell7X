@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "scope": "STATIC_UPSTREAM_LAB_REQUIREMENTS",
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "labs": [
+    {
+      "id": "L01",
+      "module": "M01",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "CL1"
+      ],
+      "dependencies": [
+        "Windows PowerShell",
+        "ISE",
+        "Windows services",
+        "Firewall",
+        "Security event log",
+        "Domain connectivity"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+          "blobSha": "a5dd58cd4168d6074e06b7552ed1c3de4b97b864",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+          "blobSha": "1446861b89ebedbbe1f7372c0bbcb4129979f90a",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+          "line": 42
+        },
+        {
+          "path": "Instructions/Labs/LAB_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+          "line": 86
+        },
+        {
+          "path": "Instructions/Labs/LAB_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+          "line": 156
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_01_Configuring_Windows_PowerShell_finding_and_running_commands.md",
+          "line": 380
+        }
+      ],
+      "risk": "Transcript, service startup and event log access; restore service state and remove lab transcript.",
+      "securityTasks": [
+        "SBK01",
+        "SBK20"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L02",
+      "module": "M02",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "AD DS",
+        "ActiveDirectory/RSAT",
+        "DNS",
+        "NetTCPIP",
+        "ServerManager",
+        "IIS/WebAdministration"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_02_Administering_local_systems_using_PowerShell.md",
+          "blobSha": "2c41bb57f9bd531fe67d5ad4d253edbcce30b6a9",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_02_Administering_local_systems_using_PowerShell.md",
+          "blobSha": "bd6bb48c057846737378b7a4f2e03ca4915cfcb9",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_02_Administering_local_systems_using_PowerShell.md",
+          "line": 34
+        },
+        {
+          "path": "Instructions/Labs/LAB_02_Administering_local_systems_using_PowerShell.md",
+          "line": 66
+        },
+        {
+          "path": "Instructions/Labs/LAB_02_Administering_local_systems_using_PowerShell.md",
+          "line": 113
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_02_Administering_local_systems_using_PowerShell.md",
+          "line": 177
+        }
+      ],
+      "risk": "AD mutations, static IP/DNS/gateway and IIS feature/site; console recovery and isolated network.",
+      "securityTasks": [
+        "SBK02"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L03A",
+      "module": "M03",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "DHCP server scopes",
+        "DhcpServer/RSAT",
+        "ActiveDirectory",
+        "NetSecurity",
+        "NetTCPIP",
+        "DNS cache",
+        "Security event log",
+        "Certificate provider"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_03A_Working_with_Windows_PowerShell_Pipeline.md",
+          "blobSha": "4bb1476bd1632bb4137acd0c9f0b09d4a604293a",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_03A_Working_with_Windows_PowerShell_Pipeline.md",
+          "blobSha": "25d2da25b54b606c40007c330bd5022815b84c73",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_03A_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 32
+        },
+        {
+          "path": "Instructions/Labs/LAB_03A_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 82
+        },
+        {
+          "path": "Instructions/Labs/LAB_03A_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 128
+        },
+        {
+          "path": "Instructions/Labs/LAB_03A_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 144
+        }
+      ],
+      "risk": "Read-only inventories; synthetic data; DHCP scope and certificate fixtures.",
+      "securityTasks": [
+        "SBK03",
+        "SBK04",
+        "SBK05"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L03B",
+      "module": "M03",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "E: drive",
+        "WMI",
+        "ActiveDirectory",
+        "IT department users",
+        "HTML/XML/CSV viewer"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_03B_Working_with_Windows_PowerShell_Pipeline.md",
+          "blobSha": "38810111f4d8cfe6ce1bdcdf137218e71fb0c74a",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_03B_Working_with_Windows_PowerShell_Pipeline.md",
+          "blobSha": "c8722b7331ac62b10fffaf96c83aca01477c30b1",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_03B_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 32
+        },
+        {
+          "path": "Instructions/Labs/LAB_03B_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 60
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_03B_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 101
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_03B_Working_with_Windows_PowerShell_Pipeline.md",
+          "line": 127
+        }
+      ],
+      "risk": "Reboot and bulk AD change; disposable VM, saved attributes and fixture path.",
+      "securityTasks": [
+        "SBK03",
+        "SBK04",
+        "SBK05"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L04",
+      "module": "M04",
+      "minutes": 30,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "SMB administrative share",
+        "Registry provider",
+        "ActiveDirectory provider"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_04_Using_PSProviders_and_PSDrives.md",
+          "blobSha": "eb394c4c6ae3135396b99fb4727309e6a7fe6609",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_04_Using_PSProviders_and_PSDrives.md",
+          "blobSha": "86edfd70f5f27a41963436651feffc1946f860bf",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_04_Using_PSProviders_and_PSDrives.md",
+          "line": 34
+        },
+        {
+          "path": "Instructions/Labs/LAB_04_Using_PSProviders_and_PSDrives.md",
+          "line": 65
+        },
+        {
+          "path": "Instructions/Labs/LAB_04_Using_PSProviders_and_PSDrives.md",
+          "line": 92
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_04_Using_PSProviders_and_PSDrives.md",
+          "line": 131
+        }
+      ],
+      "risk": "Remote share, HKCU and AD group mutations; scoped share and cleanup.",
+      "securityTasks": [
+        "SBK06"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L05",
+      "module": "M05",
+      "minutes": 45,
+      "hosts": [
+        "DC1",
+        "CL1"
+      ],
+      "dependencies": [
+        "Windows PowerShell 5.1 WMI",
+        "CIM Win32 classes",
+        "Remote CIM",
+        "WinRM service"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_05_Making_changes_by_using_CIM_and_WMI.md",
+          "blobSha": "4d50d6e761204744688d813529719782e0fe641c",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_05_Making_changes_by_using_CIM_and_WMI.md",
+          "blobSha": "7c68650dd8f6eef7b4c246e7303e60c43ea928f1",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_05_Making_changes_by_using_CIM_and_WMI.md",
+          "line": 33
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_05_Making_changes_by_using_CIM_and_WMI.md",
+          "line": 47
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_05_Making_changes_by_using_CIM_and_WMI.md",
+          "line": 219
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_05_Making_changes_by_using_CIM_and_WMI.md",
+          "line": 275
+        }
+      ],
+      "risk": "Reboot/service startup changes; isolated VM and restore original settings.",
+      "securityTasks": [
+        "SBK07"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L06",
+      "module": "M06",
+      "minutes": 45,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "ActiveDirectory",
+        "Marketing department users",
+        "Collections and variables"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_06_Working_with_variables_arrays_and_hash_tables.md",
+          "blobSha": "0dc0bd7b7186f4a79b5bd9f2f0821502bf8f1894",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_06_Working_with_variables_arrays_and_hash_tables.md",
+          "blobSha": "8a5b2d2e88e06b09f92cd1f2613e2b2eefe99a2e",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_AK_06_Working_with_variables_arrays_and_hash_tables.md",
+          "line": 35
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_06_Working_with_variables_arrays_and_hash_tables.md",
+          "line": 173
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_06_Working_with_variables_arrays_and_hash_tables.md",
+          "line": 205
+        }
+      ],
+      "risk": "Bulk department change; scoped synthetic AD users and restore attributes.",
+      "securityTasks": [
+        "SBK08"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L07",
+      "module": "M07",
+      "minutes": 150,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "MMC certificates",
+        "AD enrollment policy/code signing",
+        "E: lab files",
+        "ISE or VS Code",
+        "ActiveDirectory",
+        "Windows services",
+        "WSMan remote CIM"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_07_Windows_PowerShell_Scripting.md",
+          "blobSha": "1acaa20f3d4c03120b6c76a222fb649c2f5d33db",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_07_Windows_PowerShell_Scripting.md",
+          "blobSha": "d89314fe80e510619b0ff74d4e701d5db39cf4a0",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_07_Windows_PowerShell_Scripting.md",
+          "line": 37
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_07_Windows_PowerShell_Scripting.md",
+          "line": 71
+        },
+        {
+          "path": "Instructions/Labs/LAB_07_Windows_PowerShell_Scripting.md",
+          "line": 75
+        },
+        {
+          "path": "Instructions/Labs/LAB_07_Windows_PowerShell_Scripting.md",
+          "line": 188
+        }
+      ],
+      "risk": "Certificate enrollment, policy, AD and services; verify CA/template availability, restrict secrets and restore state.",
+      "securityTasks": [
+        "SBK09",
+        "SBK10"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L08",
+      "module": "M08",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "CL1"
+      ],
+      "dependencies": [
+        "WinRM/PowerShell remoting",
+        "ServerManager/NLB",
+        "SMBShare",
+        "NetSecurity",
+        "CIM",
+        "Domain authentication"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_08_Performing_remote_administration_with_PowerShell.md",
+          "blobSha": "3f4ab633c7601b5b3a3172727918a1603646b954",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_08_Performing_remote_administration_with_PowerShell.md",
+          "blobSha": "2d3cd76eedd27b169c760e1070c7e1330b51d8bb",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_08_Performing_remote_administration_with_PowerShell.md",
+          "line": 37
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_08_Performing_remote_administration_with_PowerShell.md",
+          "line": 79
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_08_Performing_remote_administration_with_PowerShell.md",
+          "line": 124
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_08_Performing_remote_administration_with_PowerShell.md",
+          "line": 276
+        }
+      ],
+      "risk": "Endpoint/firewall and feature changes; close sessions, restore settings; avoid DC feature mutation in modern design.",
+      "securityTasks": [
+        "SBK11",
+        "SBK12"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L09",
+      "module": "M09",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "CL1"
+      ],
+      "dependencies": [
+        "PowerShell 7",
+        "Az",
+        "PowerShell Gallery",
+        "Azure subscription",
+        "Cloud Shell PowerShell/Bash",
+        "Azure VM/disk",
+        "RDP"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+          "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+          "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+          "line": 34
+        },
+        {
+          "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+          "line": 63
+        },
+        {
+          "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+          "line": 86
+        },
+        {
+          "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+          "line": 140
+        }
+      ],
+      "risk": "Cloud costs and public RDP in source; approved scope and cleanup; see Phase 01E.",
+      "securityTasks": [
+        "SBK13",
+        "SBK14"
+      ],
+      "cloudTasks": [
+        "CBK01",
+        "CBK02",
+        "CBK03",
+        "CBK04",
+        "CBK05",
+        "CBK06",
+        "CBK07",
+        "CBK08",
+        "CBK09",
+        "CBK10",
+        "CBK11",
+        "CBK12"
+      ],
+      "deliveryProposal": "OPTIONAL_LIVE_CLOUD_WITH_OFFLINE_ALTERNATIVE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L10",
+      "module": "M10",
+      "minutes": 60,
+      "hosts": [
+        "DC1",
+        "CL1"
+      ],
+      "dependencies": [
+        "Microsoft 365 tenant",
+        "Graph",
+        "ExchangeOnlineManagement",
+        "SharePoint Online Management Shell",
+        "MicrosoftTeams",
+        "User licenses/service plans",
+        "Browser"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+          "blobSha": "a8c2cfacd6b254aec0338d2f445f5a5dae85e4ce",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+          "blobSha": "05a55379c76ad103c0cfaf7503ee9f8c5090d09a",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+          "line": 36
+        },
+        {
+          "path": "Instructions/Labs/LAB_10_Managing_Microsoft_365_services_with_PowerShell.md",
+          "line": 47
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+          "line": 98
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_10_Managing_Microsoft_365_services_with_PowerShell.md",
+          "line": 383
+        }
+      ],
+      "risk": "Tenant-wide privilege, licensing and object cleanup; see Phase 01E.",
+      "securityTasks": [
+        "SBK15",
+        "SBK16",
+        "SBK17"
+      ],
+      "cloudTasks": [
+        "CBK13",
+        "CBK14",
+        "CBK15",
+        "CBK16",
+        "CBK17",
+        "CBK18",
+        "CBK19",
+        "CBK20",
+        "CBK21",
+        "CBK22",
+        "CBK23",
+        "CBK24",
+        "CBK25",
+        "CBK26",
+        "CBK27",
+        "CBK28"
+      ],
+      "deliveryProposal": "OPTIONAL_LIVE_CLOUD_WITH_OFFLINE_ALTERNATIVE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "L11",
+      "module": "M11",
+      "minutes": 15,
+      "hosts": [
+        "DC1",
+        "SVR1",
+        "CL1"
+      ],
+      "dependencies": [
+        "WinRM",
+        "ActiveDirectory",
+        "Security event log",
+        "PSScheduledJob 5.1",
+        "Task Scheduler",
+        "E: lab files"
+      ],
+      "sources": [
+        {
+          "path": "Instructions/Labs/LAB_11_Using_background_jobs_and_scheduled_jobs.md",
+          "blobSha": "d8393999548c3c5c80e0036f90d9f13b790c08c9",
+          "kind": "lab"
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_11_Using_background_jobs_and_scheduled_jobs.md",
+          "blobSha": "c1cb0cebfda7ec170d6de8edc4a671b8fbf61f64",
+          "kind": "answer-key"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Instructions/Labs/LAB_11_Using_background_jobs_and_scheduled_jobs.md",
+          "line": 34
+        },
+        {
+          "path": "Instructions/Labs/LAB_11_Using_background_jobs_and_scheduled_jobs.md",
+          "line": 62
+        },
+        {
+          "path": "Instructions/Labs/LAB_11_Using_background_jobs_and_scheduled_jobs.md",
+          "line": 88
+        },
+        {
+          "path": "Instructions/Labs/LAB_AK_11_Using_background_jobs_and_scheduled_jobs.md",
+          "line": 223
+        }
+      ],
+      "risk": "Broad remote jobs and scheduled AD mutation; bounded targets and task cleanup.",
+      "securityTasks": [
+        "SBK18",
+        "SBK19"
+      ],
+      "cloudTasks": [],
+      "deliveryProposal": "CORE_WITH_SCOPED_LAB_OR_FIXTURE",
+      "status": "AUDITED_STATIC",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "unknowns": [
+    "Exact VM CPU/RAM/storage sizing not established by reviewed lab instructions",
+    "Host OS versions not consistently specified; no modern image validation",
+    "Installed role/module versions, CA template and dataset availability unverified",
+    "Actual tenant entitlement, subscription budget and external connectivity unverified",
+    "Allfiles contents and vendor lab image provisioning not audited in this subphase"
+  ]
+}
