@@ -1,16 +1,12 @@
 # Demo 023 — Certificates
 
-Czas: 6 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 6 min. LD-03D: oczekuje na lokalną walidację.
 
-Cel: Odczytaj magazyn certyfikatów Windows i sprawdź terminy ważności.
+```powershell
+./Demo.ps1 -WarningDays 30
+$r = ./Demo.ps1 -PassThru
+```
 
-## Przebieg
+Dwa magazyny Windows są raportowane osobno: CurrentUser/My i LocalMachine/Root. Klasyfikacja: Expired, NotYetValid, ExpiringSoon, ValidByDate. Cztery deterministyczne fikstury sprawdzają wszystkie klasy niezależnie od zawartości magazynów. Domyślna prezentacja pokazuje podsumowanie i maksymalnie 10 certyfikatów na magazyn, obiekt zawiera wszystkie odczytane pozycje.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
-
-## Bezpieczeństwo
-
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Omów daty NotBefore/NotAfter oraz próg WarningDays. ValidByDate oznacza wyłącznie poprawny okres ważności, nie zaufanie, EKU, odwołanie czy poprawność łańcucha. Domyślnie nie wyświetlamy Subject ani Thumbprint; opcja IncludeIdentity jest przeznaczona do lokalnego odczytu, nie do publikowania logów. Skrypt nie modyfikuje magazynów.
