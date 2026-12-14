@@ -1,16 +1,12 @@
 # Demo 029 — Pester
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. LD-03E — oczekuje na lokalną akceptację.
 
-Cel: Wykonaj testy funkcji na danych poprawnych i błędnych, bez instalowania modułu.
+```powershell
+./Demo.ps1
+$r = ./Demo.ps1 -PassThru
+```
 
-## Przebieg
+Tworzymy funkcję Get-StorageEstimate i plik testowy Pester 5 w unikalnym katalogu tymczasowym. Siedem testów obejmuje zwykły wynik, ułamki, zero, górną granicę dni oraz trzy przypadki odrzucenia. BeforeAll ładuje funkcję do zakresu testów. Omów Arrange/Act/Assert oraz różnicę pomiędzy testowaniem wyrażenia a funkcji z kontraktem parametrów.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
-
-## Bezpieczeństwo
-
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Wymaga zainstalowanego Pester >= 5.0; nie instaluje modułów. Kryterium: 7/7 Passed, zero Failed, cleanup. Funkcja jest osobną fiksturą dydaktyczną, nie współdzielonym kodem Demo 006.
