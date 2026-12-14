@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "scope": "COURSE_ARCHITECTURE_DESIGN",
+  "baselineCommit": "15e2500950d6e840e8b7bc496e9f71a724ae16ac",
+  "baselineTree": "6d427851acf2dc478c2dde4a321c93467cef981c",
+  "sources": [
+    {
+      "path": "docs/audit/training-architecture-handoff.json",
+      "blobSha": "7e176f6ca9e08bcf65042919f00dadeee7b1e2a5"
+    },
+    {
+      "path": "docs/audit/lab-content-audit.json",
+      "blobSha": "956887663a44583ee620e18ecd5d61198aa98c87"
+    },
+    {
+      "path": "docs/audit/upstream-inventory.json",
+      "blobSha": "368e75931a5d0bf55acca4f4f74c8ada9b743892"
+    },
+    {
+      "path": "docs/laboratory/lab-profiles.json",
+      "blobSha": "b2344ce82828410c68a970cb96cc22b650eb474c"
+    },
+    {
+      "path": "docs/modernization/consolidated-backlog.json",
+      "blobSha": "cd9178d43c43e47eced30f2255c271ff19140f68"
+    },
+    {
+      "path": "docs/modernization/delivery-roadmap.json",
+      "blobSha": "41f373a61fcb531aa5eaae3590d5dd30ad8b9ff7"
+    },
+    {
+      "path": "docs/acceptance/PHASE-01.md",
+      "blobSha": "e15e5c338ffc3ab3c0418f927fa5b19a8dbc1cc2"
+    },
+    {
+      "path": "docs/decisions/ADR-0001-baseline.md",
+      "blobSha": "321865f2eb48788a050496dd5fbb56af4578524d"
+    }
+  ],
+  "technology": {
+    "primary": "PowerShell 7.6.x",
+    "legacy": "Windows PowerShell 5.1",
+    "platforms": [
+      "Windows 11",
+      "Windows Server 2025",
+      "Linux"
+    ],
+    "versionPins": "DEFERRED_PHASE_05"
+  },
+  "audience": {
+    "primary": [
+      "Windows/system administrators",
+      "IT automation engineers",
+      "DBA and infrastructure specialists"
+    ],
+    "prerequisites": [
+      "Basic operating system administration",
+      "Basic command-line navigation",
+      "Basic networking and identity concepts"
+    ],
+    "noPriorProgrammingRequired": true
+  },
+  "delivery": {
+    "standardDays": 5,
+    "netMinutesPerDay": 360,
+    "standardMinutes": 1800,
+    "standardScope": "M01-M11; Azure/M365 offline design by default; live cloud independent optional tracks; full Windows objectives require LAB-WINDOWS",
+    "extensionDuration": "DEFERRED_PHASE_02B",
+    "status": "DESIGN_CANDIDATE"
+  },
+  "profiles": [
+    "LAB-CORE",
+    "LAB-WINDOWS",
+    "LAB-CROSSPLATFORM",
+    "LAB-CLOUD"
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Fundamenty PowerShell",
+      "origin": "AZ040_MODERNIZED",
+      "track": "CORE",
+      "sourceModule": "M01",
+      "sourcePairs": [
+        "01"
+      ],
+      "dependsOn": [],
+      "objectives": [
+        {
+          "id": "M01-LO01",
+          "statement": "Rozpoznaje host i wersję, odkrywa polecenia i pomoc, odczytuje właściwości obiektów i zapisuje bezpieczny wynik.",
+          "evidence": "Raport hosta i filtrowany wynik z danych syntetycznych; Windows event log tylko w profilu Windows."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M02",
+      "title": "Administracja lokalna i katalogowa",
+      "origin": "AZ040_MODERNIZED",
+      "track": "WINDOWS",
+      "sourceModule": "M02",
+      "sourcePairs": [
+        "02"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "objectives": [
+        {
+          "id": "M02-LO01",
+          "statement": "Inwentaryzuje system i sieć; planuje ograniczoną zmianę konfiguracji AD, DNS lub IIS z możliwością wycofania.",
+          "evidence": "Raport i zatwierdzona zmiana w izolowanej VM/OU; potwierdzony rollback."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M03",
+      "title": "Potok i przetwarzanie obiektów",
+      "origin": "AZ040_MODERNIZED",
+      "track": "CORE",
+      "sourceModule": "M03",
+      "sourcePairs": [
+        "03A",
+        "03B"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "objectives": [
+        {
+          "id": "M03-LO01",
+          "statement": "Filtruje, sortuje, grupuje, wybiera i eksportuje obiekty; zastępuje ewaluację tekstu jawnym kodem.",
+          "evidence": "Raport CSV/JSON z fixtures; Windows DHCP/AD/firewall jako odrębne rozszerzenia ćwiczenia."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M04",
+      "title": "Providery i PSDrive",
+      "origin": "AZ040_MODERNIZED",
+      "track": "CORE",
+      "sourceModule": "M04",
+      "sourcePairs": [
+        "04"
+      ],
+      "dependsOn": [
+        "M01",
+        "M03"
+      ],
+      "objectives": [
+        {
+          "id": "M04-LO01",
+          "statement": "Używa ścieżek i providerów bez założenia ich dostępności na każdym systemie.",
+          "evidence": "Operacja na tymczasowym filesystem z cleanup; rejestr/AD/SMB wyłącznie w Windows."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M05",
+      "title": "CIM i migracja WMI",
+      "origin": "AZ040_MODERNIZED",
+      "track": "WINDOWS",
+      "sourceModule": "M05",
+      "sourcePairs": [
+        "05"
+      ],
+      "dependsOn": [
+        "M01",
+        "M03"
+      ],
+      "objectives": [
+        {
+          "id": "M05-LO01",
+          "statement": "Porównuje WMI legacy i CIM, odczytuje właściwości, analizuje wynik metod i granice zdalnej sesji.",
+          "evidence": "Inwentaryzacja Win32 i bezpieczny test CIM w dedykowanej VM; bez restartu produkcji."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M06",
+      "title": "Zmienne, typy i kolekcje",
+      "origin": "AZ040_MODERNIZED",
+      "track": "CORE",
+      "sourceModule": "M06",
+      "sourcePairs": [
+        "06"
+      ],
+      "dependsOn": [
+        "M03"
+      ],
+      "objectives": [
+        {
+          "id": "M06-LO01",
+          "statement": "Przetwarza typowane kolekcje, waliduje dane wejściowe i odróżnia przybliżony LastLogonDate od precyzyjnego logowania.",
+          "evidence": "Raport syntetycznych użytkowników; zmiana AD tylko w dedykowanym OU."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M07",
+      "title": "Skrypty i automatyzacja",
+      "origin": "AZ040_MODERNIZED",
+      "track": "CORE",
+      "sourceModule": "M07",
+      "sourcePairs": [
+        "07"
+      ],
+      "dependsOn": [
+        "M04",
+        "M06"
+      ],
+      "objectives": [
+        {
+          "id": "M07-LO01",
+          "statement": "Buduje parametryzowany skrypt z walidacją i obsługą błędów; projektuje bezpieczny podpis i kontrolowane zmiany.",
+          "evidence": "Skrypt CSV z dry-run i cleanup; podpis/polityka Windows jako osobny scenariusz."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M08",
+      "title": "Remoting i granice tożsamości",
+      "origin": "AZ040_MODERNIZED",
+      "track": "WINDOWS",
+      "sourceModule": "M08",
+      "sourcePairs": [
+        "08"
+      ],
+      "dependsOn": [
+        "M05",
+        "M07"
+      ],
+      "objectives": [
+        {
+          "id": "M08-LO01",
+          "statement": "Rozróżnia transport, endpoint, uwierzytelnienie i double hop; ogranicza zakres zdalnego działania.",
+          "evidence": "Zatwierdzona sesja do labu, dowód tożsamości i cleanup; SSH jako odrębna alternatywa."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M09",
+      "title": "Azure PowerShell",
+      "origin": "AZ040_MODERNIZED",
+      "track": "AZURE",
+      "sourceModule": "M09",
+      "sourcePairs": [
+        "09"
+      ],
+      "dependsOn": [
+        "M07"
+      ],
+      "objectives": [
+        {
+          "id": "M09-LO01",
+          "statement": "Weryfikuje tenant/subscription i zakres zasobów; planuje operację VM/dysku oraz kontrolowany cleanup.",
+          "evidence": "Offline plan oraz opcjonalny zatwierdzony test w dedykowanym Azure labie."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M10",
+      "title": "Microsoft 365 i Microsoft Graph",
+      "origin": "AZ040_MODERNIZED",
+      "track": "M365",
+      "sourceModule": "M10",
+      "sourcePairs": [
+        "10"
+      ],
+      "dependsOn": [
+        "M07"
+      ],
+      "objectives": [
+        {
+          "id": "M10-LO01",
+          "statement": "Rozróżnia Graph, EXO, SPO i Teams; dobiera zadaniowe uprawnienia oraz identyfikatory tenantów.",
+          "evidence": "Offline plan autoryzacji oraz opcjonalny test w zatwierdzonym tenancie."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M11",
+      "title": "Jobs i harmonogramy",
+      "origin": "AZ040_MODERNIZED",
+      "track": "CORE",
+      "sourceModule": "M11",
+      "sourcePairs": [
+        "11"
+      ],
+      "dependsOn": [
+        "M07"
+      ],
+      "objectives": [
+        {
+          "id": "M11-LO01",
+          "statement": "Uruchamia i odbiera wynik zadania, kontroluje lifecycle i cleanup; rozróżnia jobs i harmonogram systemowy.",
+          "evidence": "Lokalny Start-Job z cleanup; Task Scheduler tylko Windows; legacy PSScheduledJob jawnie oznaczony."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M12",
+      "title": "Advanced Functions",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M07"
+      ],
+      "objectives": [
+        {
+          "id": "M12-LO01",
+          "statement": "Projektuje funkcję zaawansowaną z kontraktem parametrów i ShouldProcess.",
+          "evidence": "Funkcja z testem dry-run i walidacji."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M13",
+      "title": "Moduły i dystrybucja",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M12"
+      ],
+      "objectives": [
+        {
+          "id": "M13-LO01",
+          "statement": "Dzieli kod na moduł publiczny/prywatny, tworzy manifest i kontroluje zależności.",
+          "evidence": "Import lokalnego modułu i kontrola eksportów."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M14",
+      "title": "Błędy, retry i obserwowalność",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M12"
+      ],
+      "objectives": [
+        {
+          "id": "M14-LO01",
+          "statement": "Rozróżnia błędy kończące i niekończące; stosuje ograniczony retry i bezpieczne logowanie.",
+          "evidence": "Symulacja błędu przejściowego i trwałego bez sieci."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M15",
+      "title": "Pester i testowanie",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M13",
+        "M14"
+      ],
+      "objectives": [
+        {
+          "id": "M15-LO01",
+          "statement": "Tworzy testy kontraktu, przypadki negatywne i izoluje efekty uboczne.",
+          "evidence": "Zestaw testów modułu z fixtures i mockami."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M16",
+      "title": "PSScriptAnalyzer i jakość",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M13"
+      ],
+      "objectives": [
+        {
+          "id": "M16-LO01",
+          "statement": "Analizuje kod, uzasadnia wyjątki i odróżnia statyczną jakość od bezpieczeństwa runtime.",
+          "evidence": "Raport analizatora i poprawka reguł."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M17",
+      "title": "Sekrety i bezpieczeństwo",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M07",
+        "M12"
+      ],
+      "objectives": [
+        {
+          "id": "M17-LO01",
+          "statement": "Projektuje granice dostępu do sekretów, najmniejsze uprawnienia i bezpieczne logowanie.",
+          "evidence": "Praca na syntetycznym sekrecie, test odmowy i cleanup; bez prawdziwych poświadczeń."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M18",
+      "title": "REST API i Graph",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M14",
+        "M17"
+      ],
+      "objectives": [
+        {
+          "id": "M18-LO01",
+          "statement": "Obsługuje odpowiedzi HTTP, paginację, limity i błędy; rozróżnia mock od autoryzowanego API.",
+          "evidence": "Test lokalnych odpowiedzi HTTP; Graph live wyłącznie w zatwierdzonym tracku M365."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M19",
+      "title": "Git i CI/CD",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "EXTENSION",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M15",
+        "M16"
+      ],
+      "objectives": [
+        {
+          "id": "M19-LO01",
+          "statement": "Tworzy kontrolowany przepływ zmian i bramki jakości bez sekretów w repozytorium.",
+          "evidence": "Lokalna gałąź, testy i projekt workflow."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M20",
+      "title": "SQL Server Automation",
+      "origin": "AUTHOR_EXTENSION",
+      "track": "SQL",
+      "sourceModule": null,
+      "sourcePairs": [],
+      "dependsOn": [
+        "M13",
+        "M17"
+      ],
+      "objectives": [
+        {
+          "id": "M20-LO01",
+          "statement": "Inwentaryzuje SQL Server i projektuje bezpieczne operacje DBA z ograniczonymi uprawnieniami.",
+          "evidence": "Odczyt metadanych w izolowanym SQL Server Developer; mutacje tylko po osobnej akceptacji."
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "REV01",
+      "title": "Compatibility unknowns",
+      "observation": "369 historical discovery cells; not runtime failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Select commands required by actual learning objectives; resolve supported alternatives or document exclusions before delivery; do not claim universal compatibility.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV02",
+      "title": "Dependency cells",
+      "observation": "44 historical dependency cells; not proven unavailable.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "06",
+        "08",
+        "10"
+      ],
+      "gate": "Pin selected module/application versions, platform, permissions and prerequisites; verify import and relevant operations in isolated environment.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV03",
+      "title": "Context review",
+      "observation": "41 historical context-review identities, not additional confirmed failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "07",
+        "10"
+      ],
+      "gate": "Review context of selected examples; classify aliases/scripts/dynamic commands; keep unsafe or unresolved cases excluded from execution.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN04",
+      "title": "Deferred runtime scenarios",
+      "observation": "15 BLOCKED and 3 SKIPPED cells; 6 distinct scenario IDs RT17, RT19–RT23.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "07",
+        "10"
+      ],
+      "gate": "Test selected supported scenarios only after approval and preflight; preserve SKIPPED/BLOCKED until evidence; no blanket promotion.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN05",
+      "title": "Security and identity implementation",
+      "observation": "20 tasks PLANNED / NOT_TESTED.",
+      "owner": "Security owner",
+      "targetPhase": "07",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Implement source-level least privilege, denial, cleanup and evidence before selected course delivery.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN06",
+      "title": "Cloud permissions and readiness",
+      "observation": "28 tasks and 19 unvalidated permission candidates.",
+      "owner": "Cloud lab owner",
+      "targetPhase": "08",
+      "supportingPhases": [
+        "05",
+        "07",
+        "10"
+      ],
+      "gate": "Independent Azure/M365 approval; exact scopes, entitlement, budget and cleanup; offline alternatives partial only.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN07",
+      "title": "Lab readiness and source fixtures",
+      "observation": "4 design profiles, 16 planned tasks; sizing, licensing, Allfiles review and pins unresolved.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "10"
+      ],
+      "gate": "Review source fixtures and licensing, verify isolation, sizing and actual selected profile preflight; no production connectivity.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    }
+  ],
+  "architectureGates": [
+    "Preserve original 11 modules and 12 lab/answer-key pairs as traceable source objectives; extensions remain distinct.",
+    "PowerShell 7.6 primary; Windows PowerShell 5.1 compatibility; Linux alternatives explicit; no universal compatibility claim.",
+    "Select course objectives, delivery duration, profiles and scope before implementation; 705 source lab minutes are not a course duration.",
+    "Keep Windows full-delivery requirements distinct from optional Azure, M365 and SQL tracks; no live cloud prerequisites for core.",
+    "Carry all 98 source records and 14 packages; preserve source acceptance, denial, cleanup and evidence obligations.",
+    "Review REV01 and REV03 at Phase 02, with explicit exclusions or follow-up evidence; no blanket promotion to PASS."
+  ],
+  "backlog": {
+    "records": 98,
+    "packages": 14,
+    "links": 111,
+    "status": "PLANNED",
+    "execution": "NOT_TESTED"
+  },
+  "reviewPlan": {
+    "REV01": "Select command inventory per module in 02B/02C; classify required, alternative or excluded; unresolved items cannot become runnable examples.",
+    "REV03": "Review selected examples for context and execution boundary in 02B/02C; exclude unresolved dynamic commands and unsafe examples; record evidence at 02E.",
+    "status": "OPEN"
+  },
+  "access": {
+    "public": "Student content, public instructor logistics, original safe examples",
+    "restricted": "Private instructor solutions, answer keys, grading rubrics and private notes outside public repository"
+  },
+  "status": "DESIGN_CANDIDATE",
+  "execution": "NOT_TESTED"
+}

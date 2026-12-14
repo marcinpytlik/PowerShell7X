@@ -14,3 +14,11 @@ Warstwy: dokumentacja → materiały szkoleniowe → środowisko → toolkit →
 | .github/workflows | przyszła automatyzacja CI |
 
 Windows PowerShell 5.1 i PowerShell 7 są oddzielnymi hostami; zgodność modułów wymaga testów, a nie mechanicznej zamiany poleceń.
+
+## Phase 02
+
+- [Architektura kursu](COURSE-ARCHITECTURE.md)
+- [Cele dydaktyczne](LEARNING-OBJECTIVES.md)
+- [Model JSON](course-architecture.json)
+- [Plan Phase 02](../phases/PHASE-02.md)
+- [Akceptacja 02A](../acceptance/PHASE-02A.md)
