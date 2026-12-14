@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "MODERNIZATION_PLAN_ACCEPTANCE",
+  "acceptedCommit": "f35740e5b5a4f219fc425a004f23469fe9e75424",
+  "acceptedTree": "7339f53ba891e7b3e8162afe4861f50fc31a0fcf",
+  "evidence": "REPORTED_LOCAL_VALIDATION",
+  "payloads": [
+    {
+      "path": "docs/modernization/consolidated-backlog.json",
+      "blobSha": "cd9178d43c43e47eced30f2255c271ff19140f68"
+    },
+    {
+      "path": "docs/modernization/delivery-roadmap.json",
+      "blobSha": "41f373a61fcb531aa5eaae3590d5dd30ad8b9ff7"
+    },
+    {
+      "path": "docs/modernization/CONSOLIDATED-BACKLOG.md",
+      "blobSha": "8dfe845a10faadf1622a38ec7ac5b866ec176a82"
+    },
+    {
+      "path": "docs/modernization/TRACEABILITY-MATRIX.md",
+      "blobSha": "c38e5b737123b14fb8d7fb3608d885d2a9d02c2d"
+    },
+    {
+      "path": "docs/modernization/DELIVERY-ROADMAP.md",
+      "blobSha": "98c02d66fee68a049700cf9560f6347026071af6"
+    },
+    {
+      "path": "scripts/Test-Phase01G1.ps1",
+      "blobSha": "5dc45752e7430a3d34e794de483781c9d5ff0b93"
+    },
+    {
+      "path": "scripts/Test-Phase01G2.ps1",
+      "blobSha": "1c5af6892139b690a35e5dbd895f607b02d3f08b"
+    }
+  ],
+  "counts": {
+    "sourceRecords": 98,
+    "packages": 14,
+    "waves": 5,
+    "sourceLinks": 111,
+    "prerequisites": 26,
+    "traceReferences": 85,
+    "reviewObligations": 3,
+    "previousNegativeCases": 18
+  },
+  "compatibility": "RECONCILED_REPORTED_LOCAL",
+  "status": "STRUCTURAL_ACCEPTANCE_PENDING",
+  "execution": "NOT_TESTED",
+  "handoff": "01H"
+}

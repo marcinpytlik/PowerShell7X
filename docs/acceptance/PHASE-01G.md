@@ -1,0 +1,5 @@
+# Phase 01G — Modernization backlog acceptance
+
+01G.1 and 01G.2 VERIFIED locally; 01G.3 IMPLEMENTED, local test pending. Frozen accepted commit f35740e and its exact tree recorded in [manifest](../modernization/acceptance-manifest.json). Seven payload Git blob IDs pinned. Validator re-runs 01G.2 regression, checks the manifest against the frozen baseline and normalized Git working-file hashes, exact backlog/roadmap counts and identities, and handoff obligations. Six new negative cases. No implementation evidence or infrastructure readiness implied.
+
+98 records: 34 compatibility rules (33 historically matched, one retained extension), 20 security, 28 cloud and 16 laboratory. 14 packages, five waves, 111 source links (26 prerequisites and 85 trace references). Compatibility reconciliation based on reported local results, not independently rerun. Phase 01H retains three historical review obligations (369 unknown cells, 44 dependency cells, 41 context review entries); review or explicitly defer with evidence and ownership. No claim these are current failures. All packages remain PLANNED / NOT_TESTED. Merge pending local acceptance.

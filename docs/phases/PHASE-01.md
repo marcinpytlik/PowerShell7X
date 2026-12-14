@@ -65,5 +65,5 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 ## Phase 01G
 
 - 01G.1 Consolidated Backlog & Traceability — VERIFIED locally on e63cc01 (98 records, 14 packages, ten negative cases; 33 matched, one retained extension).
-- 01G.2 Prioritization, Dependencies & Delivery Roadmap — IMPLEMENTED, local structural test pending.
-- 01G.3 Modernization Backlog Acceptance — PLANNED.
+- 01G.2 Prioritization, Dependencies & Delivery Roadmap — VERIFIED locally on f35740e (14 packages, five waves, 111 source links, eight negative cases).
+- 01G.3 Modernization Backlog Acceptance — IMPLEMENTED, local structural test pending.

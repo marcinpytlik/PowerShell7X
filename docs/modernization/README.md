@@ -9,4 +9,7 @@
 - [Structured roadmap](delivery-roadmap.json)
 - [01G.2 acceptance](../acceptance/PHASE-01G2.md)
 
-01G.3 acceptance pending. Compatibility rule/proposal discrepancy reconciled from reported local evidence; see structured record.
+- [Acceptance manifest](acceptance-manifest.json)
+- [Phase 01G acceptance](../acceptance/PHASE-01G.md)
+
+01G.3 implemented; local acceptance pending. Compatibility rule/proposal discrepancy reconciled from reported local evidence; see structured record.
