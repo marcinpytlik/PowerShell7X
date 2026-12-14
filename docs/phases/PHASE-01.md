@@ -5,7 +5,7 @@
 | 01A | Zamrożony commit, kompletna inwentaryzacja, walidator | VERIFIED |
 | 01B | Audyt treści 12 instrukcji i 12 kluczy, ślad do źródła | VERIFIED |
 | 01C | Macierz host/OS/moduł/polecenie i dowody zgodności | VERIFIED (discovery and selected runtime fixtures) |
-| 01D | Audyt bezpieczeństwa i tożsamości | PLANNED |
+| 01D | Audyt bezpieczeństwa i tożsamości | IN PROGRESS |
 | 01E | Audyt Az i Microsoft 365 | PLANNED |
 | 01F | Audyt środowiska, zależności i cleanup | PLANNED |
 | 01G | Priorytety modernizacji i backlog | PLANNED |
@@ -43,3 +43,9 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.4f Runtime report & acceptance — VERIFIED (72 cells, 54 PASS, 15 BLOCKED, 3 SKIPPED, five negative cases, three hashed payloads).
 
 Scope reduced from twelve to six steps to prioritize training delivery; deferred universal runtime features are not required for this course.
+
+## Phase 01D
+
+- 01D.1 Security & Identity Upstream Audit — IMPLEMENTED, local structural test pending.
+- 01D.2 Modern Security Baseline & Identity Modernization — PLANNED.
+- 01D.3 Security Backlog & Acceptance — PLANNED.
