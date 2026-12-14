@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "scope": "COURSE_MODERNIZATION_BACKLOG",
+  "tasks": [
+    {
+      "id": "SBK01",
+      "findingId": "SEC01",
+      "module": "M01",
+      "priority": "P1",
+      "standards": [
+        "SB12"
+      ],
+      "title": "Safe transcription",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04"
+      ],
+      "acceptance": "Synthetic transcript in owned folder; no credentials; verify restricted access and Stop-Transcript on failure.",
+      "cleanup": "Remove owned transcript according to lab retention rules.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK02",
+      "findingId": "SEC02",
+      "module": "M02",
+      "priority": "P1",
+      "standards": [
+        "SB04",
+        "SB05",
+        "SB14"
+      ],
+      "title": "Delegated AD and network changes",
+      "environment": "WINDOWS_AD_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "acceptance": "Separate delegated OU exercise from network changes; demonstrate denied write outside OU, confirm VM console and saved network configuration.",
+      "cleanup": "Remove only created lab objects; restore network settings via console or approved snapshot.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK03",
+      "findingId": "SEC03",
+      "module": "M03",
+      "priority": "P2",
+      "standards": [
+        "SB02"
+      ],
+      "title": "Read-only certificate inventory",
+      "environment": "WINDOWS_LAB",
+      "targetPhases": [
+        "03",
+        "04"
+      ],
+      "acceptance": "Show certificate metadata without key export or elevation unless justified; explain expiry and private-key presence.",
+      "cleanup": "Remove only temporary report.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK04",
+      "findingId": "SEC04",
+      "module": "M03",
+      "priority": "P1",
+      "standards": [
+        "SB11",
+        "SB14"
+      ],
+      "title": "Replace dynamic report evaluation",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04"
+      ],
+      "acceptance": "Use known local report path and platform-specific viewer; no Invoke-Expression; test missing file and untrusted path rejection.",
+      "cleanup": "Remove generated report within owned fixture.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK05",
+      "findingId": "SEC05",
+      "module": "M03",
+      "priority": "P1",
+      "standards": [
+        "SB05"
+      ],
+      "title": "Bounded AD pipeline updates",
+      "environment": "WINDOWS_AD_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "acceptance": "Use explicit OU and approved identity list; validate count; preview WhatIf; test rejection of out-of-scope identity.",
+      "cleanup": "Restore recorded attributes on exact approved objects.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK06",
+      "findingId": "SEC06",
+      "module": "M04",
+      "priority": "P1",
+      "standards": [
+        "SB04",
+        "SB14"
+      ],
+      "title": "Scoped SMB share",
+      "environment": "WINDOWS_AD_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "acceptance": "Use dedicated share and ACL; prove allowed access and denied access to unrelated share; no administrative share.",
+      "cleanup": "Remove lab PSDrive and instructor-owned temporary share if provisioned.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK07",
+      "findingId": "SEC07",
+      "module": "M05",
+      "priority": "P1",
+      "standards": [
+        "SB07",
+        "SB14"
+      ],
+      "title": "WinRM service state and endpoint separation",
+      "environment": "WINDOWS_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "acceptance": "Record original startup type and service state; teach distinction from endpoint permissions; actual change only after approval.",
+      "cleanup": "Restore original service startup/state and verify access via VM console.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK08",
+      "findingId": "SEC08",
+      "module": "M06",
+      "priority": "P1",
+      "standards": [
+        "SB05"
+      ],
+      "title": "Reversible AD attribute update",
+      "environment": "WINDOWS_AD_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "acceptance": "Validate OU, target list and count; record non-secret original attributes; test preview and approved update.",
+      "cleanup": "Restore attributes and verify exact original values.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK09",
+      "findingId": "SEC09",
+      "module": "M07",
+      "priority": "P1",
+      "standards": [
+        "SB01",
+        "SB02",
+        "SB11"
+      ],
+      "title": "Execution policy and signing",
+      "environment": "WINDOWS_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "07"
+      ],
+      "acceptance": "Read policy scopes without modification by default; demonstrate signature validation and modified fixture rejection; explain policy is not boundary.",
+      "cleanup": "Restore approved temporary policy/trust changes in isolated VM; remove lab certificate only.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK10",
+      "findingId": "SEC10",
+      "module": "M07",
+      "priority": "P2",
+      "standards": [
+        "SB03"
+      ],
+      "title": "Explicit credentials and vault boundary",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04",
+        "07"
+      ],
+      "acceptance": "Use PSCredential interface and synthetic vault data; no secret output; distinguish local user vault from workload identity.",
+      "cleanup": "Remove synthetic vault entry and lab-owned registration; clear session references.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK11",
+      "findingId": "SEC11",
+      "module": "M08",
+      "priority": "P1",
+      "standards": [
+        "SB07",
+        "SB14"
+      ],
+      "title": "Restricted remoting configuration",
+      "environment": "WINDOWS_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "acceptance": "Preconfigured lab listener, endpoint ACL and firewall; verify target and authentication; no wildcard TrustedHosts or blanket network exceptions.",
+      "cleanup": "Close sessions; instructor restores only lab-owned changes.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK12",
+      "findingId": "SEC12",
+      "module": "M08",
+      "priority": "P1",
+      "standards": [
+        "SB06",
+        "SB07",
+        "SB08"
+      ],
+      "title": "Remote identity and second hop",
+      "environment": "WINDOWS_AD_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "acceptance": "Test allowed/denied endpoint actions and second-hop behavior; document actual execution identity; separate JEA and SSH limitations.",
+      "cleanup": "Remove lab sessions and temporary role assignments; instructor restores lab endpoint.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK13",
+      "findingId": "SEC13",
+      "module": "M09",
+      "priority": "P1",
+      "standards": [
+        "SB09",
+        "SB10"
+      ],
+      "title": "Azure interactive context and VM credentials",
+      "environment": "CLOUD_LAB",
+      "targetPhases": [
+        "01E",
+        "03",
+        "04",
+        "05",
+        "08"
+      ],
+      "acceptance": "Verify exact tenant/subscription and approved role; supported MFA, unique lab credentials, no token/password output; permissions verified in 01E.",
+      "cleanup": "Disconnect lab context; revoke temporary access and dispose of lab credentials.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK14",
+      "findingId": "SEC14",
+      "module": "M09",
+      "priority": "P1",
+      "standards": [
+        "SB14"
+      ],
+      "title": "Guarded Azure cleanup",
+      "environment": "CLOUD_LAB",
+      "targetPhases": [
+        "01E",
+        "03",
+        "04",
+        "05",
+        "08"
+      ],
+      "acceptance": "Preview exact resource IDs and ownership tags; reject mismatched subscription or ownership; instructor approval before destructive action.",
+      "cleanup": "Remove only verified disposable resources; verify remaining inventory and cost exposure.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK15",
+      "findingId": "SEC15",
+      "module": "M10",
+      "priority": "P1",
+      "standards": [
+        "SB09",
+        "SB10"
+      ],
+      "title": "Task-scoped Graph permissions",
+      "environment": "CLOUD_LAB",
+      "targetPhases": [
+        "01E",
+        "03",
+        "04",
+        "08"
+      ],
+      "acceptance": "Document delegated versus application permissions per operation; verify minimum supported scope/role in 01E; test denied excess operation.",
+      "cleanup": "Revoke temporary consent/assignments using approved lab procedure; disconnect.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK16",
+      "findingId": "SEC16",
+      "module": "M10",
+      "priority": "P1",
+      "standards": [
+        "SB04",
+        "SB09"
+      ],
+      "title": "Replace routine Global Administrator assignment",
+      "environment": "CLOUD_LAB",
+      "targetPhases": [
+        "01E",
+        "03",
+        "04",
+        "08"
+      ],
+      "acceptance": "Use appropriate narrow role for routine task; privileged assignment only separately approved in disposable tenant; verify denied unauthorized role change.",
+      "cleanup": "Remove only temporary assignments; verify recovery administrator remains available.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK17",
+      "findingId": "SEC17",
+      "module": "M10",
+      "priority": "P1",
+      "standards": [
+        "SB04",
+        "SB08",
+        "SB09",
+        "SB10"
+      ],
+      "title": "Separate tenant provisioning and student identity",
+      "environment": "CLOUD_LAB",
+      "targetPhases": [
+        "01E",
+        "03",
+        "04",
+        "08"
+      ],
+      "acceptance": "Instructor provisions resources; students use scoped identities; verify unauthorized task denied; JEA is separate Windows model, not cloud role control.",
+      "cleanup": "Revoke student lab grants and verify instructor recovery access.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK18",
+      "findingId": "SEC18",
+      "module": "M11",
+      "priority": "P1",
+      "standards": [
+        "SB07",
+        "SB13",
+        "SB14"
+      ],
+      "title": "Bounded remote jobs",
+      "environment": "WINDOWS_AD_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05"
+      ],
+      "acceptance": "Fixed approved host list, explicit identity, timeout and job result handling; reject unknown host; no broad AD discovery followed by execution.",
+      "cleanup": "Stop/remove only lab-owned jobs and sessions; verify no residual job.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK19",
+      "findingId": "SEC19",
+      "module": "M11",
+      "priority": "P1",
+      "standards": [
+        "SB01",
+        "SB10",
+        "SB13"
+      ],
+      "title": "Trusted scheduled task",
+      "environment": "WINDOWS_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "acceptance": "Approved absolute script path, explicit task identity, restrictive ACL, no routine Bypass; test result and exit code; cloud workload identity separate.",
+      "cleanup": "Remove only named lab task and its fixture; verify task absent.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SBK20",
+      "findingId": "SEC20",
+      "module": "M01",
+      "priority": "P1",
+      "standards": [
+        "SB03",
+        "SB12",
+        "SB14"
+      ],
+      "title": "Unique disposable lab credentials",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "07"
+      ],
+      "acceptance": "Use instructor-provisioned unique lab credentials; no literal passwords in new materials, logs or repository; synthetic examples only.",
+      "cleanup": "Revoke disposable credentials and remove lab-owned secret artifacts.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    }
+  ]
+}
