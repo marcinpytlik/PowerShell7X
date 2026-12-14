@@ -1,16 +1,27 @@
-# Demo 018 — Watchdog
+# Demo 018-Watchdog
 
-Czas: 6 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 6 min. Status: LD-03C, oczekuje na lokalną akceptację.
 
-Cel: Symuluj awarię usługi i decyzję o reakcji bez restartowania prawdziwych usług.
+## Cel
 
-## Przebieg
+Symulacja decyzji dla usług oczekiwanych i opcjonalnych.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
+## Uruchomienie
 
-## Bezpieczeństwo
+```powershell
+./Demo.ps1
+$report = ./Demo.ps1 -PassThru
+$report | Get-Member
+```
 
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Domyślnie czytelny raport konsolowy. PassThru zwraca jeden obiekt raportu do dalszego przetwarzania i testów.
+
+## Przebieg szkoleniowy
+
+Omów cztery przypadki: Running, Stopped oczekiwana, Stopped opcjonalna i StartPending. Oddziel decyzję od wykonania. Pokaż osobną sekcję rzeczywistych usług.
+
+## Bezpieczeństwo i interpretacja
+
+Brak Start-Service, Restart-Service i zmian konfiguracji. Odczyt rzeczywistych usług tylko na Windows. Reguły symulacji nie są gotowym produkcyjnym mechanizmem restartów.
+
+Nie instalujemy modułów ani nie wykonujemy zmian produkcyjnych.
