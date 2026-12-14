@@ -2,9 +2,9 @@
 
 30 autorskich demonstracji (5–7 minut), niezależnych od demos/Runtime i głównej numeracji faz kursu. Publiczne materiały, bez prywatnych notatek i kluczy ocen.
 
-Status: rozwój Instructor Edition; 30 demonstracji z dokumentacją instruktorską, LD-03G.3A oczekuje na lokalną akceptację SQL guards. Wcześniejsze testy wykonawcze nie zastępują regresji nowego runnera.
+Status: rozwój Instructor Edition; 30 demonstracji z dokumentacją instruktorską, LD-03G.3B oczekuje na lokalną akceptację opcjonalnych trybów; przyczyny negatywnych testów SQL do potwierdzenia w LD-03G.3C. Wcześniejsze testy wykonawcze nie zastępują regresji nowego runnera.
 
-[Katalog](DEMO-CATALOG.md) · [Przewodnik](INSTRUCTOR-GUIDE.md) · [Preflight](PREFLIGHT.md) · [Runner](RUNNER.md) · [SQL Guards](SQL-GUARDS.md)
+[Katalog](DEMO-CATALOG.md) · [Przewodnik](INSTRUCTOR-GUIDE.md) · [Preflight](PREFLIGHT.md) · [Runner](RUNNER.md) · [SQL Guards](SQL-GUARDS.md) · [Optional modes](OPTIONAL-MODES.md)
 
 ```powershell
 pwsh -NoProfile -File ./demos/Live/Invoke-Demo.ps1 -List
