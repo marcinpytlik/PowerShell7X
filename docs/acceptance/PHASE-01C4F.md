@@ -1,3 +1,3 @@
 # Phase 01C.4f — Acceptance
 
-IMPLEMENTED; local tests NOT RUN. Revalidate three schema-2 reports with 4e gate, check recorded Linux metadata, produce 72-cell scenario matrix JSON/CSV and Markdown report, three hashed payloads and seven input hashes, four negative cases and unchanged input checks. No runtime execution. Phase 01C remains in progress until local acceptance; six lab scenarios deferred to course labs.
+IMPLEMENTED; retest pending. Initial local run at 5327269 failed CSV value comparison after 4e revalidation and Linux metadata PASS. Package 8694d5dc-4484-4e4c-90c1-e5b049afcfbb is NOT ACCEPTED even though its hashes match. Corrected explicit scalar CSV projection, detailed mismatch diagnostics, added CSV mutation test and delayed acceptance manifest publication. Root cause of original individual mismatch is not proven because original log lacks field details. Five negative cases expected; no runtime execution.
