@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "scope": "FINAL_UPSTREAM_AUDIT_ACCEPTANCE",
+  "baselineCommit": "82ca1f4d867e5927434156f1adf2af32368b2074",
+  "baselineTree": "491ad8f49a7308df3488a0d5931fbbdb16e51c0f",
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "payloads": [
+    {
+      "path": "docs/audit/final-evidence-register.json",
+      "blobSha": "40f91b5f151d24279e624c5540ceabf97d2f80b1"
+    },
+    {
+      "path": "docs/audit/training-architecture-handoff.json",
+      "blobSha": "7e176f6ca9e08bcf65042919f00dadeee7b1e2a5"
+    },
+    {
+      "path": "docs/audit/FINAL-EVIDENCE-REGISTER.md",
+      "blobSha": "df0aeca6bdb405d1cfb0798b970567b780624109"
+    },
+    {
+      "path": "docs/audit/FINAL-AUDIT-REPORT.md",
+      "blobSha": "bc4b0e419d45bf9611b153b3dce5f4a0ba70fdf9"
+    },
+    {
+      "path": "docs/audit/TRAINING-ARCHITECTURE-HANDOFF.md",
+      "blobSha": "c0289ba51cbac2491eb8aafdd6864940de67c7a6"
+    },
+    {
+      "path": "docs/audit/upstream-inventory.json",
+      "blobSha": "368e75931a5d0bf55acca4f4f74c8ada9b743892"
+    },
+    {
+      "path": "docs/audit/upstream-inventory.csv",
+      "blobSha": "10939837010f819cb840738a6ad3f28de6c042ec"
+    },
+    {
+      "path": "docs/audit/lab-content-audit.json",
+      "blobSha": "956887663a44583ee620e18ecd5d61198aa98c87"
+    },
+    {
+      "path": "scripts/Test-Phase01H1.ps1",
+      "blobSha": "88643415d0c0766d2c8390db6042bf2c6010acc5"
+    },
+    {
+      "path": "scripts/Test-Phase01H2.ps1",
+      "blobSha": "52a5151d816d022649d1336b13dd1b10fac9c109"
+    },
+    {
+      "path": "scripts/Test-Phase01A.ps1",
+      "blobSha": "750fa62c61a727791d5c1b28aaa1bd31774f7583"
+    },
+    {
+      "path": "scripts/Test-Phase01B.ps1",
+      "blobSha": "59f2da7159442b34674951348f1f16fc4e827447"
+    }
+  ],
+  "counts": {
+    "stages": 7,
+    "acceptanceRecords": 9,
+    "sourceRecords": 98,
+    "packages": 14,
+    "sourceLinks": 111,
+    "openDeliveryItems": 7,
+    "localManifests": 2,
+    "localPayloads": 8,
+    "previousNegativeCases": 90
+  },
+  "localEvidence": [
+    {
+      "phase": "01C.3i",
+      "path": "artifacts/phase-01c3i/7cf1f7df-427b-43cd-a4bd-2831c11c0456",
+      "manifest": "acceptance-manifest.json",
+      "manifestSha256": "54512A065F2CCE1D870A680ED18D311BDA3A7C5FABF7CCA8F81CBC20DA45C2F7",
+      "filesVerified": 5
+    },
+    {
+      "phase": "01C.4f",
+      "path": "artifacts/phase-01c4f/c764feb4-b09f-4c79-b65d-a521c35943eb",
+      "manifest": "runtime-acceptance-manifest.json",
+      "manifestSha256": "4A65F9A6C3C50852AF9CB8E593B27DC26DDDFD750EE9A8086EE88F8E796A280E",
+      "filesVerified": 3
+    }
+  ],
+  "decision": "READY_FOR_ARCHITECTURE_PENDING_FINAL_ACCEPTANCE",
+  "execution": "NOT_TESTED",
+  "nextPhase": "02"
+}
