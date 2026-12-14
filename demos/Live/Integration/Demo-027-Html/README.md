@@ -1,16 +1,11 @@
-# Demo 027 — Html
+# Demo 027 — HTML Reporting
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. LD-03E — oczekuje na lokalną akceptację.
 
-Cel: Wygeneruj raport HTML procesów i pokaż jego lokalny podgląd tekstowy.
+```powershell
+./Demo.ps1
+$r = ./Demo.ps1 -PassThru
+./Demo.ps1 -Preview
+```
 
-## Przebieg
-
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
-
-## Bezpieczeństwo
-
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Raport top 10 procesów według working set, MiB, CSS osadzony lokalnie, podsumowanie i tabela HTML. Omów ConvertTo-Html i różnicę między obiektami a prezentacją. PassThru raportuje liczbę wierszy, bajty, obecność tabeli, CSS i podsumowania oraz cleanup. Preview otwiera domyślną aplikację HTML i czeka na Enter przed usunięciem pliku; nie łącz go z PassThru. Wymaga sesji interaktywnej i skojarzenia HTML. Domyślnie bez przeglądarki, bez zewnętrznych zasobów. Dane procesów są lokalne; nie publikuj raportu bez przeglądu.
