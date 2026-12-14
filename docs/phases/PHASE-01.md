@@ -9,7 +9,7 @@
 | 01E | Audyt Az i Microsoft 365 | VERIFIED (static audit and design backlog) |
 | 01F | Audyt środowiska, zależności i cleanup | VERIFIED (static audit and design backlog) |
 | 01G | Priorytety modernizacji i backlog | VERIFIED (structural planning acceptance) |
-| 01H | Regresja, raport końcowy, PR i akceptacja | IN PROGRESS |
+| 01H | Regresja, raport końcowy, PR i akceptacja | VERIFIED (final audit acceptance; merge pending) |
 
 Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersji baseline i jawnego porównania. Wszystkie wyniki zgodności startują jako NOT TESTED.
 
@@ -72,4 +72,6 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 
 - 01H.1 Consolidated Audit Evidence & Open Items Review — VERIFIED locally on ce2097e; eight final local payloads checked as reported.
 - 01H.2 Final Audit Report & Training Architecture Handoff — VERIFIED locally on 82ca1f4 (seven delivery obligations, eight negative cases).
-- 01H.3 Final Regression & Acceptance — IMPLEMENTED, local final regression pending.
+- 01H.3 Final Regression & Acceptance — VERIFIED locally on 9812431 (independent upstream Git, 12 tracked payloads, two local manifests, eight local payloads, seven delivery obligations, six negative cases).
+
+Phase 01 audit accepted within documented scope. Phase 02 architecture entry approved after merge; see [final acceptance](../acceptance/PHASE-01.md).
