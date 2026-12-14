@@ -1,16 +1,12 @@
 # Demo 022 — Secrets
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. LD-03D: oczekuje na lokalną walidację.
 
-Cel: Pokaż szyfrowanie DPAPI na Windows przy użyciu fikcyjnego sekretu; nie ujawniaj tekstu jawnego.
+```powershell
+./Demo.ps1
+$r = ./Demo.ps1 -PassThru
+```
 
-## Przebieg
+Porównujemy pełną zawartość fikcyjnego sekretu po DPAPI roundtrip, a następnie odrzucamy inny sekret tej samej długości. Oczekujemy trzech wartości True. Nie wyświetlamy tekstu jawnego ani zaszyfrowanego blobu. Windows jest wymagany.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
-
-## Bezpieczeństwo
-
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Omów powiązanie DPAPI z kontekstem użytkownika i maszyny, różnicę między długością i zawartością, oraz cleanup. BSTR chwilowo zawiera jawne dane w pamięci niezarządzanej; ZeroFreeBSTR zeruje i zwalnia bufor, SecureString jest zwalniany w finally. Fikcyjne literały w kodzie nie są wzorcem przechowywania prawdziwych haseł. Nie gwarantujemy stałoczasowości ani ochrony przed procesem z dostępem do pamięci. Plik tymczasowy jest usuwany, nie jest to gwarancja bezpiecznego wymazania nośnika.
