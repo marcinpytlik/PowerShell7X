@@ -1,10 +1,136 @@
 #Requires -Version 7.6
-[CmdletBinding()]
-param([Parameter(Mandatory)][ValidatePattern('^\d{3}$')][string]$Id)
-$ErrorActionPreference='Stop'
-$catalog=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw | ConvertFrom-Json
-$demo=@($catalog | Where-Object id -eq $Id)
-if ($demo.Count -ne 1) { throw "Unknown demo: $Id" }
-$exe=Join-Path $PSHOME $(if ($IsWindows) {'pwsh.exe'} else {'pwsh'})
-& $exe -NoProfile -File (Join-Path $PSScriptRoot $demo[0].path)
-if ($LASTEXITCODE -ne 0) { throw "Demo failed: $LASTEXITCODE" }
+[CmdletBinding(DefaultParameterSetName='RunId')]
+param(
+    [Parameter(Mandatory,ParameterSetName='RunId')]
+    [Parameter(ParameterSetName='List')]
+    [Parameter(Mandatory,ParameterSetName='Instructor')]
+    [Parameter(Mandatory,ParameterSetName='Expected')]
+    [ValidatePattern('^\d{3}$')][string]$Id,
+
+    [Parameter(Mandatory,ParameterSetName='RunGroup')]
+    [Parameter(ParameterSetName='List')]
+    [ValidateSet('Language','ProfessionalScripting','Performance','Administration','Security','Integration')]
+    [string]$Group,
+
+    [Parameter(Mandatory,ParameterSetName='List')][switch]$List,
+    [Parameter(Mandatory,ParameterSetName='Preflight')][switch]$Preflight,
+    [Parameter(Mandatory,ParameterSetName='Instructor')][switch]$ShowInstructor,
+    [Parameter(Mandatory,ParameterSetName='Expected')][switch]$ShowExpectedOutput,
+    [Parameter(ParameterSetName='RunId')]
+    [Parameter(ParameterSetName='RunGroup')][switch]$ContinueOnError,
+    [Parameter(ParameterSetName='RunId')]
+    [Parameter(ParameterSetName='RunGroup')]
+    [Parameter(ParameterSetName='List')]
+    [Parameter(ParameterSetName='Preflight')]
+    [Parameter(ParameterSetName='Instructor')]
+    [Parameter(ParameterSetName='Expected')][switch]$PassThru
+)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$PSNativeCommandUseErrorActionPreference = $false
+
+$Mode = $PSCmdlet.ParameterSetName
+foreach ($SwitchName in 'List','Preflight','ShowInstructor','ShowExpectedOutput') {
+    if ($PSBoundParameters.ContainsKey($SwitchName) -and -not $PSBoundParameters[$SwitchName]) {
+        throw "Explicit false mode switch: $SwitchName"
+    }
+}
+$Catalog = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'catalog.json') -Raw | ConvertFrom-Json)
+$Ids = @(1..30 | ForEach-Object { '{0:D3}' -f $_ })
+if ($Catalog.Count -ne 30 -or @(Compare-Object $Ids @($Catalog.id) -CaseSensitive).Count) {
+    throw 'Invalid runner catalog'
+}
+$Root = [IO.Path]::GetFullPath($PSScriptRoot)
+$Prefix = $Root.TrimEnd([IO.Path]::DirectorySeparatorChar,[IO.Path]::AltDirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+$Comparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
+function Get-DemoPath {
+    param($Demo)
+    $Relative = [string]$Demo.path
+    if ($Relative -cnotmatch '^(Language|ProfessionalScripting|Performance|Administration|Security|Integration)/Demo-\d{3}-[A-Za-z0-9]+/Demo\.ps1$' -or
+        $Relative -cne "$($Demo.group)/Demo-$($Demo.id)-$($Demo.name)/Demo.ps1") {
+        throw "Invalid catalog path for demo $($Demo.id)"
+    }
+    $Path = [IO.Path]::GetFullPath((Join-Path $Root $Relative))
+    if (-not $Path.StartsWith($Prefix,$Comparison)) { throw 'Catalog path outside Live root' }
+    $Path
+}
+# Validate catalog paths before preflight or execution.
+foreach ($Demo in $Catalog) { $null = Get-DemoPath $Demo }
+
+$Selected = @($Catalog | Where-Object {
+    (-not $Id -or $_.id -ceq $Id) -and (-not $Group -or $_.group -eq $Group)
+} | Sort-Object id)
+if ($Selected.Count -eq 0) { throw 'No matching demonstration' }
+
+if ($Mode -eq 'List') {
+    if ($PassThru) { return $Selected }
+    $Selected | Select-Object id,name,group,minutes | Format-Table -AutoSize | Out-Host
+    return
+}
+if ($Mode -eq 'Preflight') {
+    & (Join-Path $Root 'Test-DemoEnvironment.ps1') -PassThru:$PassThru
+    return
+}
+if ($Mode -in @('Instructor','Expected')) {
+    $FileName = if ($Mode -eq 'Instructor') { 'INSTRUCTOR.md' } else { 'EXPECTED-OUTPUT.md' }
+    $File = Join-Path (Split-Path -Parent (Get-DemoPath $Selected[0])) $FileName
+    $Content = Get-Content -LiteralPath $File -Raw
+    if ($PassThru) { return $Content }
+    Write-Host $Content
+    return
+}
+
+$EnvironmentReport = & (Join-Path $Root 'Test-DemoEnvironment.ps1') -PassThru
+$Exe = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
+if (-not $EnvironmentReport.Checks.ChildPwsh) { throw 'Child PowerShell executable unavailable' }
+$Results = [Collections.Generic.List[object]]::new()
+$StopAfterFailure = $false
+foreach ($Demo in $Selected) {
+    $Check = @($EnvironmentReport.Demos | Where-Object Id -ceq $Demo.id)
+    if ($Check.Count -ne 1) { throw 'Unexpected preflight result' }
+    $Status = 'SKIP'
+    $Reason = ''
+    $ExitCode = $null
+    $DurationMs = $null
+
+    if ($StopAfterFailure) { $Reason = 'Not run after previous failure' }
+    elseif ($Demo.id -ceq '030') { $Reason = 'SQL execution requires LD-03G.3 guards; no connection attempted' }
+    elseif ($Check[0].Status -ne 'READY') {
+        $Reason = "Preflight $($Check[0].Status): " + ((@($Check[0].Missing) + @($Check[0].Review)) -join '; ')
+    }
+    else {
+        $Watch = [Diagnostics.Stopwatch]::StartNew()
+        Write-Host "=== Demo $($Demo.id) — $($Demo.name) ==="
+        try {
+            # Output is for live presentation; do not capture secrets or mix with structured results.
+            & $Exe -NoProfile -File (Get-DemoPath $Demo) | Out-Host
+            $ExitCode = $LASTEXITCODE
+            if ($ExitCode -eq 0) { $Status = 'PASS' }
+            else { $Status = 'FAIL'; $Reason = "Child process exit code $ExitCode" }
+        }
+        catch {
+            $Status = 'FAIL'
+            $Reason = 'Child process invocation failed: ' + $_.Exception.GetType().Name
+        }
+        finally { $Watch.Stop(); $DurationMs = $Watch.ElapsedMilliseconds }
+        if ($Status -eq 'FAIL' -and -not $ContinueOnError) { $StopAfterFailure = $true }
+    }
+    $Results.Add([pscustomobject]@{
+        Id = $Demo.id; Name = $Demo.name; Group = $Demo.group
+        Status = $Status; ExitCode = $ExitCode; DurationMs = $DurationMs; Reason = $Reason
+    })
+}
+$Report = [pscustomobject]@{
+    Results = $Results.ToArray()
+    Summary = [pscustomobject]@{
+        Total = $Results.Count
+        Passed = @($Results | Where-Object Status -eq 'PASS').Count
+        Failed = @($Results | Where-Object Status -eq 'FAIL').Count
+        Skipped = @($Results | Where-Object Status -eq 'SKIP').Count
+    }
+}
+if ($PassThru) { return $Report }
+$Report.Results | Format-Table -Wrap -AutoSize | Out-Host
+$Report.Summary | Format-List | Out-Host
+if ($Report.Summary.Failed -gt 0) { throw 'One or more demonstrations failed' }
+if ($Mode -eq 'RunId' -and $Report.Summary.Skipped -gt 0) { throw 'Requested demonstration was skipped' }
