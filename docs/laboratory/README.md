@@ -9,4 +9,8 @@
 - [Profiles](lab-profiles.json)
 - [01F.2 acceptance](../acceptance/PHASE-01F2.md)
 
-01F.3 backlog. Execution NOT_TESTED.
+- [Laboratory backlog](LAB-BACKLOG.md)
+- [Structured backlog](lab-backlog.json)
+- [Phase 01F acceptance](../acceptance/PHASE-01F.md)
+
+Execution NOT_TESTED.

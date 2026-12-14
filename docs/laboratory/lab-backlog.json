@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "scope": "LABORATORY_IMPLEMENTATION_BACKLOG",
+  "tasks": [
+    {
+      "id": "LBK01",
+      "title": "Host Readiness & Virtualization",
+      "priority": "P1",
+      "profiles": [
+        "LAB-CORE",
+        "LAB-WINDOWS",
+        "LAB-CROSSPLATFORM"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11"
+      ],
+      "dependsOn": [],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Measure host resources and verify supported virtualization/OS, guest entitlements, console access and disk reserve; reject insufficient capacity.",
+      "cleanup": "Read-only capacity report and approved host plan; no host configuration changes.",
+      "fallback": "Use local fixtures or instructor demonstration.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK02",
+      "title": "PowerShell & Module Baseline",
+      "priority": "P1",
+      "profiles": [
+        "LAB-CORE",
+        "LAB-WINDOWS",
+        "LAB-CROSSPLATFORM",
+        "LAB-CLOUD"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK01"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [
+        "CBK01",
+        "CBK02",
+        "CBK15",
+        "CBK21",
+        "CBK25"
+      ],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Pin reviewed engine, modules and dependencies; check command origins and supported host; separate explicit 5.1 legacy tasks; reject mismatch.",
+      "cleanup": "Remove only lab-owned staging; no global module uninstall.",
+      "fallback": "Compare synthetic module manifests.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK03",
+      "title": "Windows VM Provisioning",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK01",
+        "LBK04"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Create three approved disposable VMs from licensed images; verify identity, OS, sizing and console; reject unrelated host or VM.",
+      "cleanup": "Remove only inventoried lab VMs/disks after approval; retain baseline evidence.",
+      "fallback": "Instructor demonstrates VM topology.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK04",
+      "title": "Isolated Network & Addressing",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK01"
+      ],
+      "securityTasks": [
+        "SBK02"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Verify private switch, no production bridge/gateway, collision-free addresses and denied external connectivity; test console recovery before network changes.",
+      "cleanup": "Restore lab NIC settings and remove only owned switch after dependent VMs are removed.",
+      "fallback": "Review synthetic topology and address plan.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK05",
+      "title": "Active Directory & DNS",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK03",
+        "LBK02"
+      ],
+      "securityTasks": [
+        "SBK02",
+        "SBK12"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Verify disposable psx.test domain, DNS, time and member secure channels; scoped identity and denied unauthorized operation.",
+      "cleanup": "Remove scoped objects or rebuild coordinated domain; no independent DC rollback assumption.",
+      "fallback": "Use synthetic directory and DNS records.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK06",
+      "title": "DHCP Configuration",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L03A"
+      ],
+      "dependsOn": [
+        "LBK04",
+        "LBK05"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Verify DHCP service only on private network, scope .100–.149 and exclusions; reject external bridge; verify scope query.",
+      "cleanup": "Remove lab scope/leases only; stop service before network teardown.",
+      "fallback": "Synthetic DHCP scope inventory.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK07",
+      "title": "Synthetic Directory Data",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L06",
+        "L07",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK05"
+      ],
+      "securityTasks": [
+        "SBK05",
+        "SBK08",
+        "SBK20"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Generate unique lab OU, users and groups; validate IT/Marketing datasets and scoped writes; reject production objects.",
+      "cleanup": "Restore recorded attributes and remove only owned synthetic objects.",
+      "fallback": "Use synthetic CSV/JSON objects.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK08",
+      "title": "IIS & SMB Services",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L02",
+        "L04",
+        "L08",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK03",
+        "LBK05"
+      ],
+      "securityTasks": [
+        "SBK06"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Provision approved IIS test site and scoped SMB share on member server; verify ACL and denied access; no admin share dependency.",
+      "cleanup": "Remove owned site/share/files, restore changed features only if safe.",
+      "fallback": "Review synthetic site/share metadata.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK09",
+      "title": "WinRM & Remote Administration",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L05",
+        "L07",
+        "L08",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK05",
+        "LBK02"
+      ],
+      "securityTasks": [
+        "SBK07",
+        "SBK10",
+        "SBK11",
+        "SBK12",
+        "SBK18",
+        "SBK19"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Verify endpoint identity, Kerberos/WSMan, constrained scope, bounded jobs and trusted scheduled tasks; reject unknown targets; demonstrate second-hop boundary.",
+      "cleanup": "Stop jobs, remove lab tasks/sessions and restore endpoint, firewall and service baseline.",
+      "fallback": "Inspect synthetic session/job results; no live auth claim.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK10",
+      "title": "Code Signing & Certificates",
+      "priority": "P1",
+      "profiles": [
+        "LAB-WINDOWS"
+      ],
+      "labIds": [
+        "L03A",
+        "L07"
+      ],
+      "dependsOn": [
+        "LBK03",
+        "LBK02"
+      ],
+      "securityTasks": [
+        "SBK03",
+        "SBK09"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Verify lab certificate trust and Authenticode signature; reject tampered script; optional AD CS separate and validated; no export of private keys.",
+      "cleanup": "Remove only lab-owned certificates/trust entries and restore policy.",
+      "fallback": "Inspect synthetic certificate and signature metadata.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK11",
+      "title": "Laboratory Fixtures",
+      "priority": "P1",
+      "profiles": [
+        "LAB-CORE",
+        "LAB-WINDOWS",
+        "LAB-CROSSPLATFORM",
+        "LAB-CLOUD"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK02"
+      ],
+      "securityTasks": [
+        "SBK01",
+        "SBK04",
+        "SBK10",
+        "SBK20"
+      ],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Inventory required Allfiles assets, review provenance, create safe fixtures and portable roots; verify ownership, hashes, no literal secrets; reject path escape.",
+      "cleanup": "Remove run-owned fixture root and transcripts under approved retention.",
+      "fallback": "Use supplied synthetic fixtures once implemented.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK12",
+      "title": "Linux & SSH Environment",
+      "priority": "P2",
+      "profiles": [
+        "LAB-CROSSPLATFORM"
+      ],
+      "labIds": [],
+      "dependsOn": [
+        "LBK01",
+        "LBK02"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Validate supported x64 Linux, PS7.6 and SSH host key/identity; restrict lab network and reject unknown host.",
+      "cleanup": "Remove lab sessions/keys and owned VM only.",
+      "fallback": "Local cross-platform fixtures; extension mapping deferred to Phase 02.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK13",
+      "title": "Docker & SQL Server Environment",
+      "priority": "P2",
+      "profiles": [
+        "LAB-CROSSPLATFORM"
+      ],
+      "labIds": [],
+      "dependsOn": [
+        "LBK12"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Verify supported Linux container host, nonproduction SQL Developer terms, pinned digest, loopback binding, resource limits and synthetic secrets; reject public exposure.",
+      "cleanup": "Remove only approved lab containers/networks/volumes; no global prune.",
+      "fallback": "Synthetic SQL metadata; extension mapping deferred to Phase 02.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK14",
+      "title": "Azure & Microsoft 365 Readiness",
+      "priority": "P1",
+      "profiles": [
+        "LAB-CLOUD"
+      ],
+      "labIds": [
+        "L09",
+        "L10"
+      ],
+      "dependsOn": [
+        "LBK02",
+        "LBK11"
+      ],
+      "securityTasks": [
+        "SBK13",
+        "SBK14",
+        "SBK15",
+        "SBK16",
+        "SBK17"
+      ],
+      "cloudTasks": [
+        "CBK01",
+        "CBK02",
+        "CBK03",
+        "CBK04",
+        "CBK05",
+        "CBK06",
+        "CBK07",
+        "CBK08",
+        "CBK09",
+        "CBK10",
+        "CBK11",
+        "CBK12",
+        "CBK13",
+        "CBK14",
+        "CBK15",
+        "CBK16",
+        "CBK17",
+        "CBK18",
+        "CBK19",
+        "CBK20",
+        "CBK21",
+        "CBK22",
+        "CBK23",
+        "CBK24",
+        "CBK25",
+        "CBK26",
+        "CBK27",
+        "CBK28"
+      ],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Independently gate Azure and M365 by approved scope, actual permissions, license/service plans, budget and private access; reject wrong tenant, insufficient entitlement or unapproved spending.",
+      "cleanup": "Apply existing CBK cleanup and grant revocation; verify residual costs/retention; no automatic purchase.",
+      "fallback": "Use existing CBK offline alternatives; no live authorization claim.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK15",
+      "title": "Environment Reset & Recovery",
+      "priority": "P1",
+      "profiles": [
+        "LAB-CORE",
+        "LAB-WINDOWS",
+        "LAB-CROSSPLATFORM",
+        "LAB-CLOUD"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK11"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Require profile-specific reset runbook before any mutating lab; verify ownership and baseline, test recovery of selected profile after provisioning; coordinated domain rebuild and retention-aware cloud cleanup.",
+      "cleanup": "Stop sessions/jobs; record residuals and verify baseline health; do not delete shared resources.",
+      "fallback": "Simulate reset decision and ownership checks.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LBK16",
+      "title": "Preflight & Acceptance Tests",
+      "priority": "P1",
+      "profiles": [
+        "LAB-CORE",
+        "LAB-WINDOWS",
+        "LAB-CROSSPLATFORM",
+        "LAB-CLOUD"
+      ],
+      "labIds": [
+        "L01",
+        "L02",
+        "L03A",
+        "L03B",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11"
+      ],
+      "dependsOn": [
+        "LBK01",
+        "LBK02",
+        "LBK11",
+        "LBK15"
+      ],
+      "securityTasks": [],
+      "cloudTasks": [],
+      "owner": "Instructor",
+      "targetPhase": "05",
+      "deliveryGate": "SELECTED_PROFILE_AND_INSTRUCTOR_APPROVAL",
+      "acceptance": "Before provisioning verify relevant readiness gates; after selected profile setup record actual versions, resource observations, positive and denial tests and cleanup evidence; fail closed when unknown.",
+      "cleanup": "Verify cleanup evidence and retain redacted acceptance report; no fabricated PASS.",
+      "fallback": "Run structural/fixture tests separately from live tests.",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    }
+  ]
+}
