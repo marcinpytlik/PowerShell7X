@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "scope": "STATIC_M09_DESIGN_AUDIT",
+  "upstreamCommit": "d0057f27222e9084e9555e1f184831627e023908",
+  "sources": [
+    {
+      "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+      "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+      "kind": "lab"
+    },
+    {
+      "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+      "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+      "kind": "answer-key"
+    }
+  ],
+  "references": {
+    "install": "https://learn.microsoft.com/en-us/powershell/azure/install-azps",
+    "support": "https://learn.microsoft.com/en-us/powershell/azure/azureps-support-lifecycle",
+    "context": "https://learn.microsoft.com/en-us/powershell/azure/context-persistence",
+    "shell": "https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/ephemeral",
+    "roles": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles",
+    "compute": "https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/compute",
+    "network": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/networking",
+    "billing": "https://learn.microsoft.com/azure/virtual-machines/states-billing",
+    "budget": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+  },
+  "findings": [
+    {
+      "id": "AZ01",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+        "line": 81
+      },
+      "observation": "Downloaded installer executed as elevated code",
+      "recommendation": "Provision supported pwsh and pinned reviewed modules before class; no download-and-evaluate pattern.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ02",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+        "line": 100
+      },
+      "observation": "Unpinned Az installation with Force",
+      "recommendation": "Pin tested Az.Accounts, Az.Resources, Az.Compute and Az.Network versions in Phase 05; verify imports on Windows and Linux; no automatic installation.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ03",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 67
+      },
+      "observation": "Implicit sign-in context",
+      "recommendation": "Use supported interactive MFA; validate tenant/subscription IDs and explicitly select context; process-scoped autosave disabled in dedicated session.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ04",
+      "priority": "P2",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+        "line": 137
+      },
+      "observation": "Ephemeral Cloud Shell followed by contradictory storage instruction",
+      "recommendation": "Choose ephemeral or persistent explicitly; record preinstalled module versions and context; register provider via instructor if needed.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ05",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 84
+      },
+      "observation": "Assumes empty subscription",
+      "recommendation": "Use instructor-provisioned disposable RG with ownership ID; no need to have empty subscription; deny targets outside assigned scope.",
+      "securityTask": "SBK14",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ06",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 86
+      },
+      "observation": "Student creates resource group with first-name naming",
+      "recommendation": "Instructor creates unique RG; delegate scoped access; use fixed approved region and tags.",
+      "securityTask": "SBK14",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ07",
+      "priority": "P2",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 90
+      },
+      "observation": "Scenario says Server 2019 but parameters use Server 2022",
+      "recommendation": "Align narrative and explicit image publisher/offer/SKU/version; verify availability, quota, VM size and cost in Phase 05.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ08",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 111
+      },
+      "observation": "Public IP and RDP exposure",
+      "recommendation": "Default private VM without public IP or inbound internet RDP; approved private access or Bastion only after cost review; read-only fallback.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ09",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 140
+      },
+      "observation": "Guest shutdown treated as stopping VM",
+      "recommendation": "Verify deallocated power state, not guest shutdown; disks and other resources may still incur charges.",
+      "securityTask": "SBK14",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ10",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 150
+      },
+      "observation": "Disk addition and VM update",
+      "recommendation": "Validate approved VM ID, disk size/SKU, LUN and quota; review changes and verify attachment; account for disk costs.",
+      "securityTask": "SBK14",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ11",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_AK_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "c64c6ec63a58225817795c6e76cfe69c4a25f5b1",
+        "line": 266
+      },
+      "observation": "Group deletion by name with Force",
+      "recommendation": "Instructor verifies full RG ID, ownership, context, inventory and explicit approval; no unattended deletion; verify residual resources.",
+      "securityTask": "SBK14",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "AZ12",
+      "priority": "P1",
+      "source": {
+        "path": "Instructions/Labs/LAB_09_Azure_resource_management_with_PowerShell.md",
+        "blobSha": "ee7b07982cc4edff0341feab44c7baa7aa77fb75",
+        "line": 100
+      },
+      "observation": "VM administrator credential handling",
+      "recommendation": "Unique synthetic/disposable lab credentials via secure prompt; never output or persist plaintext; distinguish human from workload identity.",
+      "securityTask": "SBK13",
+      "status": "PROPOSED",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "AP01",
+      "operation": "Discover assigned context and RG resources",
+      "roleCandidate": "Reader",
+      "scope": "Assigned RG; subscription discovery limited by actual access",
+      "actions": "Microsoft.Resources/subscriptions/resourceGroups/read; resource reads",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "AP02",
+      "operation": "Provision dedicated RG and role assignments",
+      "roleCandidate": "Separate instructor provisioning identity",
+      "scope": "Subscription for RG creation; assignment scope for RBAC",
+      "actions": "Microsoft.Resources/subscriptions/resourceGroups/write; Microsoft.Authorization/roleAssignments/write (separate authorization)",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "AP03",
+      "operation": "Create/update VM and managed disk",
+      "roleCandidate": "Virtual Machine Contributor candidate",
+      "scope": "Dedicated RG; preprovisioned network",
+      "actions": "Microsoft.Compute/virtualMachines/write; Microsoft.Compute/disks/write; network join rights on target subnet/NIC as needed",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "AP04",
+      "operation": "Provision virtual network, NSG and NIC",
+      "roleCandidate": "Network Contributor candidate",
+      "scope": "Dedicated lab network scope",
+      "actions": "Microsoft.Network/virtualNetworks/write; networkInterfaces/write; networkSecurityGroups/write; subnet join",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "AP05",
+      "operation": "Deallocate VM",
+      "roleCandidate": "Virtual Machine Contributor candidate",
+      "scope": "Assigned VM or RG",
+      "actions": "Microsoft.Compute/virtualMachines/deallocate/action",
+      "owner": "Student",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "AP06",
+      "operation": "Remove entire dedicated RG",
+      "roleCandidate": "Instructor cleanup identity with explicitly authorized group deletion",
+      "scope": "Exact disposable RG",
+      "actions": "Microsoft.Resources/subscriptions/resourceGroups/delete; validate locks, deny assignments and dependencies",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "id": "AP07",
+      "operation": "Cloud Shell provider registration and budgets",
+      "roleCandidate": "Separate instructor/billing identity",
+      "scope": "Subscription or applicable billing scope",
+      "actions": "Microsoft.CloudShell/register/action; budget permissions depend on scope and agreement",
+      "owner": "Instructor",
+      "status": "CANDIDATE_NOT_VALIDATED"
+    }
+  ]
+}
