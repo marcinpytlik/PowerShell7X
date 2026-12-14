@@ -20,7 +20,7 @@ try {
             { [int]::Parse('invalid') } | Should -Throw
         }
     }
-    '@ | Set-Content -LiteralPath $test
+'@ | Set-Content -LiteralPath $test
     $result=Invoke-Pester -Path $test -PassThru -Output Detailed
     if ($result.FailedCount -gt 0) { throw 'Tests failed' }
 } finally {
