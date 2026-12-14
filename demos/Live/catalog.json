@@ -1,0 +1,242 @@
+[
+  {
+    "id": "001",
+    "name": "Runtime",
+    "group": "Language",
+    "minutes": 5,
+    "goal": "Porównaj edycję, runtime i platformę; opcjonalnie uruchom Windows PowerShell 5.1.",
+    "path": "Language/Demo-001-Runtime/Demo.ps1"
+  },
+  {
+    "id": "002",
+    "name": "Objects",
+    "group": "Language",
+    "minutes": 6,
+    "goal": "Pokaż różnicę między obiektem a tekstem; przejdź od inspekcji do projekcji.",
+    "path": "Language/Demo-002-Objects/Demo.ps1"
+  },
+  {
+    "id": "003",
+    "name": "Operators",
+    "group": "Language",
+    "minutes": 5,
+    "goal": "Porównaj null, pusty tekst i warunki; pokaż operator łańcuchowy.",
+    "path": "Language/Demo-003-Operators/Demo.ps1"
+  },
+  {
+    "id": "004",
+    "name": "PipelinePerformance",
+    "group": "Language",
+    "minutes": 7,
+    "goal": "Porównaj trzy techniki filtrowania tych samych danych; powtórz pomiar.",
+    "path": "Language/Demo-004-PipelinePerformance/Demo.ps1"
+  },
+  {
+    "id": "005",
+    "name": "DotNet",
+    "group": "Language",
+    "minutes": 6,
+    "goal": "Użyj klas .NET do haszowania, kodowania oraz pomiaru czasu.",
+    "path": "Language/Demo-005-DotNet/Demo.ps1"
+  },
+  {
+    "id": "006",
+    "name": "AdvancedFunction",
+    "group": "ProfessionalScripting",
+    "minutes": 7,
+    "goal": "Zademonstruj walidację, parametry i wynik obiektowy.",
+    "path": "ProfessionalScripting/Demo-006-AdvancedFunction/Demo.ps1"
+  },
+  {
+    "id": "007",
+    "name": "PipelineFunction",
+    "group": "ProfessionalScripting",
+    "minutes": 7,
+    "goal": "Prześledź begin/process/end/clean oraz sprzątanie przy przerwaniu pipeline.",
+    "path": "ProfessionalScripting/Demo-007-PipelineFunction/Demo.ps1"
+  },
+  {
+    "id": "008",
+    "name": "Errors",
+    "group": "ProfessionalScripting",
+    "minutes": 7,
+    "goal": "Porównaj błąd nieterminujący i terminujący; pokaż finally.",
+    "path": "ProfessionalScripting/Demo-008-Errors/Demo.ps1"
+  },
+  {
+    "id": "009",
+    "name": "ShouldProcess",
+    "group": "ProfessionalScripting",
+    "minutes": 6,
+    "goal": "Najpierw symuluj usunięcie pliku testowego, potem wykonaj i zweryfikuj.",
+    "path": "ProfessionalScripting/Demo-009-ShouldProcess/Demo.ps1"
+  },
+  {
+    "id": "010",
+    "name": "Logging",
+    "group": "ProfessionalScripting",
+    "minutes": 7,
+    "goal": "Zapisz zdarzenia JSON Lines i odczytaj tylko błędy.",
+    "path": "ProfessionalScripting/Demo-010-Logging/Demo.ps1"
+  },
+  {
+    "id": "011",
+    "name": "Parallel",
+    "group": "Performance",
+    "minutes": 7,
+    "goal": "Porównaj 20 operacji I/O z limitami współbieżności 2, 5, 10, 20.",
+    "path": "Performance/Demo-011-Parallel/Demo.ps1"
+  },
+  {
+    "id": "012",
+    "name": "Jobs",
+    "group": "Performance",
+    "minutes": 6,
+    "goal": "Uruchom zadanie w innym procesie, odbierz wynik i usuń job.",
+    "path": "Performance/Demo-012-Jobs/Demo.ps1"
+  },
+  {
+    "id": "013",
+    "name": "ThreadJobs",
+    "group": "Performance",
+    "minutes": 7,
+    "goal": "Porównaj proces, typ obiektu i narzut Start-Job oraz Start-ThreadJob.",
+    "path": "Performance/Demo-013-ThreadJobs/Demo.ps1"
+  },
+  {
+    "id": "014",
+    "name": "RunspacePool",
+    "group": "Performance",
+    "minutes": 7,
+    "goal": "Pokaż ograniczoną pulę runspace i jawne zwalnianie zasobów.",
+    "path": "Performance/Demo-014-RunspacePool/Demo.ps1"
+  },
+  {
+    "id": "015",
+    "name": "ArrayGrowth",
+    "group": "Performance",
+    "minutes": 6,
+    "goal": "Zmierz koszt kopiowania tablicy i porównaj z List oraz naturalnym outputem.",
+    "path": "Performance/Demo-015-ArrayGrowth/Demo.ps1"
+  },
+  {
+    "id": "016",
+    "name": "HealthCheck",
+    "group": "Administration",
+    "minutes": 7,
+    "goal": "Odczytaj podstawowe metryki Windows i zaprezentuj raport procesów i dysków.",
+    "path": "Administration/Demo-016-HealthCheck/Demo.ps1"
+  },
+  {
+    "id": "017",
+    "name": "Network",
+    "group": "Administration",
+    "minutes": 7,
+    "goal": "Porównaj DNS, ICMP i TCP na loopback; pokaż otwarty port bez internetu.",
+    "path": "Administration/Demo-017-Network/Demo.ps1"
+  },
+  {
+    "id": "018",
+    "name": "Watchdog",
+    "group": "Administration",
+    "minutes": 6,
+    "goal": "Symuluj awarię usługi i decyzję o reakcji bez restartowania prawdziwych usług.",
+    "path": "Administration/Demo-018-Watchdog/Demo.ps1"
+  },
+  {
+    "id": "019",
+    "name": "EventLog",
+    "group": "Administration",
+    "minutes": 7,
+    "goal": "Filtruj lokalny dziennik System po czasie i grupuj zdarzenia.",
+    "path": "Administration/Demo-019-EventLog/Demo.ps1"
+  },
+  {
+    "id": "020",
+    "name": "Retention",
+    "group": "Administration",
+    "minutes": 6,
+    "goal": "Utwórz dwa pliki testowe, ustaw wiek i usuń wyłącznie stary plik po symulacji.",
+    "path": "Administration/Demo-020-Retention/Demo.ps1"
+  },
+  {
+    "id": "021",
+    "name": "Integrity",
+    "group": "Security",
+    "minutes": 6,
+    "goal": "Wykryj dodanie, modyfikację i usunięcie plików na podstawie SHA256.",
+    "path": "Security/Demo-021-Integrity/Demo.ps1"
+  },
+  {
+    "id": "022",
+    "name": "Secrets",
+    "group": "Security",
+    "minutes": 7,
+    "goal": "Pokaż szyfrowanie DPAPI na Windows przy użyciu fikcyjnego sekretu; nie ujawniaj tekstu jawnego.",
+    "path": "Security/Demo-022-Secrets/Demo.ps1"
+  },
+  {
+    "id": "023",
+    "name": "Certificates",
+    "group": "Security",
+    "minutes": 6,
+    "goal": "Odczytaj magazyn certyfikatów Windows i sprawdź terminy ważności.",
+    "path": "Security/Demo-023-Certificates/Demo.ps1"
+  },
+  {
+    "id": "024",
+    "name": "Signing",
+    "group": "Security",
+    "minutes": 7,
+    "goal": "Sprawdź podpis pliku systemowego i pliku bez podpisu; opcjonalny podpis wymaga certyfikatu testowego.",
+    "path": "Security/Demo-024-Signing/Demo.ps1"
+  },
+  {
+    "id": "025",
+    "name": "Drift",
+    "group": "Security",
+    "minutes": 7,
+    "goal": "Porównaj baseline konfiguracji z bieżącym stanem i wskaż zmianę.",
+    "path": "Security/Demo-025-Drift/Demo.ps1"
+  },
+  {
+    "id": "026",
+    "name": "Rest",
+    "group": "Integration",
+    "minutes": 7,
+    "goal": "Uruchom lokalny serwer HTTP zwracający JSON; pokaż deserializację i status HTTP.",
+    "path": "Integration/Demo-026-Rest/Demo.ps1"
+  },
+  {
+    "id": "027",
+    "name": "Html",
+    "group": "Integration",
+    "minutes": 7,
+    "goal": "Wygeneruj raport HTML procesów i pokaż jego lokalny podgląd tekstowy.",
+    "path": "Integration/Demo-027-Html/Demo.ps1"
+  },
+  {
+    "id": "028",
+    "name": "Native",
+    "group": "Integration",
+    "minutes": 6,
+    "goal": "Pokaż kod wyjścia procesu potomnego i integrację błędu z try/catch.",
+    "path": "Integration/Demo-028-Native/Demo.ps1"
+  },
+  {
+    "id": "029",
+    "name": "Pester",
+    "group": "Integration",
+    "minutes": 7,
+    "goal": "Wykonaj testy funkcji na danych poprawnych i błędnych, bez instalowania modułu.",
+    "path": "Integration/Demo-029-Pester/Demo.ps1"
+  },
+  {
+    "id": "030",
+    "name": "SqlHealth",
+    "group": "Integration",
+    "minutes": 7,
+    "goal": "Połącz się tylko z jawnie podaną instancją laboratoryjną i odczytaj wersję oraz stan baz.",
+    "path": "Integration/Demo-030-SqlHealth/Demo.ps1"
+  }
+]
