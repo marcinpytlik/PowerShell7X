@@ -1,16 +1,27 @@
-# Demo 017 — Network
+# Demo 017-Network
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. Status: LD-03C, oczekuje na lokalną akceptację.
 
-Cel: Porównaj DNS, ICMP i TCP na loopback; pokaż otwarty port bez internetu.
+## Cel
 
-## Przebieg
+Rozpoznawanie localhost, ICMP i pozytywny/negatywny TCP.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
+## Uruchomienie
 
-## Bezpieczeństwo
+```powershell
+./Demo.ps1
+$report = ./Demo.ps1 -PassThru
+$report | Get-Member
+```
 
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Domyślnie czytelny raport konsolowy. PassThru zwraca jeden obiekt raportu do dalszego przetwarzania i testów.
+
+## Przebieg szkoleniowy
+
+Pokaż adresy loopback i wynik ICMP, potem porównaj otwarty port i ConnectionRefused. Wyjaśnij różnicę między odrzuceniem połączenia i timeoutem.
+
+## Bezpieczeństwo i interpretacja
+
+Oba porty są dynamiczne i lokalne; negatywny port jest zarezerwowany przez socket bez Listen. Listener i socket są zwalniane w finally. Nie testuje DNS infrastruktury ani zdalnych firewalli. ICMP nie musi oznaczać dostępności TCP.
+
+Nie instalujemy modułów ani nie wykonujemy zmian produkcyjnych.
