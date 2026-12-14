@@ -2,7 +2,7 @@
 
 30 autorskich demonstracji (5–7 minut), niezależnych od demos/Runtime i głównej numeracji faz kursu. Publiczne materiały, bez prywatnych notatek i kluczy ocen.
 
-Status: Training Release 1.0 candidate; LD-03G.3B accepted locally, final standard smoke pending. Extended negative tests and full regression deferred; see release scope.
+Status: Training Release 1.0 — READY FOR TRAINING; final standard smoke PASS on Windows LAB. Extended negative tests and full regression deferred; see release scope.
 
 [Quick Start](QUICK-START.md) · [Training Tracks](TRAINING-TRACKS.md) · [Release Scope](acceptance/TRAINING-RELEASE.md) · [Katalog](DEMO-CATALOG.md) · [Przewodnik](INSTRUCTOR-GUIDE.md) · [Preflight](PREFLIGHT.md) · [Runner](RUNNER.md) · [SQL Guards](SQL-GUARDS.md) · [Optional modes](OPTIONAL-MODES.md)
 
