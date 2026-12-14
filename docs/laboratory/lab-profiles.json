@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "scope": "PROPOSED_LAB_ARCHITECTURE",
+  "profiles": [
+    {
+      "id": "LAB-CORE",
+      "required": true,
+      "dependsOn": [],
+      "min": {
+        "cpuLogical": 4,
+        "ramGiB": 8,
+        "freeDiskGiB": 30
+      },
+      "recommended": {
+        "cpuLogical": 8,
+        "ramGiB": 16,
+        "freeDiskGiB": 60
+      },
+      "components": [
+        "PowerShell 7.6",
+        "Git",
+        "VS Code",
+        "Pester",
+        "PSScriptAnalyzer"
+      ],
+      "licensing": "Check host and tool terms; no cloud entitlement required.",
+      "preflight": "Verify exact engine/module versions, writable fixture root, command origins, offline fixtures and no production credentials.",
+      "cleanup": "Remove only run-owned fixture directory and terminate lab processes.",
+      "sizingBasis": "PROPOSED_HOST_BUDGET_NOT_BENCHMARKED",
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LAB-WINDOWS",
+      "required": false,
+      "dependsOn": [
+        "LAB-CORE"
+      ],
+      "min": {
+        "cpuLogical": 8,
+        "ramGiB": 24,
+        "freeDiskGiB": 180
+      },
+      "recommended": {
+        "cpuLogical": 12,
+        "ramGiB": 32,
+        "freeDiskGiB": 300
+      },
+      "components": [
+        "Hyper-V capable Windows host",
+        "Windows Server 2025 DC and member server",
+        "Windows 11 guest",
+        "AD DS",
+        "DNS",
+        "DHCP",
+        "RSAT",
+        "IIS",
+        "SMB",
+        "WinRM",
+        "Windows PowerShell 5.1"
+      ],
+      "licensing": "Verify Windows Server and Windows client guest/host entitlements and evaluation conditions; no assumed production use rights.",
+      "preflight": "Verify virtualization, isolated switch, unique domain, DNS, clock, roles, delegated identities, console recovery and baseline reset.",
+      "cleanup": "Remove scoped objects and restore service/network/task settings; rebuild coordinated disposable domain environment when needed.",
+      "sizingBasis": "PROPOSED_HOST_BUDGET_NOT_BENCHMARKED",
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LAB-CROSSPLATFORM",
+      "required": false,
+      "dependsOn": [
+        "LAB-CORE"
+      ],
+      "min": {
+        "cpuLogical": 8,
+        "ramGiB": 16,
+        "freeDiskGiB": 100
+      },
+      "recommended": {
+        "cpuLogical": 12,
+        "ramGiB": 32,
+        "freeDiskGiB": 160
+      },
+      "components": [
+        "Linux x64 VM or supported host",
+        "PowerShell 7.6",
+        "SSH",
+        "Docker Engine or Docker Desktop",
+        "SQL Server 2022 Developer container"
+      ],
+      "licensing": "SQL Developer nonproduction only; verify Docker Desktop commercial terms and Linux distribution terms.",
+      "preflight": "Verify architecture, engine, SSH host identity, approved image digest, storage, ports and synthetic SQL credentials.",
+      "cleanup": "Remove only lab-owned containers, networks and volumes after approval; retain required evidence.",
+      "sizingBasis": "PROPOSED_HOST_BUDGET_NOT_BENCHMARKED",
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "LAB-CLOUD",
+      "required": false,
+      "dependsOn": [
+        "LAB-CORE"
+      ],
+      "min": {
+        "cpuLogical": 4,
+        "ramGiB": 8,
+        "freeDiskGiB": 30
+      },
+      "recommended": {
+        "cpuLogical": 8,
+        "ramGiB": 16,
+        "freeDiskGiB": 60
+      },
+      "components": [
+        "Azure sandbox subscription",
+        "Microsoft 365 sandbox tenant",
+        "Az",
+        "Microsoft.Graph",
+        "ExchangeOnlineManagement",
+        "Microsoft.Online.SharePoint.PowerShell",
+        "MicrosoftTeams"
+      ],
+      "licensing": "Azure and M365 independent optional tracks; approved budget, entitlements and service plans; no automatic purchase or assumed trial.",
+      "preflight": "Separate tenant/subscription and identity, module/OS checks, permissions, approved cost and exact target IDs; SPO Windows compatibility where required.",
+      "cleanup": "Instructor-approved resource/object and grant cleanup, retention-aware verification and residual cost review.",
+      "sizingBasis": "PROPOSED_HOST_BUDGET_NOT_BENCHMARKED",
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "network": {
+    "cidr": "192.168.241.0/24",
+    "domain": "psx.test",
+    "switchType": "PRIVATE",
+    "gateway": null,
+    "egress": "DENIED_BY_DEFAULT",
+    "dhcpPool": {
+      "first": "192.168.241.100",
+      "last": "192.168.241.149"
+    },
+    "productionConnectivity": "DENIED",
+    "status": "DESIGN_CANDIDATE",
+    "nodes": [
+      {
+        "id": "PSX-DC01",
+        "os": "Windows Server 2025",
+        "ip": "192.168.241.10",
+        "vcpu": 2,
+        "ramGiB": 4,
+        "diskGiB": 60,
+        "roles": [
+          "AD DS",
+          "DNS",
+          "DHCP"
+        ]
+      },
+      {
+        "id": "PSX-SRV01",
+        "os": "Windows Server 2025",
+        "ip": "192.168.241.20",
+        "vcpu": 2,
+        "ramGiB": 4,
+        "diskGiB": 60,
+        "roles": [
+          "IIS",
+          "SMB",
+          "WinRM"
+        ]
+      },
+      {
+        "id": "PSX-CL01",
+        "os": "Windows 11",
+        "ip": "192.168.241.30",
+        "vcpu": 4,
+        "ramGiB": 8,
+        "diskGiB": 80,
+        "roles": [
+          "RSAT",
+          "PowerShell 7.6",
+          "Windows PowerShell 5.1"
+        ]
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "labId": "L01",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "Windows PowerShell",
+        "ISE",
+        "Windows services",
+        "Firewall",
+        "Security event log",
+        "Domain connectivity"
+      ],
+      "securityTasks": [
+        "SBK01",
+        "SBK20"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L02",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "AD DS",
+        "ActiveDirectory/RSAT",
+        "DNS",
+        "NetTCPIP",
+        "ServerManager",
+        "IIS/WebAdministration"
+      ],
+      "securityTasks": [
+        "SBK02"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L03A",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "DHCP server scopes",
+        "DhcpServer/RSAT",
+        "ActiveDirectory",
+        "NetSecurity",
+        "NetTCPIP",
+        "DNS cache",
+        "Security event log",
+        "Certificate provider"
+      ],
+      "securityTasks": [
+        "SBK03",
+        "SBK04",
+        "SBK05"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L03B",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "E: drive",
+        "WMI",
+        "ActiveDirectory",
+        "IT department users",
+        "HTML/XML/CSV viewer"
+      ],
+      "securityTasks": [
+        "SBK03",
+        "SBK04",
+        "SBK05"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L04",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "SMB administrative share",
+        "Registry provider",
+        "ActiveDirectory provider"
+      ],
+      "securityTasks": [
+        "SBK06"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L05",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "Windows PowerShell 5.1 WMI",
+        "CIM Win32 classes",
+        "Remote CIM",
+        "WinRM service"
+      ],
+      "securityTasks": [
+        "SBK07"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L06",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "ActiveDirectory",
+        "Marketing department users",
+        "Collections and variables"
+      ],
+      "securityTasks": [
+        "SBK08"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L07",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "MMC certificates",
+        "AD enrollment policy/code signing",
+        "E: lab files",
+        "ISE or VS Code",
+        "ActiveDirectory",
+        "Windows services",
+        "WSMan remote CIM"
+      ],
+      "securityTasks": [
+        "SBK09",
+        "SBK10"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L08",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "WinRM/PowerShell remoting",
+        "ServerManager/NLB",
+        "SMBShare",
+        "NetSecurity",
+        "CIM",
+        "Domain authentication"
+      ],
+      "securityTasks": [
+        "SBK11",
+        "SBK12"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L09",
+      "primaryProfile": "LAB-CLOUD",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "PowerShell 7",
+        "Az",
+        "PowerShell Gallery",
+        "Azure subscription",
+        "Cloud Shell PowerShell/Bash",
+        "Azure VM/disk",
+        "RDP"
+      ],
+      "securityTasks": [
+        "SBK13",
+        "SBK14"
+      ],
+      "cloudTasks": [
+        "CBK01",
+        "CBK02",
+        "CBK03",
+        "CBK04",
+        "CBK05",
+        "CBK06",
+        "CBK07",
+        "CBK08",
+        "CBK09",
+        "CBK10",
+        "CBK11",
+        "CBK12"
+      ],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L10",
+      "primaryProfile": "LAB-CLOUD",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "Microsoft 365 tenant",
+        "Graph",
+        "ExchangeOnlineManagement",
+        "SharePoint Online Management Shell",
+        "MicrosoftTeams",
+        "User licenses/service plans",
+        "Browser"
+      ],
+      "securityTasks": [
+        "SBK15",
+        "SBK16",
+        "SBK17"
+      ],
+      "cloudTasks": [
+        "CBK13",
+        "CBK14",
+        "CBK15",
+        "CBK16",
+        "CBK17",
+        "CBK18",
+        "CBK19",
+        "CBK20",
+        "CBK21",
+        "CBK22",
+        "CBK23",
+        "CBK24",
+        "CBK25",
+        "CBK26",
+        "CBK27",
+        "CBK28"
+      ],
+      "execution": "NOT_TESTED"
+    },
+    {
+      "labId": "L11",
+      "primaryProfile": "LAB-WINDOWS",
+      "fallbackProfile": "LAB-CORE",
+      "fallbackScope": "Synthetic or local subset only; does not establish full source objective or live authorization.",
+      "dependencies": [
+        "WinRM",
+        "ActiveDirectory",
+        "Security event log",
+        "PSScheduledJob 5.1",
+        "Task Scheduler",
+        "E: lab files"
+      ],
+      "securityTasks": [
+        "SBK18",
+        "SBK19"
+      ],
+      "cloudTasks": [],
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "extensions": [
+    {
+      "profile": "LAB-CROSSPLATFORM",
+      "modules": [
+        "M12–M20"
+      ],
+      "scope": "Candidate extension support, exact mapping deferred to Phase 02; no claim of upstream dependency."
+    }
+  ]
+}
