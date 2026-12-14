@@ -1,3 +1,3 @@
 # Phase 01C.4c — Acceptance
 
-IMPLEMENTED; local tests NOT RUN. Twenty-four declarative training scenarios, 18 local and 6 platform-lab routes, eight negative cases, regeneration comparison of the accepted safety catalog. All scenarios DENIED, NOT_TESTED; no execution. Actual scenario implementations and approvals deferred to 4d. Training extensions without source keys are intentional and are not discovery evidence.
+VERIFIED locally on 6056d43, 2026-12-14. Phase 00, regeneration of accepted safety catalog, 24 scenarios (18 LOCAL, 6 PLATFORM_LAB), eight negative cases, exit 0 and clean Git. All scenarios DENIED, execution NOT_TESTED.

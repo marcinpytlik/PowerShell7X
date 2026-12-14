@@ -37,8 +37,8 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.4 Runtime evidence — IN PROGRESS.
 - 01C.4a Runtime architecture & evidence schema — VERIFIED (both Windows engines, 14 negative cases each).
 - 01C.4b Safety classification — VERIFIED (188 denied, 12 fixtures, 3 negative cases).
-- 01C.4c Selected training scenarios — IMPLEMENTED, local tests NOT RUN.
-- 01C.4d Controlled execution — PLANNED.
+- 01C.4c Selected training scenarios — VERIFIED (24 scenarios, eight negative cases).
+- 01C.4d Controlled execution — IMPLEMENTED, local tests NOT RUN.
 - 01C.4e Cross-platform tests — PLANNED.
 - 01C.4f Runtime report & acceptance — PLANNED.
 

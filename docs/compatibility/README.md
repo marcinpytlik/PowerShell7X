@@ -39,3 +39,5 @@ Runtime NOT_TESTED.
 - [01C.4b — Runtime Safety](RUNTIME-SAFETY.md)
 
 - [01C.4c — Training Runtime Scenarios](TRAINING-RUNTIME-SCENARIOS.md)
+
+- [01C.4d — Controlled Training Execution](CONTROLLED-TRAINING-EXECUTION.md)

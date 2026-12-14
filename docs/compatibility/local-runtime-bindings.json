@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "mode": "REVIEWED_LOCAL_FIXTURES",
+  "network": "NO_NETWORK_CALLS",
+  "bindings": [
+    {
+      "id": "RT01",
+      "path": "demos/Runtime/RT01-DateAndTime.ps1",
+      "assertionId": "YEAR_MONTH_DAY",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Date"
+      ]
+    },
+    {
+      "id": "RT02",
+      "path": "demos/Runtime/RT02-TimeSpan.ps1",
+      "assertionId": "TOTAL_SECONDS",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "New-TimeSpan"
+      ]
+    },
+    {
+      "id": "RT03",
+      "path": "demos/Runtime/RT03-Random.ps1",
+      "assertionId": "INTEGER_IN_RANGE",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Random"
+      ]
+    },
+    {
+      "id": "RT04",
+      "path": "demos/Runtime/RT04-JsonSerialization.ps1",
+      "assertionId": "JSON_FIELDS",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "ConvertTo-Json",
+        "ConvertFrom-Json"
+      ]
+    },
+    {
+      "id": "RT05",
+      "path": "demos/Runtime/RT05-CsvSerialization.ps1",
+      "assertionId": "CSV_ROWS",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "ConvertTo-Csv",
+        "ConvertFrom-Csv"
+      ]
+    },
+    {
+      "id": "RT06",
+      "path": "demos/Runtime/RT06-CliXml.ps1",
+      "assertionId": "FILE_AND_ROUNDTRIP",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Join-Path",
+        "Export-Clixml",
+        "Import-Clixml"
+      ]
+    },
+    {
+      "id": "RT07",
+      "path": "demos/Runtime/RT07-CsvRoundtrip.ps1",
+      "assertionId": "CSV_ROUNDTRIP",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Join-Path",
+        "Export-Csv",
+        "Import-Csv"
+      ]
+    },
+    {
+      "id": "RT08",
+      "path": "demos/Runtime/RT08-Navigation.ps1",
+      "assertionId": "LOCATION_RESTORED",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Location",
+        "Set-Location"
+      ]
+    },
+    {
+      "id": "RT09",
+      "path": "demos/Runtime/RT09-CreateDirectory.ps1",
+      "assertionId": "DIRECTORY_EXISTS",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Join-Path",
+        "New-Item"
+      ]
+    },
+    {
+      "id": "RT10",
+      "path": "demos/Runtime/RT10-RenameFile.ps1",
+      "assertionId": "RENAME_PRESERVES_CONTENT",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Join-Path",
+        "Rename-Item"
+      ]
+    },
+    {
+      "id": "RT11",
+      "path": "demos/Runtime/RT11-ReadContent.ps1",
+      "assertionId": "LINES_EQUAL",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Join-Path",
+        "Get-Content"
+      ]
+    },
+    {
+      "id": "RT12",
+      "path": "demos/Runtime/RT12-WriteOutput.ps1",
+      "assertionId": "TEXT_EQUAL",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Join-Path",
+        "Out-File"
+      ]
+    },
+    {
+      "id": "RT13",
+      "path": "demos/Runtime/RT13-Alias.ps1",
+      "assertionId": "ALIAS_TARGET",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Alias"
+      ]
+    },
+    {
+      "id": "RT14",
+      "path": "demos/Runtime/RT14-VariableScope.ps1",
+      "assertionId": "VARIABLE_VALUE",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Variable"
+      ]
+    },
+    {
+      "id": "RT15",
+      "path": "demos/Runtime/RT15-ObjectInspection.ps1",
+      "assertionId": "PROPERTY_PRESENT",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Member"
+      ]
+    },
+    {
+      "id": "RT16",
+      "path": "demos/Runtime/RT16-Process.ps1",
+      "assertionId": "PID_MATCH",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Get-Process"
+      ]
+    },
+    {
+      "id": "RT18",
+      "path": "demos/Runtime/RT18-Pipeline.ps1",
+      "assertionId": "PIPELINE_RESULT",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path",
+        "Where-Object"
+      ]
+    },
+    {
+      "id": "RT24",
+      "path": "demos/Runtime/RT24-ErrorHandling.ps1",
+      "assertionId": "ERROR_CAUGHT",
+      "commands": [
+        "Set-StrictMode",
+        "Test-Path"
+      ]
+    }
+  ]
+}
