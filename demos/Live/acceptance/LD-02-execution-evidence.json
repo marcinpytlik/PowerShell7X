@@ -164,12 +164,12 @@
       "runs": [
         {
           "run": 1,
-          "durationMs": 39412,
+          "durationMs": null,
           "exitCode": 0
         },
         {
           "run": 2,
-          "durationMs": 39781,
+          "durationMs": null,
           "exitCode": 0
         }
       ],
@@ -180,12 +180,12 @@
       "runs": [
         {
           "run": 1,
-          "durationMs": 1940,
+          "durationMs": null,
           "exitCode": 0
         },
         {
           "run": 2,
-          "durationMs": 1492,
+          "durationMs": null,
           "exitCode": 0
         }
       ],
@@ -196,12 +196,12 @@
       "runs": [
         {
           "run": 1,
-          "durationMs": 2262,
+          "durationMs": null,
           "exitCode": 0
         },
         {
           "run": 2,
-          "durationMs": 2007,
+          "durationMs": null,
           "exitCode": 0
         }
       ],
@@ -212,12 +212,12 @@
       "runs": [
         {
           "run": 1,
-          "durationMs": 1675,
+          "durationMs": null,
           "exitCode": 0
         },
         {
           "run": 2,
-          "durationMs": 1753,
+          "durationMs": null,
           "exitCode": 0
         }
       ],
@@ -228,12 +228,12 @@
       "runs": [
         {
           "run": 1,
-          "durationMs": 1397,
+          "durationMs": null,
           "exitCode": 0
         },
         {
           "run": 2,
-          "durationMs": 1364,
+          "durationMs": null,
           "exitCode": 0
         }
       ],
@@ -502,6 +502,7 @@
     "001–005 executed once",
     "030 executed in current process; timings and native exit codes not recorded",
     "Cleanup checks detect new matching temporary directories only",
-    "No independent reproduction by assistant"
+    "No independent reproduction by assistant",
+    "LD-02C whole-demo durations 011–015 withdrawn because exact source measurements were not independently recoverable at release preparation; execution status retained."
   ]
 }
