@@ -39,7 +39,7 @@ Przypięty commit upstream pozostaje niezmienny. Aktualizacja wymaga nowej wersj
 - 01C.4b Safety classification — VERIFIED (188 denied, 12 fixtures, 3 negative cases).
 - 01C.4c Selected training scenarios — VERIFIED (24 scenarios, eight negative cases).
 - 01C.4d Controlled execution — VERIFIED (18 Windows local assertions, six blocked).
-- 01C.4e Cross-platform tests — IMPLEMENTED, local tests NOT RUN.
-- 01C.4f Runtime report & acceptance — PLANNED.
+- 01C.4e Cross-platform tests — VERIFIED (54 PASS, 15 BLOCKED, 3 SKIPPED, five negative cases).
+- 01C.4f Runtime report & acceptance — IMPLEMENTED, local tests NOT RUN.
 
 Scope reduced from twelve to six steps to prioritize training delivery; deferred universal runtime features are not required for this course.

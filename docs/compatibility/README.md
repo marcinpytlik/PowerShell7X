@@ -4,7 +4,7 @@
 - [01C.1a — Normalization](NORMALIZATION.md)
 - [Akceptacja 01C.1a](../acceptance/PHASE-01C1A.md)
 
-Runtime NOT_TESTED.
+Historical static/discovery runtime remains NOT_TESTED. Selected training fixtures have separate observed results in 01C.4e.
 
 - [01C.1b — Encoding-safe reader](ENCODING-SAFE-GIT-READER.md)
 
@@ -43,3 +43,5 @@ Runtime NOT_TESTED.
 - [01C.4d — Controlled Training Execution](CONTROLLED-TRAINING-EXECUTION.md)
 
 - [01C.4e — Cross-platform Training Tests](CROSS-PLATFORM-TRAINING.md)
+
+- [01C.4f — Runtime Compatibility Report](RUNTIME-COMPATIBILITY-REPORT.md)
