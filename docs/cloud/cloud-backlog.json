@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "scope": "COURSE_CLOUD_MODERNIZATION_BACKLOG",
+  "tasks": [
+    {
+      "id": "CBK01",
+      "findingId": "AZ01",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK13",
+      "permissionIds": [],
+      "title": "Reviewed host provisioning",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "prerequisites": "Isolated local fixture and approved module/host manifest; no cloud access required.",
+      "costControl": "No cloud consumption or purchase.",
+      "acceptance": "Approved installer/package and provenance; no admin download-and-evaluate.",
+      "denial": "Reject unapproved installer or hash.",
+      "cleanup": "Remove temporary installer staging only.",
+      "fallback": "Review synthetic package manifest.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK02",
+      "findingId": "AZ02",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK13",
+      "permissionIds": [],
+      "title": "Pinned Az modules",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "prerequisites": "Isolated local fixture and approved module/host manifest; no cloud access required.",
+      "costControl": "No cloud consumption or purchase.",
+      "acceptance": "Pin supported versions/dependencies; verify imports on Windows and Linux and command origins.",
+      "denial": "Reject missing or different version.",
+      "cleanup": "Remove lab-owned staging; no host-wide uninstall.",
+      "fallback": "Compare synthetic module inventory.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK03",
+      "findingId": "AZ03",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK13",
+      "permissionIds": [
+        "AP01"
+      ],
+      "title": "Explicit Azure context",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Verify MFA sign-in and exact tenant/subscription; process-local context.",
+      "denial": "Reject wrong tenant or subscription before mutation.",
+      "cleanup": "Disconnect dedicated context; no shared token-cache deletion.",
+      "fallback": "Compare synthetic context IDs.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK04",
+      "findingId": "AZ04",
+      "module": "M09",
+      "priority": "P2",
+      "securityTask": "SBK13",
+      "permissionIds": [
+        "AP01",
+        "AP07"
+      ],
+      "title": "Cloud Shell mode",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Record shell mode, modules, context and storage consequences; instructor handles registration.",
+      "denial": "Reject unapproved subscription or persistent storage.",
+      "cleanup": "Close session; remove only separately approved lab storage.",
+      "fallback": "Compare ephemeral and persistent manifests.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK05",
+      "findingId": "AZ05",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK14",
+      "permissionIds": [
+        "AP01"
+      ],
+      "title": "Assigned resource scope",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Verify exact RG ID and lab ownership, even in nonempty subscription.",
+      "denial": "Reject unrelated RG.",
+      "cleanup": "Leave unrelated resources untouched; close session.",
+      "fallback": "Filter synthetic RG inventory.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK06",
+      "findingId": "AZ06",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK14",
+      "permissionIds": [
+        "AP02"
+      ],
+      "title": "Instructor resource provisioning",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Unique RG, approved region, tags, scoped student role; instructor provisions.",
+      "denial": "Reject student attempt at provisioning outside scope.",
+      "cleanup": "Revoke temporary grants; instructor-approved RG cleanup.",
+      "fallback": "Review fake provisioning manifest.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK07",
+      "findingId": "AZ07",
+      "module": "M09",
+      "priority": "P2",
+      "securityTask": "SBK13",
+      "permissionIds": [
+        "AP03",
+        "AP07"
+      ],
+      "title": "VM image and quota",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Consistent narrative and explicit approved image/SKU; region, quota and cost estimate checked.",
+      "denial": "Reject unavailable or unapproved image/SKU.",
+      "cleanup": "No deployment on failed preflight; approved cleanup if created.",
+      "fallback": "Validate synthetic SKU and quota table.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK08",
+      "findingId": "AZ08",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK13",
+      "permissionIds": [
+        "AP03",
+        "AP04",
+        "AP07"
+      ],
+      "title": "Private VM networking",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "No public IP or public inbound RDP; approved private access, cost review.",
+      "denial": "Reject public inbound exposure or unapproved subnet.",
+      "cleanup": "Remove approved lab networking dependencies after VM cleanup.",
+      "fallback": "Review synthetic network/NSG design.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK09",
+      "findingId": "AZ09",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK14",
+      "permissionIds": [
+        "AP05",
+        "AP07"
+      ],
+      "title": "Verify VM deallocation",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Observe deallocated state; account for remaining storage/network costs.",
+      "denial": "Reject guest shutdown as proof of deallocation.",
+      "cleanup": "Verify residual resources and delayed billing.",
+      "fallback": "Classify synthetic VM states.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK10",
+      "findingId": "AZ10",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK14",
+      "permissionIds": [
+        "AP03",
+        "AP07"
+      ],
+      "title": "Safe disk attachment",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Exact VM ID, approved disk SKU/size, free LUN; verify resulting attachment.",
+      "denial": "Reject occupied LUN, wrong VM or quota violation.",
+      "cleanup": "Detach/delete only approved lab data disk if safe; verify.",
+      "fallback": "Validate synthetic disk/LUN records.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK11",
+      "findingId": "AZ11",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK14",
+      "permissionIds": [
+        "AP06",
+        "AP07"
+      ],
+      "title": "Guarded RG cleanup",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Instructor approves exact RG ID, ownership, inventory and dependencies; verify absence and residual charges.",
+      "denial": "Reject mismatch, missing approval, lock or unknown dependency.",
+      "cleanup": "Delete only approved disposable RG; deletion irreversible, no rollback promise.",
+      "fallback": "Simulate cleanup decision on fake IDs.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK12",
+      "findingId": "AZ12",
+      "module": "M09",
+      "priority": "P1",
+      "securityTask": "SBK13",
+      "permissionIds": [
+        "AP03"
+      ],
+      "title": "Disposable VM credentials",
+      "environment": "AZURE_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved subscription/RG, explicit context, tested module pins and task permissions; approved region/quota/budget where relevant.",
+      "costControl": "Instructor-approved estimate and time limit before any billable action; budget alerts are not a spending cap; review residual charges.",
+      "acceptance": "Unique credentials via protected prompt; no plaintext in files/logs.",
+      "denial": "Reject literal or shared credential fixtures.",
+      "cleanup": "Revoke/dispose lab credentials and remove owned secret artifacts.",
+      "fallback": "Use dummy credential metadata, no actual secret.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK13",
+      "findingId": "M36501",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP01",
+        "MP08",
+        "MP09",
+        "MP10",
+        "MP11"
+      ],
+      "title": "Separated tenant identities",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Instructor provisions tenant; student task-specific role; dedicated tenant; verify actual permissions.",
+      "denial": "Reject routine Global Administrator student context.",
+      "cleanup": "Remove temporary grants; preserve recovery account.",
+      "fallback": "Compare synthetic role matrix.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK14",
+      "findingId": "M36502",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK15",
+      "permissionIds": [
+        "MP01",
+        "MP03",
+        "MP04",
+        "MP05",
+        "MP06",
+        "MP07"
+      ],
+      "title": "Graph task consent",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Inspect actual task-specific delegated scopes and consent; no unused broad write scopes.",
+      "denial": "Reject extra/unapproved scope or wrong tenant.",
+      "cleanup": "Disconnect; instructor revokes only lab-owned consent.",
+      "fallback": "Compare synthetic granted-scope sets.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK15",
+      "findingId": "M36503",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [],
+      "title": "Pinned Graph modules",
+      "environment": "LOCAL_FIXTURE",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "prerequisites": "Isolated local fixture and approved module/host manifest; no cloud access required.",
+      "costControl": "No cloud consumption or purchase.",
+      "acceptance": "Reviewed Graph v1.0 submodules in supported host, no elevation by default.",
+      "denial": "Reject missing dependency or mismatched module version.",
+      "cleanup": "Remove only lab-owned staging.",
+      "fallback": "Compare synthetic module manifest.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK16",
+      "findingId": "M36504",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP02",
+        "MP01"
+      ],
+      "title": "Explicit verified domain",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Instructor supplies approved domain and tenant ID; capture created user ID.",
+      "denial": "Reject wrong tenant or domain.",
+      "cleanup": "Disconnect and remove only created user via approved cleanup.",
+      "fallback": "Validate synthetic tenant/domain records.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK17",
+      "findingId": "M36505",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP01"
+      ],
+      "title": "Protected lab credentials",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Unique temporary credentials, protected instructor workflow, no recorded plaintext.",
+      "denial": "Reject literal credentials or shared credential files.",
+      "cleanup": "Revoke temporary credentials and remove owned secret artifacts.",
+      "fallback": "Inspect dummy password-profile schema without real secrets.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK18",
+      "findingId": "M36506",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK16",
+      "permissionIds": [
+        "MP08"
+      ],
+      "title": "Remove routine GA assignment",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Ordinary user and scoped role by default; optional privileged lab separate and instructor-only.",
+      "denial": "Reject student role assignment and unexpected privileged grant.",
+      "cleanup": "Remove temporary approved role grants; preserve recovery account.",
+      "fallback": "Compare synthetic directory role assignments.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK19",
+      "findingId": "M36507",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK15",
+      "permissionIds": [
+        "MP03",
+        "MP04",
+        "MP05",
+        "MP12"
+      ],
+      "title": "License and service plan preflight",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Verify usage location, available units, SKU and enabled service plans; no automatic purchase.",
+      "denial": "Reject unavailable SKU or absent required service plan.",
+      "cleanup": "Remove only lab-assigned licenses after dependency review.",
+      "fallback": "Evaluate synthetic SKU and service plan table.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK20",
+      "findingId": "M36508",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK15",
+      "permissionIds": [
+        "MP06",
+        "MP07"
+      ],
+      "title": "Group identity by ID",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Capture exact group/user IDs; ordinary non-role-assignable group; verify membership.",
+      "denial": "Reject duplicate name selection or role-assignable group.",
+      "cleanup": "Remove only approved lab membership/group.",
+      "fallback": "Compare synthetic group IDs and types.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK21",
+      "findingId": "M36509",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP09"
+      ],
+      "title": "Pinned Exchange process",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Separate supported module process; scoped recipient RBAC and approved tenant.",
+      "denial": "Reject wrong tenant or missing approved cmdlet role.",
+      "cleanup": "Disconnect EXO; remove only lab-owned staging.",
+      "fallback": "Review synthetic command and role inventory.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK22",
+      "findingId": "M36510",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP09"
+      ],
+      "title": "Room mailbox and booking",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Unique mailbox, approved calendar settings, licensed sender; verify booking.",
+      "denial": "Reject unrelated mailbox or missing license.",
+      "cleanup": "Cancel lab meeting; remove approved mailbox subject to retention.",
+      "fallback": "Evaluate synthetic booking results.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK23",
+      "findingId": "M36511",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP10"
+      ],
+      "title": "Explicit SharePoint admin URL",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Approved admin endpoint and tenant identity; no domain-derived assumption.",
+      "denial": "Reject unapproved host/tenant.",
+      "cleanup": "Disconnect SPO; no site mutation on failed preflight.",
+      "fallback": "Validate synthetic URL allowlist.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK24",
+      "findingId": "M36512",
+      "module": "M10",
+      "priority": "P2",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP10"
+      ],
+      "title": "Modern SharePoint provisioning",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Supported template, unique URL/owner, bounded polling, approved quota policy.",
+      "denial": "Reject unsupported template or duplicate URL; timeout is not success.",
+      "cleanup": "Remove only approved site respecting retention and soft delete.",
+      "fallback": "Evaluate synthetic site state transitions.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK25",
+      "findingId": "M36513",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP11"
+      ],
+      "title": "Pinned Teams process",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Separate approved module process and command origins; avoid blanket clobber.",
+      "denial": "Reject unexpected module source or wrong tenant.",
+      "cleanup": "Disconnect Teams; remove only lab-owned staging.",
+      "fallback": "Review fake module manifest.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK26",
+      "findingId": "M36514",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP11"
+      ],
+      "title": "Team membership by GroupId",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Capture exact GroupId and owner; private disposable team; verify membership.",
+      "denial": "Reject unknown team or unauthorized membership operation.",
+      "cleanup": "Remove approved membership/team; avoid duplicate group deletion.",
+      "fallback": "Compare synthetic team and membership records.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK27",
+      "findingId": "M36515",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP12",
+        "MP11"
+      ],
+      "title": "Teams entitlement and readiness",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Verify enabled Teams service plan, policy and readiness; harmless synthetic post.",
+      "denial": "Reject absent plan or external/nonlab target.",
+      "cleanup": "Remove lab post where supported; approved team cleanup.",
+      "fallback": "Evaluate synthetic entitlement and readiness.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "CBK28",
+      "findingId": "M36516",
+      "module": "M10",
+      "priority": "P1",
+      "securityTask": "SBK17",
+      "permissionIds": [
+        "MP01",
+        "MP05",
+        "MP07",
+        "MP08",
+        "MP09",
+        "MP10",
+        "MP11"
+      ],
+      "title": "Retention-aware tenant cleanup",
+      "environment": "M365_LAB",
+      "targetPhases": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "10"
+      ],
+      "prerequisites": "Dedicated approved tenant, exact identity/target, tested host/module pins and task permissions; verify required service plans and available seats.",
+      "costControl": "Confirm existing entitlement and available seats; no automatic purchase or paid add-on activation.",
+      "acceptance": "Instructor approves exact IDs and dependency order; disconnect all workloads; verify residual grants and objects.",
+      "denial": "Reject unknown ownership, shared consent or recovery account target.",
+      "cleanup": "Remove only lab-owned resources/grants; respect retention, soft delete; no permanent deletion promise.",
+      "fallback": "Simulate dependency-aware cleanup registry.",
+      "gate": "INSTRUCTOR_APPROVAL_BEFORE_STATE_CHANGE",
+      "status": "PLANNED",
+      "execution": "NOT_TESTED"
+    }
+  ]
+}
