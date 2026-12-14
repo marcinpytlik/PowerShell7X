@@ -10,7 +10,8 @@ param(
     [string]$ServerInstance = $env:SQLMANIAK_LAB_SQL_INSTANCE,
     [ValidateNotNullOrEmpty()][string]$Database = 'master',
     [PSCredential]$Credential,
-    [switch]$TrustLabCertificate
+    [switch]$TrustLabCertificate,
+    [switch]$PassThru
 )
 
 $ErrorActionPreference = 'Stop'
@@ -52,7 +53,9 @@ SELECT
     DB_NAME() AS DatabaseName,
     CONNECTIONPROPERTY('net_transport') AS NetTransport,
     CONNECTIONPROPERTY('auth_scheme') AS AuthScheme,
-    @@SPID AS SessionId;
+    @@SPID AS SessionId,
+    IS_SRVROLEMEMBER('sysadmin') AS IsSysadmin,
+    IS_ROLEMEMBER('db_owner') AS IsDbOwner;
 SELECT name, state_desc, compatibility_level
 FROM sys.databases
 ORDER BY database_id;
@@ -62,8 +65,30 @@ $Tables = @(Invoke-Sqlcmd @SqlParams -Query $Query -OutputAs DataTables)
 if ($Tables.Count -ne 2 -or $Tables[0].Rows.Count -ne 1 -or $Tables[1].Rows.Count -lt 1) {
     throw 'Unexpected SQL health check result shape.'
 }
+$Connection = $Tables[0].Rows[0]
+$Report = [pscustomobject]@{
+    Connection = [pscustomobject]@{
+        ProductVersion = [string]$Connection.ProductVersion
+        Edition = [string]$Connection.Edition
+        LoginName = [string]$Connection.LoginName
+        DatabaseName = [string]$Connection.DatabaseName
+        NetTransport = [string]$Connection.NetTransport
+        AuthScheme = [string]$Connection.AuthScheme
+        SessionId = [int]$Connection.SessionId
+        IsSysadmin = $Connection.IsSysadmin
+        IsDbOwner = $Connection.IsDbOwner
+    }
+    VisibleDatabases = @(foreach ($Row in $Tables[1].Rows) {
+        [pscustomobject]@{ Name = [string]$Row.name; State = [string]$Row.state_desc; CompatibilityLevel = [int]$Row.compatibility_level }
+    })
+    AuthenticationRequested = if ($null -ne $Credential) { 'SQL' } else { 'Integrated' }
+    EncryptionRequested = 'Mandatory'
+    CertificateValidationRequested = (-not $TrustLabCertificate)
+}
+if ($PassThru) { return $Report }
 Write-Host '=== SQL SERVER / CONNECTION ==='
-$Tables[0] | Format-List | Out-Host
+$Report.Connection | Format-List | Out-Host
 Write-Host '=== VISIBLE DATABASES ==='
-$Tables[1] | Format-Table -AutoSize | Out-Host
+$Report.VisibleDatabases | Format-Table -AutoSize | Out-Host
+$Report | Select-Object AuthenticationRequested,EncryptionRequested,CertificateValidationRequested | Format-List | Out-Host
 Write-Host 'SQL HEALTH CHECK: PASS'
