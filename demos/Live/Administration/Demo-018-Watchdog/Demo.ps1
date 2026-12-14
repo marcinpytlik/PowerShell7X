@@ -1,17 +1,30 @@
 #Requires -Version 7.6
-<#
-.SYNOPSIS
-    Symuluj awarię usługi i decyzję o reakcji bez restartowania prawdziwych usług.
-.NOTES
-    Duration: 6 minutes. Training draft.
-#>
+[CmdletBinding()]
+param([switch]$PassThru)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$services=@(
-    [pscustomobject]@{ Name='LabWeb'; Status='Running' }
-    [pscustomobject]@{ Name='LabWorker'; Status='Stopped' }
+
+$Fixtures = @(
+    [pscustomobject]@{ Name = 'LabWeb'; Status = 'Running'; ExpectedRunning = $true }
+    [pscustomobject]@{ Name = 'LabWorker'; Status = 'Stopped'; ExpectedRunning = $true }
+    [pscustomobject]@{ Name = 'LabOptional'; Status = 'Stopped'; ExpectedRunning = $false }
+    [pscustomobject]@{ Name = 'LabStarting'; Status = 'StartPending'; ExpectedRunning = $true }
 )
-foreach ($service in $services) {
-    [pscustomobject]@{ Name=$service.Name; Status=$service.Status; Action=if ($service.Status -eq 'Stopped') { 'Would restart' } else { 'None' } }
+$Simulation = @(foreach ($Service in $Fixtures) {
+    $Decision = if ($Service.Status -eq 'Running') { 'None' }
+    elseif (-not $Service.ExpectedRunning) { 'None' }
+    elseif ($Service.Status -eq 'Stopped') { 'Would restart' }
+    else { 'Wait and recheck' }
+    [pscustomobject]@{ Name = $Service.Name; Status = $Service.Status; ExpectedRunning = $Service.ExpectedRunning; Action = $Decision }
+})
+$Observed = @()
+if ($IsWindows) {
+    $Observed = @(Get-Service | Select-Object -First 5 Name, Status, StartType)
 }
-if ($IsWindows) { Get-Service | Select-Object -First 5 Name,Status }
+$Report = [pscustomobject]@{ Simulation = $Simulation; ObservedServices = $Observed; ChangesPerformed = 0 }
+if ($PassThru) { return $Report }
+Write-Host '=== SIMULATION ONLY ==='
+$Simulation | Format-Table -AutoSize | Out-Host
+Write-Host '=== REAL SERVICES: READ ONLY ==='
+$Observed | Format-Table -AutoSize | Out-Host
+Write-Host 'No service changes performed.'
