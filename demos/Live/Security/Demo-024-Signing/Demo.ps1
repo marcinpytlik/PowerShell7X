@@ -15,7 +15,7 @@ try {
     $Unsigned = Get-AuthenticodeSignature -LiteralPath $File
     $Runtime = Get-AuthenticodeSignature -LiteralPath (Join-Path $PSHOME 'pwsh.exe')
     if ([string]$Unsigned.Status -ne 'NotSigned') { throw 'Expected unsigned fixture' }
-    $Optional = [pscustomobject]@{ Status = 'SKIP'; SignedStatus = $null; TamperedStatus = $null; HashChanged = $null }
+    $Optional = [pscustomobject]@{ Status = 'SKIP'; SignedStatus = $null; TrustEvidence = $null; SignerMatches = $null; SignatureBlockPresent = $null; TamperedStatus = $null; HashChanged = $null }
     if ($null -ne $LabCertificate) {
         if (-not $LabCertificate.HasPrivateKey) { throw 'Lab certificate requires private key' }
         $Now = Get-Date
@@ -25,16 +25,40 @@ try {
         $Signed = Set-AuthenticodeSignature -LiteralPath $File -Certificate $LabCertificate -HashAlgorithm SHA256
         $Before = Get-AuthenticodeSignature -LiteralPath $File
         if ($null -eq $Before.SignerCertificate -or $Before.SignerCertificate.Thumbprint -ne $LabCertificate.Thumbprint) { throw 'Signature not created with requested certificate' }
-        if ([string]$Before.Status -notin @('Valid','NotTrusted')) { throw "Unexpected signature status: $($Before.Status)" }
+        $Text = Get-Content -LiteralPath $File -Raw
+        $BlockPresent = $Text.Contains('# SIG # Begin signature block') -and $Text.Contains('# SIG # End signature block')
+        if (-not $BlockPresent -or [string]$Before.SignatureType -ne 'Authenticode') { throw 'Authenticode signature evidence missing' }
+        if ([string]$Signed.Status -ne [string]$Before.Status) { throw 'Signing and verification statuses differ' }
+        $TrustEvidence = 'WindowsValid'
+        if ([string]$Before.Status -ne 'Valid') {
+            # Independently corroborate the untrusted-root condition, without changing trust.
+            # This diagnostic chain check does not perform revocation validation or prove
+            # that the native Authenticode HRESULT was CERT_E_UNTRUSTEDROOT.
+            if ([string]$Before.Status -notin @('NotTrusted','UnknownError')) { throw "Unexpected signature status: $($Before.Status): $($Before.StatusMessage)" }
+            if ($LabCertificate.Subject -cne $LabCertificate.Issuer) { throw 'Untrusted test requires a self-issued lab certificate' }
+            $Chain = [Security.Cryptography.X509Certificates.X509Chain]::new()
+            try {
+                $Chain.ChainPolicy.RevocationMode = [Security.Cryptography.X509Certificates.X509RevocationMode]::NoCheck
+                $Chain.ChainPolicy.DisableCertificateDownloads = $true
+                $Chain.ChainPolicy.ApplicationPolicy.Add([Security.Cryptography.Oid]::new('1.3.6.1.5.5.7.3.3')) | Out-Null
+                $ChainValid = $Chain.Build($Before.SignerCertificate)
+                $Flags = @($Chain.ChainStatus | ForEach-Object { [string]$_.Status } | Where-Object { $_ -ne 'NoError' })
+                if ($ChainValid -or $Flags.Count -ne 1 -or $Flags[0] -ne 'UntrustedRoot' -or
+                    $Chain.ChainElements.Count -ne 1 -or $Chain.ChainElements[0].Certificate.Thumbprint -ne $LabCertificate.Thumbprint) {
+                    throw "Untrusted-root evidence insufficient: $($Before.Status); chain: $($Flags -join ', '); $($Before.StatusMessage)"
+                }
+                $TrustEvidence = 'UntrustedRootCorroborated'
+            }
+            finally { $Chain.Dispose() }
+        }
         $BeforeHash = (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash
         # Change only the script body, preserving the signature block.
-        $Text = Get-Content -LiteralPath $File -Raw
         if (-not $Text.Contains('Write-Output 42')) { throw 'Fixture body missing' }
         Set-Content -LiteralPath $File -Value ($Text.Replace('Write-Output 42','Write-Output 43')) -NoNewline
         $After = Get-AuthenticodeSignature -LiteralPath $File
         $AfterHash = (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash
         if ([string]$After.Status -ne 'HashMismatch' -or $BeforeHash -eq $AfterHash) { throw "Tamper validation failed: $($After.Status)" }
-        $Optional = [pscustomobject]@{ Status = 'PASS'; SignedStatus = [string]$Before.Status; TamperedStatus = [string]$After.Status; HashChanged = $true }
+        $Optional = [pscustomobject]@{ Status = 'PASS'; SignedStatus = [string]$Before.Status; TrustEvidence = $TrustEvidence; SignerMatches = $true; SignatureBlockPresent = $BlockPresent; TamperedStatus = [string]$After.Status; HashChanged = $true }
     }
     $Report = [pscustomobject]@{ UnsignedStatus = [string]$Unsigned.Status; RuntimeStatus = [string]$Runtime.Status; OptionalSigning = $Optional }
 }
