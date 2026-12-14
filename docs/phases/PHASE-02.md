@@ -4,8 +4,8 @@ Baseline: zaakceptowana Phase 01, merge 15e2500 (PR #8), raportowana regresja ma
 
 | Etap | Zakres | Status |
 |---|---|---|
-| 02A | Course Architecture & Learning Objectives | IMPLEMENTED |
-| 02B | Module Design & Training Tracks | PLANNED |
+| 02A | Course Architecture & Learning Objectives | VERIFIED |
+| 02B | Module Design & Training Tracks | IMPLEMENTED |
 | 02C | Demonstrations & Laboratory Architecture | PLANNED |
 | 02D | Assessment & Training Delivery Model | PLANNED |
 | 02E | Architecture Acceptance | PLANNED |

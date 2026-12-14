@@ -1,0 +1,2996 @@
+{
+  "schemaVersion": 1,
+  "scope": "MODULE_DESIGN_AND_TRAINING_TRACKS",
+  "baselineCommit": "6354a3451dd3577bd2789e98b9ec590f57efd6f1",
+  "baselineTree": "cc6f85ff4dc0a88a53ab75e83594fb488ca51121",
+  "architectureBlob": "58bc3fa71f9f8d46ae1d085c1fb8844db25aef7b",
+  "replacementRulesBlob": "05fb8f2b2cbdcea1aeadc6f1e4c6981afa1cbeb5",
+  "tracks": [
+    {
+      "id": "STANDARD",
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "days": 5,
+      "minutes": 1800,
+      "requires": [],
+      "profile": "LAB-CORE + LAB-WINDOWS for full Windows objectives; Azure/M365 offline only"
+    },
+    {
+      "id": "ADVANCED",
+      "modules": [
+        "M12",
+        "M13",
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "days": 3,
+      "minutes": 1080,
+      "requires": [
+        "M07"
+      ],
+      "profile": "LAB-CORE; pinned Pester/PSScriptAnalyzer required"
+    },
+    {
+      "id": "SECURITY_API",
+      "modules": [
+        "M17",
+        "M18"
+      ],
+      "days": 2,
+      "minutes": 720,
+      "requires": [
+        "M07",
+        "M12",
+        "M14"
+      ],
+      "profile": "LAB-CORE; isolated synthetic vault and loopback HTTP"
+    },
+    {
+      "id": "DEVOPS",
+      "modules": [
+        "M19"
+      ],
+      "days": 1,
+      "minutes": 360,
+      "requires": [
+        "M15",
+        "M16"
+      ],
+      "profile": "LAB-CORE; local Git, offline workflow design"
+    },
+    {
+      "id": "SQL",
+      "modules": [
+        "M20"
+      ],
+      "days": 2,
+      "minutes": 720,
+      "requires": [
+        "M13",
+        "M17"
+      ],
+      "profile": "LAB-CORE + LAB-CROSSPLATFORM with approved SQL Server Developer; no live production"
+    }
+  ],
+  "modules": [
+    {
+      "id": "M01",
+      "title": "Fundamenty PowerShell",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "01"
+      ],
+      "dependsOn": [],
+      "parentObjective": "M01-LO01",
+      "track": "STANDARD",
+      "minutes": 140,
+      "lessons": [
+        {
+          "id": "M01-L01",
+          "title": "Host i pomoc",
+          "objective": "Rozpoznaje host i składnię",
+          "parentObjective": "M01-LO01",
+          "commands": [
+            {
+              "name": "Get-Host",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-Command",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-Help",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 20,
+            "practice": 20,
+            "total": 60
+          },
+          "evidence": "Rozpoznaje host i składnię; wynik ćwiczenia i obserwacja zgodności z kryteriami M01-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M01-L02",
+          "title": "Obiekty i diagnostyka",
+          "objective": "Odczytuje typy i właściwości oraz filtruje wynik",
+          "parentObjective": "M01-LO01",
+          "commands": [
+            {
+              "name": "Get-Member",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-Process",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-WinEvent",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 20,
+            "practice": 40,
+            "total": 80
+          },
+          "evidence": "Odczytuje typy i właściwości oraz filtruje wynik; wynik ćwiczenia i obserwacja zgodności z kryteriami M01-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M02",
+      "title": "Administracja lokalna i katalogowa",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "02"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "parentObjective": "M02-LO01",
+      "track": "STANDARD",
+      "minutes": 180,
+      "lessons": [
+        {
+          "id": "M02-L01",
+          "title": "System i sieć",
+          "objective": "Porównuje konfigurację sieci i stan usług",
+          "parentObjective": "M02-LO01",
+          "commands": [
+            {
+              "name": "Get-NetIPConfiguration",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-DnsClientServerAddress",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-Service",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 30,
+            "demo": 25,
+            "practice": 25,
+            "total": 80
+          },
+          "evidence": "Porównuje konfigurację sieci i stan usług; wynik ćwiczenia i obserwacja zgodności z kryteriami M02-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M02-L02",
+          "title": "AD i IIS",
+          "objective": "Projektuje ograniczoną zmianę OU lub IIS i rollback",
+          "parentObjective": "M02-LO01",
+          "commands": [
+            {
+              "name": "Get-ADUser",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-ADComputer",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-WindowsFeature",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 25,
+            "practice": 50,
+            "total": 100
+          },
+          "evidence": "Projektuje ograniczoną zmianę OU lub IIS i rollback; wynik ćwiczenia i obserwacja zgodności z kryteriami M02-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M03",
+      "title": "Potok i przetwarzanie obiektów",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "03A",
+        "03B"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "parentObjective": "M03-LO01",
+      "track": "STANDARD",
+      "minutes": 240,
+      "lessons": [
+        {
+          "id": "M03-L01",
+          "title": "Potok i filtrowanie",
+          "objective": "Rozróżnia filtrację projekcję i formatowanie",
+          "parentObjective": "M03-LO01",
+          "commands": [
+            {
+              "name": "Where-Object",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Select-Object",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Sort-Object",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Group-Object",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 35,
+            "demo": 30,
+            "practice": 35,
+            "total": 100
+          },
+          "evidence": "Rozróżnia filtrację projekcję i formatowanie; wynik ćwiczenia i obserwacja zgodności z kryteriami M03-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M03-L02",
+          "title": "Raporty i administracja",
+          "objective": "Eksportuje obiekty i projektuje bezpieczne filtry Windows",
+          "parentObjective": "M03-LO01",
+          "commands": [
+            {
+              "name": "Export-Csv",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "ConvertTo-Json",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-DhcpServerv4Scope",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-NetFirewallRule",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 35,
+            "demo": 30,
+            "practice": 75,
+            "total": 140
+          },
+          "evidence": "Eksportuje obiekty i projektuje bezpieczne filtry Windows; wynik ćwiczenia i obserwacja zgodności z kryteriami M03-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M04",
+      "title": "Providery i PSDrive",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "04"
+      ],
+      "dependsOn": [
+        "M01",
+        "M03"
+      ],
+      "parentObjective": "M04-LO01",
+      "track": "STANDARD",
+      "minutes": 120,
+      "lessons": [
+        {
+          "id": "M04-L01",
+          "title": "Providery i ścieżki",
+          "objective": "Rozpoznaje providery i buduje ścieżki",
+          "parentObjective": "M04-LO01",
+          "commands": [
+            {
+              "name": "Get-PSProvider",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-PSDrive",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Join-Path",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Test-Path",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 20,
+            "practice": 20,
+            "total": 60
+          },
+          "evidence": "Rozpoznaje providery i buduje ścieżki; wynik ćwiczenia i obserwacja zgodności z kryteriami M04-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M04-L02",
+          "title": "Izolowane operacje",
+          "objective": "Tworzy i usuwa własny PSDrive oraz rozpoznaje zakres SMB",
+          "parentObjective": "M04-LO01",
+          "commands": [
+            {
+              "name": "New-PSDrive",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Remove-PSDrive",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-SmbShare",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 15,
+            "demo": 15,
+            "practice": 30,
+            "total": 60
+          },
+          "evidence": "Tworzy i usuwa własny PSDrive oraz rozpoznaje zakres SMB; wynik ćwiczenia i obserwacja zgodności z kryteriami M04-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M05",
+      "title": "CIM i migracja WMI",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "05"
+      ],
+      "dependsOn": [
+        "M01",
+        "M03"
+      ],
+      "parentObjective": "M05-LO01",
+      "track": "STANDARD",
+      "minutes": 150,
+      "lessons": [
+        {
+          "id": "M05-L01",
+          "title": "CIM i WMI",
+          "objective": "Migruje odczyt WMI do CIM i rozpoznaje klasy",
+          "parentObjective": "M05-LO01",
+          "commands": [
+            {
+              "name": "Get-CimInstance",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-CimClass",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 25,
+            "practice": 20,
+            "total": 70
+          },
+          "evidence": "Migruje odczyt WMI do CIM i rozpoznaje klasy; wynik ćwiczenia i obserwacja zgodności z kryteriami M05-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M05-L02",
+          "title": "Sesje i metody",
+          "objective": "Analizuje wyniki metod i granice sesji",
+          "parentObjective": "M05-LO01",
+          "commands": [
+            {
+              "name": "New-CimSession",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Remove-CimSession",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Invoke-CimMethod",
+              "mode": "DESIGN_ONLY",
+              "execution": "NOT_TESTED",
+              "gate": "No invocation in standard lesson; separate approval and isolated test before promotion"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 20,
+            "practice": 35,
+            "total": 80
+          },
+          "evidence": "Analizuje wyniki metod i granice sesji; wynik ćwiczenia i obserwacja zgodności z kryteriami M05-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M06",
+      "title": "Zmienne, typy i kolekcje",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "06"
+      ],
+      "dependsOn": [
+        "M03"
+      ],
+      "parentObjective": "M06-LO01",
+      "track": "STANDARD",
+      "minutes": 150,
+      "lessons": [
+        {
+          "id": "M06-L01",
+          "title": "Typy i kolekcje",
+          "objective": "Rozróżnia typy tablice słowniki i listy",
+          "parentObjective": "M06-LO01",
+          "commands": [
+            {
+              "name": "Get-Member",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Measure-Object",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 20,
+            "practice": 20,
+            "total": 65
+          },
+          "evidence": "Rozróżnia typy tablice słowniki i listy; wynik ćwiczenia i obserwacja zgodności z kryteriami M06-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M06-L02",
+          "title": "Dane użytkowników",
+          "objective": "Waliduje i przetwarza syntetyczne rekordy",
+          "parentObjective": "M06-LO01",
+          "commands": [
+            {
+              "name": "Import-Csv",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "ForEach-Object",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-ADUser",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 15,
+            "practice": 50,
+            "total": 85
+          },
+          "evidence": "Waliduje i przetwarza syntetyczne rekordy; wynik ćwiczenia i obserwacja zgodności z kryteriami M06-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M07",
+      "title": "Skrypty i automatyzacja",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "07"
+      ],
+      "dependsOn": [
+        "M04",
+        "M06"
+      ],
+      "parentObjective": "M07-LO01",
+      "track": "STANDARD",
+      "minutes": 250,
+      "lessons": [
+        {
+          "id": "M07-L01",
+          "title": "Skrypty i parametry",
+          "objective": "Tworzy skrypt parametryzowany z walidacją",
+          "parentObjective": "M07-LO01",
+          "commands": [
+            {
+              "name": "Get-Content",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Import-Csv",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Write-Error",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 25,
+            "practice": 35,
+            "total": 85
+          },
+          "evidence": "Tworzy skrypt parametryzowany z walidacją; wynik ćwiczenia i obserwacja zgodności z kryteriami M07-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M07-L02",
+          "title": "Bezpieczne zmiany",
+          "objective": "Projektuje dry-run obsługę błędów i podpisywanie",
+          "parentObjective": "M07-LO01",
+          "commands": [
+            {
+              "name": "Get-AuthenticodeSignature",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Get-ExecutionPolicy",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Set-AuthenticodeSignature",
+              "mode": "DESIGN_ONLY",
+              "execution": "NOT_TESTED",
+              "gate": "No invocation in standard lesson; separate approval and isolated test before promotion"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 20,
+            "practice": 35,
+            "total": 80
+          },
+          "evidence": "Projektuje dry-run obsługę błędów i podpisywanie; wynik ćwiczenia i obserwacja zgodności z kryteriami M07-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M07-L03",
+          "title": "Integracja",
+          "objective": "Przetwarza dane generuje raport i sprząta fixtures",
+          "parentObjective": "M07-LO01",
+          "commands": [
+            {
+              "name": "Export-Csv",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Remove-Item",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 15,
+            "demo": 15,
+            "practice": 55,
+            "total": 85
+          },
+          "evidence": "Przetwarza dane generuje raport i sprząta fixtures; wynik ćwiczenia i obserwacja zgodności z kryteriami M07-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M08",
+      "title": "Remoting i granice tożsamości",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "08"
+      ],
+      "dependsOn": [
+        "M05",
+        "M07"
+      ],
+      "parentObjective": "M08-LO01",
+      "track": "STANDARD",
+      "minutes": 180,
+      "lessons": [
+        {
+          "id": "M08-L01",
+          "title": "Transport i tożsamość",
+          "objective": "Rozróżnia WSMan SSH Kerberos i double hop",
+          "parentObjective": "M08-LO01",
+          "commands": [
+            {
+              "name": "Get-PSSession",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "New-PSSession",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 30,
+            "demo": 25,
+            "practice": 25,
+            "total": 80
+          },
+          "evidence": "Rozróżnia WSMan SSH Kerberos i double hop; wynik ćwiczenia i obserwacja zgodności z kryteriami M08-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M08-L02",
+          "title": "Zdalne wykonanie",
+          "objective": "Weryfikuje tożsamość i usuwa własną sesję",
+          "parentObjective": "M08-LO01",
+          "commands": [
+            {
+              "name": "Invoke-Command",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Remove-PSSession",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 25,
+            "practice": 55,
+            "total": 100
+          },
+          "evidence": "Weryfikuje tożsamość i usuwa własną sesję; wynik ćwiczenia i obserwacja zgodności z kryteriami M08-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M09",
+      "title": "Azure PowerShell",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "09"
+      ],
+      "dependsOn": [
+        "M07"
+      ],
+      "parentObjective": "M09-LO01",
+      "track": "STANDARD",
+      "minutes": 120,
+      "lessons": [
+        {
+          "id": "M09-L01",
+          "title": "Kontekst Azure",
+          "objective": "Analizuje syntetyczny tenant i subscription",
+          "parentObjective": "M09-LO01",
+          "commands": [
+            {
+              "name": "Get-AzContext",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Get-AzSubscription",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 15,
+            "practice": 20,
+            "total": 60
+          },
+          "evidence": "Analizuje syntetyczny tenant i subscription; wynik ćwiczenia i obserwacja zgodności z kryteriami M09-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M09-L02",
+          "title": "Plan VM i cleanup",
+          "objective": "Tworzy offline plan operacji i warunki usunięcia",
+          "parentObjective": "M09-LO01",
+          "commands": [
+            {
+              "name": "Get-AzVM",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Stop-AzVM",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Remove-AzResourceGroup",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 15,
+            "practice": 25,
+            "total": 60
+          },
+          "evidence": "Tworzy offline plan operacji i warunki usunięcia; wynik ćwiczenia i obserwacja zgodności z kryteriami M09-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M10",
+      "title": "Microsoft 365 i Microsoft Graph",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "10"
+      ],
+      "dependsOn": [
+        "M07"
+      ],
+      "parentObjective": "M10-LO01",
+      "track": "STANDARD",
+      "minutes": 120,
+      "lessons": [
+        {
+          "id": "M10-L01",
+          "title": "Graph i uprawnienia",
+          "objective": "Dobiera zakres do operacji na danych fikcyjnych",
+          "parentObjective": "M10-LO01",
+          "commands": [
+            {
+              "name": "Get-MgContext",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Get-MgUser",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Get-MgSubscribedSku",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 15,
+            "practice": 20,
+            "total": 60
+          },
+          "evidence": "Dobiera zakres do operacji na danych fikcyjnych; wynik ćwiczenia i obserwacja zgodności z kryteriami M10-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M10-L02",
+          "title": "Workloads M365",
+          "objective": "Rozróżnia autoryzację Exchange SPO i Teams",
+          "parentObjective": "M10-LO01",
+          "commands": [
+            {
+              "name": "Connect-ExchangeOnline",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Connect-SPOService",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            },
+            {
+              "name": "Connect-MicrosoftTeams",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 15,
+            "practice": 20,
+            "total": 60
+          },
+          "evidence": "Rozróżnia autoryzację Exchange SPO i Teams; wynik ćwiczenia i obserwacja zgodności z kryteriami M10-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M11",
+      "title": "Jobs i harmonogramy",
+      "origin": "AZ040_MODERNIZED",
+      "sourcePairs": [
+        "11"
+      ],
+      "dependsOn": [
+        "M07"
+      ],
+      "parentObjective": "M11-LO01",
+      "track": "STANDARD",
+      "minutes": 150,
+      "lessons": [
+        {
+          "id": "M11-L01",
+          "title": "Jobs i wyniki",
+          "objective": "Uruchamia odbiera i usuwa własne lokalne zadanie",
+          "parentObjective": "M11-LO01",
+          "commands": [
+            {
+              "name": "Start-Job",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Receive-Job",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Wait-Job",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Remove-Job",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 20,
+            "practice": 35,
+            "total": 75
+          },
+          "evidence": "Uruchamia odbiera i usuwa własne lokalne zadanie; wynik ćwiczenia i obserwacja zgodności z kryteriami M11-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M11-L02",
+          "title": "Harmonogramy",
+          "objective": "Projektuje harmonogram i tożsamość wykonania",
+          "parentObjective": "M11-LO01",
+          "commands": [
+            {
+              "name": "Get-ScheduledTask",
+              "mode": "WINDOWS_LAB_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Windows lab, explicit target, preflight, approval for mutation, cleanup"
+            },
+            {
+              "name": "Register-ScheduledTask",
+              "mode": "DESIGN_ONLY",
+              "execution": "NOT_TESTED",
+              "gate": "No invocation in standard lesson; separate approval and isolated test before promotion"
+            },
+            {
+              "name": "New-ScheduledTaskAction",
+              "mode": "DESIGN_ONLY",
+              "execution": "NOT_TESTED",
+              "gate": "No invocation in standard lesson; separate approval and isolated test before promotion"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 15,
+            "practice": 40,
+            "total": 75
+          },
+          "evidence": "Projektuje harmonogram i tożsamość wykonania; wynik ćwiczenia i obserwacja zgodności z kryteriami M11-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M12",
+      "title": "Advanced Functions",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M07"
+      ],
+      "parentObjective": "M12-LO01",
+      "track": "ADVANCED",
+      "minutes": 240,
+      "lessons": [
+        {
+          "id": "M12-L01",
+          "title": "Kontrakty funkcji",
+          "objective": "Projektuje parametry i pipeline binding",
+          "parentObjective": "M12-LO01",
+          "commands": [
+            {
+              "name": "Get-Command",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-Help",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 30,
+            "demo": 30,
+            "practice": 60,
+            "total": 120
+          },
+          "evidence": "Projektuje parametry i pipeline binding; wynik ćwiczenia i obserwacja zgodności z kryteriami M12-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M12-L02",
+          "title": "ShouldProcess",
+          "objective": "Implementuje funkcję z kontrolą skutków ubocznych",
+          "parentObjective": "M12-LO01",
+          "commands": [
+            {
+              "name": "Write-Verbose",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Write-Error",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 25,
+            "practice": 70,
+            "total": 120
+          },
+          "evidence": "Implementuje funkcję z kontrolą skutków ubocznych; wynik ćwiczenia i obserwacja zgodności z kryteriami M12-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M13",
+      "title": "Moduły i dystrybucja",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M12"
+      ],
+      "parentObjective": "M13-LO01",
+      "track": "ADVANCED",
+      "minutes": 240,
+      "lessons": [
+        {
+          "id": "M13-L01",
+          "title": "Struktura modułu",
+          "objective": "Rozdziela funkcje i eksporty",
+          "parentObjective": "M13-LO01",
+          "commands": [
+            {
+              "name": "New-ModuleManifest",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Export-ModuleMember",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 35,
+            "practice": 60,
+            "total": 120
+          },
+          "evidence": "Rozdziela funkcje i eksporty; wynik ćwiczenia i obserwacja zgodności z kryteriami M13-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M13-L02",
+          "title": "Import i wersje",
+          "objective": "Waliduje manifest i import lokalny",
+          "parentObjective": "M13-LO01",
+          "commands": [
+            {
+              "name": "Test-ModuleManifest",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Import-Module",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-Module",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 30,
+            "practice": 65,
+            "total": 120
+          },
+          "evidence": "Waliduje manifest i import lokalny; wynik ćwiczenia i obserwacja zgodności z kryteriami M13-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M14",
+      "title": "Błędy, retry i obserwowalność",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M12"
+      ],
+      "parentObjective": "M14-LO01",
+      "track": "ADVANCED",
+      "minutes": 180,
+      "lessons": [
+        {
+          "id": "M14-L01",
+          "title": "Semantyka błędów",
+          "objective": "Rozróżnia błędy kończące i niekończące",
+          "parentObjective": "M14-LO01",
+          "commands": [
+            {
+              "name": "Write-Error",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Get-Error",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 25,
+            "practice": 40,
+            "total": 90
+          },
+          "evidence": "Rozróżnia błędy kończące i niekończące; wynik ćwiczenia i obserwacja zgodności z kryteriami M14-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M14-L02",
+          "title": "Retry i logowanie",
+          "objective": "Projektuje ograniczony retry na fixture",
+          "parentObjective": "M14-LO01",
+          "commands": [
+            {
+              "name": "Start-Sleep",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Write-Information",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 20,
+            "practice": 45,
+            "total": 90
+          },
+          "evidence": "Projektuje ograniczony retry na fixture; wynik ćwiczenia i obserwacja zgodności z kryteriami M14-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M15",
+      "title": "Pester i testowanie",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M13",
+        "M14"
+      ],
+      "parentObjective": "M15-LO01",
+      "track": "ADVANCED",
+      "minutes": 240,
+      "lessons": [
+        {
+          "id": "M15-L01",
+          "title": "Kontrakty i mocki",
+          "objective": "Pisze testy funkcji bez zewnętrznych skutków",
+          "parentObjective": "M15-LO01",
+          "commands": [
+            {
+              "name": "Describe",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "It",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Should",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Mock",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 35,
+            "practice": 60,
+            "total": 120
+          },
+          "evidence": "Pisze testy funkcji bez zewnętrznych skutków; wynik ćwiczenia i obserwacja zgodności z kryteriami M15-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M15-L02",
+          "title": "Przypadki negatywne",
+          "objective": "Sprawdza walidację odmowę i cleanup",
+          "parentObjective": "M15-LO01",
+          "commands": [
+            {
+              "name": "Invoke-Pester",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "BeforeEach",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "AfterEach",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 30,
+            "practice": 65,
+            "total": 120
+          },
+          "evidence": "Sprawdza walidację odmowę i cleanup; wynik ćwiczenia i obserwacja zgodności z kryteriami M15-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M16",
+      "title": "PSScriptAnalyzer i jakość",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M13"
+      ],
+      "parentObjective": "M16-LO01",
+      "track": "ADVANCED",
+      "minutes": 180,
+      "lessons": [
+        {
+          "id": "M16-L01",
+          "title": "Reguły jakości",
+          "objective": "Odczytuje wyniki analizatora i uzasadnia wyjątki",
+          "parentObjective": "M16-LO01",
+          "commands": [
+            {
+              "name": "Invoke-ScriptAnalyzer",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Get-ScriptAnalyzerRule",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 25,
+            "demo": 25,
+            "practice": 50,
+            "total": 100
+          },
+          "evidence": "Odczytuje wyniki analizatora i uzasadnia wyjątki; wynik ćwiczenia i obserwacja zgodności z kryteriami M16-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M16-L02",
+          "title": "Bramka statyczna",
+          "objective": "Naprawia kod i definiuje warunek jakości",
+          "parentObjective": "M16-LO01",
+          "commands": [
+            {
+              "name": "Invoke-ScriptAnalyzer",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 20,
+            "demo": 25,
+            "practice": 35,
+            "total": 80
+          },
+          "evidence": "Naprawia kod i definiuje warunek jakości; wynik ćwiczenia i obserwacja zgodności z kryteriami M16-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M17",
+      "title": "Sekrety i bezpieczeństwo",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M07",
+        "M12"
+      ],
+      "parentObjective": "M17-LO01",
+      "track": "SECURITY_API",
+      "minutes": 360,
+      "lessons": [
+        {
+          "id": "M17-L01",
+          "title": "Granice sekretów",
+          "objective": "Rozróżnia magazyn tożsamość i ACL",
+          "parentObjective": "M17-LO01",
+          "commands": [
+            {
+              "name": "Get-SecretVault",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Get-SecretInfo",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 40,
+            "demo": 40,
+            "practice": 100,
+            "total": 180
+          },
+          "evidence": "Rozróżnia magazyn tożsamość i ACL; wynik ćwiczenia i obserwacja zgodności z kryteriami M17-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M17-L02",
+          "title": "Odmowa i cleanup",
+          "objective": "Testuje wyłącznie syntetyczny sekret i bezpieczne logi",
+          "parentObjective": "M17-LO01",
+          "commands": [
+            {
+              "name": "Set-Secret",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Get-Secret",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Remove-Secret",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 40,
+            "demo": 40,
+            "practice": 100,
+            "total": 180
+          },
+          "evidence": "Testuje wyłącznie syntetyczny sekret i bezpieczne logi; wynik ćwiczenia i obserwacja zgodności z kryteriami M17-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M18",
+      "title": "REST API i Graph",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M14",
+        "M17"
+      ],
+      "parentObjective": "M18-LO01",
+      "track": "SECURITY_API",
+      "minutes": 360,
+      "lessons": [
+        {
+          "id": "M18-L01",
+          "title": "HTTP i kontrakt",
+          "objective": "Interpretuje statusy JSON i paginację na lokalnym mocku",
+          "parentObjective": "M18-LO01",
+          "commands": [
+            {
+              "name": "Invoke-RestMethod",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "ConvertFrom-Json",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            }
+          ],
+          "minutes": {
+            "theory": 40,
+            "demo": 40,
+            "practice": 100,
+            "total": 180
+          },
+          "evidence": "Interpretuje statusy JSON i paginację na lokalnym mocku; wynik ćwiczenia i obserwacja zgodności z kryteriami M18-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M18-L02",
+          "title": "Graph i retry",
+          "objective": "Obsługuje limity i błędy bez live Graph",
+          "parentObjective": "M18-LO01",
+          "commands": [
+            {
+              "name": "Invoke-WebRequest",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Start-Sleep",
+              "mode": "LOCAL_FIXTURE_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Local synthetic fixture or loopback, explicit scope and cleanup"
+            },
+            {
+              "name": "Invoke-MgGraphRequest",
+              "mode": "OFFLINE_REFERENCE",
+              "execution": "NOT_TESTED",
+              "gate": "No login or live invocation; approved independent cloud track only"
+            }
+          ],
+          "minutes": {
+            "theory": 40,
+            "demo": 40,
+            "practice": 100,
+            "total": 180
+          },
+          "evidence": "Obsługuje limity i błędy bez live Graph; wynik ćwiczenia i obserwacja zgodności z kryteriami M18-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M19",
+      "title": "Git i CI/CD",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M15",
+        "M16"
+      ],
+      "parentObjective": "M19-LO01",
+      "track": "DEVOPS",
+      "minutes": 360,
+      "lessons": [
+        {
+          "id": "M19-L01",
+          "title": "Git i przegląd zmian",
+          "objective": "Buduje lokalny branch i analizuje diff",
+          "parentObjective": "M19-LO01",
+          "commands": [
+            {
+              "name": "git",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 45,
+            "demo": 45,
+            "practice": 90,
+            "total": 180
+          },
+          "evidence": "Buduje lokalny branch i analizuje diff; wynik ćwiczenia i obserwacja zgodności z kryteriami M19-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M19-L02",
+          "title": "CI/CD",
+          "objective": "Projektuje pipeline testów bez sekretów",
+          "parentObjective": "M19-LO01",
+          "commands": [
+            {
+              "name": "Invoke-Pester",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Invoke-ScriptAnalyzer",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 40,
+            "demo": 40,
+            "practice": 100,
+            "total": 180
+          },
+          "evidence": "Projektuje pipeline testów bez sekretów; wynik ćwiczenia i obserwacja zgodności z kryteriami M19-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "M20",
+      "title": "SQL Server Automation",
+      "origin": "AUTHOR_EXTENSION",
+      "sourcePairs": [],
+      "dependsOn": [
+        "M13",
+        "M17"
+      ],
+      "parentObjective": "M20-LO01",
+      "track": "SQL",
+      "minutes": 720,
+      "lessons": [
+        {
+          "id": "M20-L01",
+          "title": "Połączenie i metadane",
+          "objective": "Projektuje szyfrowane połączenie i odczyt metadanych",
+          "parentObjective": "M20-LO01",
+          "commands": [
+            {
+              "name": "Invoke-Sqlcmd",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Get-SqlInstance",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 45,
+            "demo": 45,
+            "practice": 90,
+            "total": 180
+          },
+          "evidence": "Projektuje szyfrowane połączenie i odczyt metadanych; wynik ćwiczenia i obserwacja zgodności z kryteriami M20-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M20-L02",
+          "title": "Inwentaryzacja i monitoring",
+          "objective": "Raportuje bazy pliki joby i błędy",
+          "parentObjective": "M20-LO01",
+          "commands": [
+            {
+              "name": "Invoke-Sqlcmd",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Get-SqlDatabase",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 45,
+            "demo": 45,
+            "practice": 90,
+            "total": 180
+          },
+          "evidence": "Raportuje bazy pliki joby i błędy; wynik ćwiczenia i obserwacja zgodności z kryteriami M20-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M20-L03",
+          "title": "Bezpieczne operacje DBA",
+          "objective": "Projektuje preflight backup i kontrolę skutków",
+          "parentObjective": "M20-LO01",
+          "commands": [
+            {
+              "name": "Backup-SqlDatabase",
+              "mode": "DESIGN_ONLY",
+              "execution": "NOT_TESTED",
+              "gate": "No invocation in standard lesson; separate approval and isolated test before promotion"
+            },
+            {
+              "name": "Invoke-Sqlcmd",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 45,
+            "demo": 45,
+            "practice": 90,
+            "total": 180
+          },
+          "evidence": "Projektuje preflight backup i kontrolę skutków; wynik ćwiczenia i obserwacja zgodności z kryteriami M20-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "id": "M20-L04",
+          "title": "Projekt końcowy",
+          "objective": "Buduje raport DBA z testami i ograniczeniami",
+          "parentObjective": "M20-LO01",
+          "commands": [
+            {
+              "name": "Invoke-Pester",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            },
+            {
+              "name": "Invoke-Sqlcmd",
+              "mode": "DEPENDENCY_CANDIDATE",
+              "execution": "NOT_TESTED",
+              "gate": "Pin and verify module/tool, isolate fixtures, approve any mutation"
+            }
+          ],
+          "minutes": {
+            "theory": 30,
+            "demo": 45,
+            "practice": 105,
+            "total": 180
+          },
+          "evidence": "Buduje raport DBA z testami i ograniczeniami; wynik ćwiczenia i obserwacja zgodności z kryteriami M20-LO01. Szczegółowy kontrakt w 02C/02D.",
+          "status": "DESIGN_CANDIDATE",
+          "execution": "NOT_TESTED"
+        }
+      ],
+      "status": "DESIGN_CANDIDATE",
+      "execution": "NOT_TESTED"
+    }
+  ],
+  "schedule": [
+    {
+      "track": "STANDARD",
+      "day": 1,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M01-L01",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M01-L01",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M01-L01",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M01-L02",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M01-L02",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M01-L02",
+          "kind": "practice",
+          "minutes": 40
+        },
+        {
+          "lesson": "M02-L01",
+          "kind": "theory",
+          "minutes": 30
+        },
+        {
+          "lesson": "M02-L01",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M02-L01",
+          "kind": "practice",
+          "minutes": 25
+        },
+        {
+          "lesson": "M02-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M02-L02",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M02-L02",
+          "kind": "practice",
+          "minutes": 50
+        },
+        {
+          "lesson": "M03-L01",
+          "kind": "theory",
+          "minutes": 35
+        },
+        {
+          "lesson": "M03-L01",
+          "kind": "demo",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "track": "STANDARD",
+      "day": 2,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M03-L01",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M03-L01",
+          "kind": "practice",
+          "minutes": 35
+        },
+        {
+          "lesson": "M03-L02",
+          "kind": "theory",
+          "minutes": 35
+        },
+        {
+          "lesson": "M03-L02",
+          "kind": "demo",
+          "minutes": 30
+        },
+        {
+          "lesson": "M03-L02",
+          "kind": "practice",
+          "minutes": 75
+        },
+        {
+          "lesson": "M04-L01",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M04-L01",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M04-L01",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M04-L02",
+          "kind": "theory",
+          "minutes": 15
+        },
+        {
+          "lesson": "M04-L02",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M04-L02",
+          "kind": "practice",
+          "minutes": 30
+        },
+        {
+          "lesson": "M05-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M05-L01",
+          "kind": "demo",
+          "minutes": 15
+        }
+      ]
+    },
+    {
+      "track": "STANDARD",
+      "day": 3,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M05-L01",
+          "kind": "demo",
+          "minutes": 10
+        },
+        {
+          "lesson": "M05-L01",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M05-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M05-L02",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M05-L02",
+          "kind": "practice",
+          "minutes": 35
+        },
+        {
+          "lesson": "M06-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M06-L01",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M06-L01",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M06-L02",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M06-L02",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M06-L02",
+          "kind": "practice",
+          "minutes": 50
+        },
+        {
+          "lesson": "M07-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M07-L01",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M07-L01",
+          "kind": "practice",
+          "minutes": 35
+        },
+        {
+          "lesson": "M07-L02",
+          "kind": "theory",
+          "minutes": 15
+        }
+      ]
+    },
+    {
+      "track": "STANDARD",
+      "day": 4,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M07-L02",
+          "kind": "theory",
+          "minutes": 10
+        },
+        {
+          "lesson": "M07-L02",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M07-L02",
+          "kind": "practice",
+          "minutes": 35
+        },
+        {
+          "lesson": "M07-L03",
+          "kind": "theory",
+          "minutes": 15
+        },
+        {
+          "lesson": "M07-L03",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M07-L03",
+          "kind": "practice",
+          "minutes": 55
+        },
+        {
+          "lesson": "M08-L01",
+          "kind": "theory",
+          "minutes": 30
+        },
+        {
+          "lesson": "M08-L01",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M08-L01",
+          "kind": "practice",
+          "minutes": 25
+        },
+        {
+          "lesson": "M08-L02",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M08-L02",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M08-L02",
+          "kind": "practice",
+          "minutes": 55
+        },
+        {
+          "lesson": "M09-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M09-L01",
+          "kind": "demo",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "track": "STANDARD",
+      "day": 5,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M09-L01",
+          "kind": "demo",
+          "minutes": 10
+        },
+        {
+          "lesson": "M09-L01",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M09-L02",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M09-L02",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M09-L02",
+          "kind": "practice",
+          "minutes": 25
+        },
+        {
+          "lesson": "M10-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M10-L01",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M10-L01",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M10-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M10-L02",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M10-L02",
+          "kind": "practice",
+          "minutes": 20
+        },
+        {
+          "lesson": "M11-L01",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M11-L01",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M11-L01",
+          "kind": "practice",
+          "minutes": 35
+        },
+        {
+          "lesson": "M11-L02",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M11-L02",
+          "kind": "demo",
+          "minutes": 15
+        },
+        {
+          "lesson": "M11-L02",
+          "kind": "practice",
+          "minutes": 40
+        }
+      ]
+    },
+    {
+      "track": "ADVANCED",
+      "day": 1,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M12-L01",
+          "kind": "theory",
+          "minutes": 30
+        },
+        {
+          "lesson": "M12-L01",
+          "kind": "demo",
+          "minutes": 30
+        },
+        {
+          "lesson": "M12-L01",
+          "kind": "practice",
+          "minutes": 60
+        },
+        {
+          "lesson": "M12-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M12-L02",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M12-L02",
+          "kind": "practice",
+          "minutes": 70
+        },
+        {
+          "lesson": "M13-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M13-L01",
+          "kind": "demo",
+          "minutes": 35
+        },
+        {
+          "lesson": "M13-L01",
+          "kind": "practice",
+          "minutes": 60
+        }
+      ]
+    },
+    {
+      "track": "ADVANCED",
+      "day": 2,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M13-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M13-L02",
+          "kind": "demo",
+          "minutes": 30
+        },
+        {
+          "lesson": "M13-L02",
+          "kind": "practice",
+          "minutes": 65
+        },
+        {
+          "lesson": "M14-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M14-L01",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M14-L01",
+          "kind": "practice",
+          "minutes": 40
+        },
+        {
+          "lesson": "M14-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M14-L02",
+          "kind": "demo",
+          "minutes": 20
+        },
+        {
+          "lesson": "M14-L02",
+          "kind": "practice",
+          "minutes": 45
+        },
+        {
+          "lesson": "M15-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M15-L01",
+          "kind": "demo",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "track": "ADVANCED",
+      "day": 3,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M15-L01",
+          "kind": "practice",
+          "minutes": 60
+        },
+        {
+          "lesson": "M15-L02",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M15-L02",
+          "kind": "demo",
+          "minutes": 30
+        },
+        {
+          "lesson": "M15-L02",
+          "kind": "practice",
+          "minutes": 65
+        },
+        {
+          "lesson": "M16-L01",
+          "kind": "theory",
+          "minutes": 25
+        },
+        {
+          "lesson": "M16-L01",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M16-L01",
+          "kind": "practice",
+          "minutes": 50
+        },
+        {
+          "lesson": "M16-L02",
+          "kind": "theory",
+          "minutes": 20
+        },
+        {
+          "lesson": "M16-L02",
+          "kind": "demo",
+          "minutes": 25
+        },
+        {
+          "lesson": "M16-L02",
+          "kind": "practice",
+          "minutes": 35
+        }
+      ]
+    },
+    {
+      "track": "SECURITY_API",
+      "day": 1,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M17-L01",
+          "kind": "theory",
+          "minutes": 40
+        },
+        {
+          "lesson": "M17-L01",
+          "kind": "demo",
+          "minutes": 40
+        },
+        {
+          "lesson": "M17-L01",
+          "kind": "practice",
+          "minutes": 100
+        },
+        {
+          "lesson": "M17-L02",
+          "kind": "theory",
+          "minutes": 40
+        },
+        {
+          "lesson": "M17-L02",
+          "kind": "demo",
+          "minutes": 40
+        },
+        {
+          "lesson": "M17-L02",
+          "kind": "practice",
+          "minutes": 100
+        }
+      ]
+    },
+    {
+      "track": "SECURITY_API",
+      "day": 2,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M18-L01",
+          "kind": "theory",
+          "minutes": 40
+        },
+        {
+          "lesson": "M18-L01",
+          "kind": "demo",
+          "minutes": 40
+        },
+        {
+          "lesson": "M18-L01",
+          "kind": "practice",
+          "minutes": 100
+        },
+        {
+          "lesson": "M18-L02",
+          "kind": "theory",
+          "minutes": 40
+        },
+        {
+          "lesson": "M18-L02",
+          "kind": "demo",
+          "minutes": 40
+        },
+        {
+          "lesson": "M18-L02",
+          "kind": "practice",
+          "minutes": 100
+        }
+      ]
+    },
+    {
+      "track": "DEVOPS",
+      "day": 1,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M19-L01",
+          "kind": "theory",
+          "minutes": 45
+        },
+        {
+          "lesson": "M19-L01",
+          "kind": "demo",
+          "minutes": 45
+        },
+        {
+          "lesson": "M19-L01",
+          "kind": "practice",
+          "minutes": 90
+        },
+        {
+          "lesson": "M19-L02",
+          "kind": "theory",
+          "minutes": 40
+        },
+        {
+          "lesson": "M19-L02",
+          "kind": "demo",
+          "minutes": 40
+        },
+        {
+          "lesson": "M19-L02",
+          "kind": "practice",
+          "minutes": 100
+        }
+      ]
+    },
+    {
+      "track": "SQL",
+      "day": 1,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M20-L01",
+          "kind": "theory",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L01",
+          "kind": "demo",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L01",
+          "kind": "practice",
+          "minutes": 90
+        },
+        {
+          "lesson": "M20-L02",
+          "kind": "theory",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L02",
+          "kind": "demo",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L02",
+          "kind": "practice",
+          "minutes": 90
+        }
+      ]
+    },
+    {
+      "track": "SQL",
+      "day": 2,
+      "minutes": 360,
+      "segments": [
+        {
+          "lesson": "M20-L03",
+          "kind": "theory",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L03",
+          "kind": "demo",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L03",
+          "kind": "practice",
+          "minutes": 90
+        },
+        {
+          "lesson": "M20-L04",
+          "kind": "theory",
+          "minutes": 30
+        },
+        {
+          "lesson": "M20-L04",
+          "kind": "demo",
+          "minutes": 45
+        },
+        {
+          "lesson": "M20-L04",
+          "kind": "practice",
+          "minutes": 105
+        }
+      ]
+    }
+  ],
+  "review": {
+    "REV01": {
+      "status": "OPEN",
+      "selection": "Explicit lesson command candidates; 34 tracked rules excluded from runnable use on affected profiles; historical 369 cells not reclassified.",
+      "rules": [
+        {
+          "name": "Get-WmiObject",
+          "platform": "PS76_WINDOWS",
+          "strategy": "API_MIGRATION",
+          "replacement": "Get-CimInstance",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Invoke-WmiMethod",
+          "platform": "PS76_WINDOWS",
+          "strategy": "API_MIGRATION",
+          "replacement": "Invoke-CimMethod",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-EventLog",
+          "platform": "PS76_WINDOWS",
+          "strategy": "API_MIGRATION",
+          "replacement": "Get-WinEvent",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Register-ScheduledJob",
+          "platform": "PS76_WINDOWS",
+          "strategy": "ARCHITECTURE_CHANGE",
+          "replacement": "Register-ScheduledTask + New-ScheduledTaskAction + pwsh.exe",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-ScheduledJob",
+          "platform": "PS76_WINDOWS",
+          "strategy": "ARCHITECTURE_CHANGE",
+          "replacement": "Get-ScheduledTask + Get-ScheduledTaskInfo",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "New-JobTrigger",
+          "platform": "PS76_WINDOWS",
+          "strategy": "ARCHITECTURE_CHANGE",
+          "replacement": "New-ScheduledTaskTrigger",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "New-ScheduledJobOption",
+          "platform": "PS76_WINDOWS",
+          "strategy": "ARCHITECTURE_CHANGE",
+          "replacement": "New-ScheduledTaskSettingsSet",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Connect-SPOService",
+          "platform": "PS76_WINDOWS",
+          "strategy": "DEPENDENCY_REVIEW",
+          "replacement": "Verify installed SPO module; evaluate Windows compatibility or supported alternative API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-WmiObject",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Invoke-WmiMethod",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-CimInstance",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-CimClass",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Invoke-CimMethod",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "New-CimSession",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Remove-CimSession",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Windows management endpoint or Linux-native management API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-EventLog",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "journalctl or remote Windows event log endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-WinEvent",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "journalctl or remote Windows event log endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Register-ScheduledJob",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemd timers/services or cron + pwsh",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-ScheduledJob",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemd timers/services or cron + pwsh",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "New-JobTrigger",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemd timers/services or cron + pwsh",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "New-ScheduledJobOption",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemd timers/services or cron + pwsh",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-Service",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemctl on systemd distributions",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Set-Service",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemctl on systemd distributions",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Start-Service",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemctl on systemd distributions",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Stop-Service",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemctl on systemd distributions",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Restart-Service",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "systemctl on systemd distributions",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Set-ExecutionPolicy",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Document Linux execution model and file permissions",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Enable-PSRemoting",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Configure PowerShell SSH remoting endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-ADUser",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Remote approved Windows AD management endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Set-ADUser",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Remote approved Windows AD management endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "New-ADUser",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Remote approved Windows AD management endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-ADComputer",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Remote approved Windows AD management endpoint",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Get-NetFirewallRule",
+          "platform": "PS76_LINUX",
+          "strategy": "PLATFORM_REDESIGN",
+          "replacement": "Distribution-specific firewall inspection",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        },
+        {
+          "name": "Connect-SPOService",
+          "platform": "PS76_LINUX",
+          "strategy": "DEPENDENCY_REVIEW",
+          "replacement": "Remote Windows SPO administration or task-specific supported API",
+          "disposition": "NOT_APPROVED_FOR_RUNNABLE_USE_ON_THIS_PROFILE",
+          "execution": "NOT_TESTED"
+        }
+      ]
+    },
+    "REV03": {
+      "status": "OPEN",
+      "policy": "No dynamic text evaluation, implicit aliases, unresolved scripts or unreviewed upstream examples become runnable. Review actual AST, arguments, target, identity and cleanup in 02C/03/04; retain 41 historical context items."
+    }
+  },
+  "obligations": [
+    {
+      "id": "REV01",
+      "title": "Compatibility unknowns",
+      "observation": "369 historical discovery cells; not runtime failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Select commands required by actual learning objectives; resolve supported alternatives or document exclusions before delivery; do not claim universal compatibility.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV02",
+      "title": "Dependency cells",
+      "observation": "44 historical dependency cells; not proven unavailable.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "06",
+        "08",
+        "10"
+      ],
+      "gate": "Pin selected module/application versions, platform, permissions and prerequisites; verify import and relevant operations in isolated environment.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "REV03",
+      "title": "Context review",
+      "observation": "41 historical context-review identities, not additional confirmed failures.",
+      "owner": "Course architect",
+      "targetPhase": "02",
+      "supportingPhases": [
+        "03",
+        "04",
+        "07",
+        "10"
+      ],
+      "gate": "Review context of selected examples; classify aliases/scripts/dynamic commands; keep unsafe or unresolved cases excluded from execution.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN04",
+      "title": "Deferred runtime scenarios",
+      "observation": "15 BLOCKED and 3 SKIPPED cells; 6 distinct scenario IDs RT17, RT19–RT23.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "07",
+        "10"
+      ],
+      "gate": "Test selected supported scenarios only after approval and preflight; preserve SKIPPED/BLOCKED until evidence; no blanket promotion.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN05",
+      "title": "Security and identity implementation",
+      "observation": "20 tasks PLANNED / NOT_TESTED.",
+      "owner": "Security owner",
+      "targetPhase": "07",
+      "supportingPhases": [
+        "03",
+        "04",
+        "05",
+        "10"
+      ],
+      "gate": "Implement source-level least privilege, denial, cleanup and evidence before selected course delivery.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN06",
+      "title": "Cloud permissions and readiness",
+      "observation": "28 tasks and 19 unvalidated permission candidates.",
+      "owner": "Cloud lab owner",
+      "targetPhase": "08",
+      "supportingPhases": [
+        "05",
+        "07",
+        "10"
+      ],
+      "gate": "Independent Azure/M365 approval; exact scopes, entitlement, budget and cleanup; offline alternatives partial only.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    },
+    {
+      "id": "OPEN07",
+      "title": "Lab readiness and source fixtures",
+      "observation": "4 design profiles, 16 planned tasks; sizing, licensing, Allfiles review and pins unresolved.",
+      "owner": "Lab owner",
+      "targetPhase": "05",
+      "supportingPhases": [
+        "02",
+        "10"
+      ],
+      "gate": "Review source fixtures and licensing, verify isolation, sizing and actual selected profile preflight; no production connectivity.",
+      "disposition": "DEFERRED_TO_DELIVERY_PENDING_FINAL_ACCEPTANCE",
+      "execution": "NOT_TESTED",
+      "status": "OPEN"
+    }
+  ],
+  "status": "DESIGN_CANDIDATE",
+  "execution": "NOT_TESTED"
+}

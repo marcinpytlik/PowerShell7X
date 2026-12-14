@@ -22,3 +22,9 @@ Windows PowerShell 5.1 i PowerShell 7 są oddzielnymi hostami; zgodność moduł
 - [Model JSON](course-architecture.json)
 - [Plan Phase 02](../phases/PHASE-02.md)
 - [Akceptacja 02A](../acceptance/PHASE-02A.md)
+
+- [Sylabus modułów](MODULE-DESIGN.md)
+- [Ścieżki i harmonogram](TRAINING-TRACKS.md)
+- [Wybór poleceń](COMMAND-SELECTION.md)
+- [Model modułów JSON](module-design.json)
+- [Akceptacja 02B](../acceptance/PHASE-02B.md)
