@@ -53,5 +53,5 @@ Scope reduced from twelve to six steps to prioritize training delivery; deferred
 ## Phase 01E
 
 - 01E.1 Azure PowerShell & Az Module Audit — VERIFIED (12 findings, seven permission candidates, five negative cases).
-- 01E.2 Microsoft 365 & Microsoft Graph Audit — IMPLEMENTED, local structural test pending.
-- 01E.3 Cloud Modernization Backlog & Acceptance — PLANNED.
+- 01E.2 Microsoft 365 & Microsoft Graph Audit — VERIFIED (16 findings, 12 permission candidates, six negative cases).
+- 01E.3 Cloud Modernization Backlog & Acceptance — IMPLEMENTED, local structural test pending.
