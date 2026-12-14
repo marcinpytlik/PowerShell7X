@@ -1,16 +1,30 @@
-# Demo 004 — PipelinePerformance
+# Pipeline Performance
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. Status: LD-03B, oczekuje na lokalną walidację.
 
-Cel: Porównaj trzy techniki filtrowania tych samych danych; powtórz pomiar.
+## Cel
 
-## Przebieg
+Filtrujemy liczby parzyste trzema metodami: foreach, Where-Object i .Where(). Wynik musi odpowiadać niezależnie wygenerowanej sekwencji liczb parzystych.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
+## Uruchomienie
 
-## Bezpieczeństwo
+```powershell
+./Demo.ps1
+./Demo.ps1 -Sizes 1000,10000 -Trials 3
+```
 
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Domyślnie: 1000, 10000, 50000 elementów, pięć prób pomiarowych i jedna rozgrzewkowa na metodę i rozmiar. Wynik to dziewięć obiektów z MedianMs, MinMs, MaxMs, ResultCount, Trials i Verified.
+
+## Scenariusz
+
+1. (1 min) Zapytaj uczestników, która metoda będzie najszybsza i dlaczego.
+2. (1 min) Omów identyczne dane i niezależną weryfikację wyniku.
+3. (2 min) Uruchom benchmark; w razie ograniczeń czasowych użyj mniejszych rozmiarów.
+4. (1 min) Porównaj medianę i rozrzut, nie tylko pojedynczy pomiar.
+5. (1–2 min) Omów wpływ wersji PowerShell, JIT, GC i rodzaju danych.
+
+## Metodologia i ograniczenia
+
+Dane wejściowe tworzymy przed pomiarem. Rozgrzewka i asercje są poza pomiarem; czas obejmuje wywołanie funkcji, dispatch metody, przetwarzanie i materializację wyniku do tablicy. Kolejność metod rotuje deterministycznie; nie zapewnia pełnej izolacji wpływu GC ani JIT. Nie jest to mikrobenchmark samej operacji ani pomiar zużycia pamięci. Wyniki zależą od sprzętu i wersji runtime. Nie ustalamy progów czasowych jako kryterium PASS. Duże rozmiary mogą wydłużyć demonstrację; nie uruchamiaj na produkcji.
+
+Nie wymaga dodatkowych modułów ani modyfikacji systemu.
