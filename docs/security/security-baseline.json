@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "scope": "COURSE_DESIGN_BASELINE",
+  "sourceReviewDate": "2026-12-14",
+  "references": {
+    "EP": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7",
+    "PS": "https://learn.microsoft.com/en-us/powershell/scripting/security/security-features",
+    "VAULT": "https://learn.microsoft.com/en-us/powershell/utility-modules/secretmanagement/security-concepts",
+    "VAULT2": "https://learn.microsoft.com/powershell/utility-modules/secretmanagement/overview",
+    "HOP": "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop?view=powershell-7.6",
+    "WINRM": "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security?source=recommendations&view=powershell-7.5",
+    "SSH": "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ssh-remoting-in-powershell?view=powershell-7.5",
+    "IDENTITY": "https://learn.microsoft.com/en-us/azure/security/fundamentals/identity-management-best-practices",
+    "WORKLOAD": "https://learn.microsoft.com/entra/fundamentals/zero-trust-protect-engineering-systems",
+    "PKG": "https://learn.microsoft.com/en-us/powershell/gallery/powershellget/supported-repositories?view=powershellget-3.x",
+    "PKG2": "https://learn.microsoft.com/powershell/gallery/powershellget/update-powershell-51",
+    "LOG51": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1",
+    "LOG7": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows?view=powershell-7.3",
+    "LOGLINUX": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_non-windows?view=powershell-7.6"
+  },
+  "standards": [
+    {
+      "id": "SB01",
+      "title": "Execution Policy & Application Control",
+      "findings": [
+        "SEC09",
+        "SEC19"
+      ],
+      "sources": [
+        "EP",
+        "PS"
+      ],
+      "rationale": "Windows policy provides guardrails, not a security boundary; non-Windows policy is not enforceable in the same way.",
+      "required": "Read all scopes; respect organizational GPO; teach App Control for Business and AppLocker separately from policy, including policy-driven constrained language. Any policy change needs an isolated Windows lab and restoration plan.",
+      "prohibited": "No routine Bypass or Unrestricted, no attempts to override organizational policy.",
+      "demo": "Read Get-ExecutionPolicy -List on three profiles; distinguish GPO precedence and Linux behavior.",
+      "gate": "Read-only; no policy mutation.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB02",
+      "title": "Authenticode & Code Signing",
+      "findings": [
+        "SEC03",
+        "SEC09"
+      ],
+      "sources": [
+        "PS"
+      ],
+      "rationale": "A signature establishes integrity and signer identity subject to trust validation, not code safety.",
+      "required": "Windows lab: review certificate purpose, chain, expiry, timestamp and private-key protection; inspect signature before execution; use separate disposable signing identity.",
+      "prohibited": "No trusting arbitrary publishers, exporting signing private keys for class distribution, or claiming valid signature means safe code.",
+      "demo": "Inspect a known signed fixture and a modified copy; explain trust outcomes without trusting a new CA on the host.",
+      "gate": "Dedicated Windows lab; signing and trust changes require instructor approval.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB03",
+      "title": "Credentials & Secret Management",
+      "findings": [
+        "SEC10",
+        "SEC20"
+      ],
+      "sources": [
+        "VAULT",
+        "VAULT2",
+        "PS"
+      ],
+      "rationale": "PSCredential and SecureString reduce accidental exposure but are not vaults or protection against a compromised process. SecureString is not encrypted in memory on non-Windows.",
+      "required": "Prompt only when necessary; use SecretManagement as a vault abstraction, review extension trust, use SecretStore for a local user lab with password authentication; for unattended use choose an approved workload identity or vault. Never write secrets to logs.",
+      "prohibited": "No literal passwords, plaintext conversion in normal examples, shared credentials or disabling vault authentication for convenience.",
+      "demo": "Use synthetic secrets in an isolated user vault; verify get/remove without printing the secret.",
+      "gate": "Explicit local vault setup and cleanup; no real credentials.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB04",
+      "title": "Least Privilege & Identity Separation",
+      "findings": [
+        "SEC02",
+        "SEC06",
+        "SEC16",
+        "SEC17"
+      ],
+      "sources": [
+        "IDENTITY"
+      ],
+      "rationale": "Authentication is not authorization; elevation is task specific.",
+      "required": "Separate ordinary user, delegated operator and instructor provisioning identities. Use task-scoped roles and resource ACL; temporary elevation where supported, with recovery planning.",
+      "prohibited": "No routine Domain Admin or Global Administrator use; no shared privileged account.",
+      "demo": "Compare a permitted read and denied write under a delegated lab identity.",
+      "gate": "Dedicated lab accounts and approved target only.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB05",
+      "title": "Active Directory Administration",
+      "findings": [
+        "SEC02",
+        "SEC05",
+        "SEC08"
+      ],
+      "sources": [
+        "IDENTITY"
+      ],
+      "rationale": "Broad queries followed by writes can affect unintended objects.",
+      "required": "Use dedicated OU, explicit search base and identity list; validate target count and ownership, preview with WhatIf where supported; record rollback values and verify postconditions.",
+      "prohibited": "No domain-wide write pipeline or unbounded bulk change; WhatIf is not a transaction or rollback.",
+      "demo": "Show read-only target preview and synthetic before/after record; actual change only in dedicated OU.",
+      "gate": "Windows AD lab; delegated rights, snapshot or tested reversal.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB06",
+      "title": "Kerberos, NTLM & Double Hop",
+      "findings": [
+        "SEC12"
+      ],
+      "sources": [
+        "HOP",
+        "WINRM"
+      ],
+      "rationale": "Negotiate may select Kerberos or NTLM; authenticating to B does not automatically grant access from B to C.",
+      "required": "Use DNS names and correct SPNs in domain lab; verify actual authentication with appropriate server evidence. Analyze second hop by service/protocol: delegation support differs; prefer scoped service identities or JEA where suitable. KCD/RBCD are not general solutions for a second WinRM hop.",
+      "prohibited": "No unconstrained delegation, blanket CredSSP or wildcard TrustedHosts. CredSSP delegates credentials to remote host and needs exceptional review.",
+      "demo": "A-to-B-to-C diagram and controlled read to demonstrate denied second hop and approved alternative.",
+      "gate": "Dedicated domain lab; no changes to real SPNs/delegation.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB07",
+      "title": "WinRM & SSH Remoting",
+      "findings": [
+        "SEC07",
+        "SEC11",
+        "SEC12",
+        "SEC18"
+      ],
+      "sources": [
+        "WINRM",
+        "SSH"
+      ],
+      "rationale": "Transport, authentication, endpoint authorization and execution identity are separate. WinRM with Kerberos/Negotiate can protect message contents over HTTP after authentication; HTTPS adds TLS and server certificate validation.",
+      "required": "Review listener, network profile, firewall and endpoint ACL; use explicit host/endpoint, verified TLS or Kerberos as appropriate; SSH validates host keys and uses approved key authentication. Close sessions in finally.",
+      "prohibited": "No wildcard TrustedHosts, unencrypted WinRM, blanket firewall opening or skipping certificate/host-key validation.",
+      "demo": "Compare read-only WinRM/SSH session properties in dedicated hosts; no automatic enable-remoting.",
+      "gate": "Windows/SSH lab, preconfigured by instructor.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB08",
+      "title": "Just Enough Administration",
+      "findings": [
+        "SEC12",
+        "SEC17"
+      ],
+      "sources": [
+        "HOP",
+        "SSH"
+      ],
+      "rationale": "JEA restricts Windows PowerShell remoting capabilities and execution identity; SSH remoting does not provide equivalent JEA endpoint support.",
+      "required": "Define role capabilities, visible commands/parameters and controlled run-as identity; protect role files; review escape paths and audit identity. Test both allowed and denied operations.",
+      "prohibited": "No broad wildcard command exposure, arbitrary script execution or unrestricted privileged endpoint for students.",
+      "demo": "Instructor provisions Windows JEA endpoint; student tests a permitted command and denied operation.",
+      "gate": "Dedicated Windows endpoint; review module and engine compatibility before delivery.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB09",
+      "title": "Microsoft Entra ID & MFA",
+      "findings": [
+        "SEC13",
+        "SEC15",
+        "SEC16",
+        "SEC17"
+      ],
+      "sources": [
+        "IDENTITY"
+      ],
+      "rationale": "Delegated authorization uses user context and consented permissions, not automatically every directory privilege.",
+      "required": "Use interactive supported authentication, phishing-resistant MFA where available, dedicated tenant, task-scoped delegated permissions plus appropriate user role. Validate tenant and context before any change.",
+      "prohibited": "No routine Global Administrator, password-based automation, or circumventing Conditional Access.",
+      "demo": "Inspect signed-in tenant and consented scopes without exposing tokens; use read-only operation.",
+      "gate": "Dedicated tenant; licenses and exact task permissions verified in 01E.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB10",
+      "title": "Managed Identity & Workload Identity",
+      "findings": [
+        "SEC13",
+        "SEC15",
+        "SEC17",
+        "SEC19"
+      ],
+      "sources": [
+        "IDENTITY",
+        "WORKLOAD"
+      ],
+      "rationale": "Non-human identities are not user MFA sessions; compromise of a workload identity can still grant its assigned rights.",
+      "required": "Prefer managed identity on supported Azure hosts or workload federation where supported; certificate-based service principal where needed; minimize application permissions and RBAC, assign owner and lifecycle. Rotate/revoke credentials and remove assignments.",
+      "prohibited": "No shared human login for scheduled cloud automation; no embedded client secret; no broad app permissions by default.",
+      "demo": "Compare user versus workload identity using a diagram and inspect approved lab identity metadata without tokens.",
+      "gate": "Cloud lab only; exact support and permissions verified in 01E.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB11",
+      "title": "Module Supply Chain Security",
+      "findings": [
+        "SEC04",
+        "SEC09"
+      ],
+      "sources": [
+        "PKG",
+        "PKG2",
+        "PS"
+      ],
+      "rationale": "Installing/importing modules can execute third-party code; repository trust does not prove package safety.",
+      "required": "Use approved repository, pinned versions/dependencies, review source and publisher, verify integrity where available; distinguish PSResourceGet from legacy PowerShellGet. Stage modules before class, with no network in offline labs.",
+      "prohibited": "No blind latest install, global repository trust changes or dynamic evaluation of downloaded text.",
+      "demo": "Read installed module metadata and compare pinned approved manifest; no install.",
+      "gate": "Offline read-only demonstration; package acquisition separately reviewed.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB12",
+      "title": "Logging, Transcription & Audit",
+      "findings": [
+        "SEC01",
+        "SEC20"
+      ],
+      "sources": [
+        "LOG51",
+        "LOG7",
+        "LOGLINUX"
+      ],
+      "rationale": "Transcripts and script block logging can contain secrets; platform channels differ.",
+      "required": "Use synthetic data; restrict ACL, retention and access, stop transcripts in finally. Windows PowerShell and PowerShell Core event channels differ; Linux logging uses platform logging. Evaluate Protected Event Logging with appropriate key handling.",
+      "prohibited": "No secret-bearing transcript, public log export or disabling audit to hide operations.",
+      "demo": "Generate a synthetic transcript in owned folder, inspect and remove; compare configured logging locations.",
+      "gate": "Local fixture only; logging-policy changes reserved for dedicated lab.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB13",
+      "title": "Background Jobs & Scheduled Tasks",
+      "findings": [
+        "SEC18",
+        "SEC19"
+      ],
+      "sources": [
+        "EP",
+        "IDENTITY"
+      ],
+      "rationale": "Background processes have their own context; scheduling adds persistent execution and identity risk.",
+      "required": "Use fixed task action and trusted absolute script path with restrictive ACL; explicit least-privileged identity; bounded waits and job cleanup; check result and exit code. Separate legacy PSScheduledJob from Task Scheduler and cross-platform schedulers.",
+      "prohibited": "No broad host discovery followed by remote execution; no automatic policy bypass; no stored plaintext task password.",
+      "demo": "Run fixed local computation with bounded wait and cleanup; scheduled task only in dedicated Windows lab.",
+      "gate": "No persistence on student host; task creation instructor-approved.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    },
+    {
+      "id": "SB14",
+      "title": "Laboratory Isolation & Cleanup",
+      "findings": [
+        "SEC02",
+        "SEC04",
+        "SEC06",
+        "SEC07",
+        "SEC11",
+        "SEC14",
+        "SEC18",
+        "SEC20"
+      ],
+      "sources": [],
+      "rationale": "Course controls must prevent accidental changes to production and shared resources.",
+      "required": "Use disposable VM/tenant/subscription or restricted container as appropriate. Verify exact resource IDs, tags and lab ownership before deletion; maintain rollback or restore plan, budgets and cleanup check. Process isolation alone is not a sandbox.",
+      "prohibited": "No production endpoints, broad deletes, unknown target or unattended destructive cleanup.",
+      "demo": "Review preflight manifest and cleanup checklist; simulate deletion on synthetic identifiers.",
+      "gate": "Course design decision; no live deletion in this phase.",
+      "status": "DESIGN_BASELINE",
+      "execution": "NOT_TESTED"
+    }
+  ]
+}
