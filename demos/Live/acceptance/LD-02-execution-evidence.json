@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "phase": "LD-02",
+  "date": "2026-12-14",
+  "baselineCommit": "65eedd886a302386d2e4499c90ac3d8d9f4f4957",
+  "source": "Operator-reported console results; normalized manually, not raw logs. Demos 001–005 recorded from prior phase summary.",
+  "environment": {
+    "os": "Windows 11 Pro",
+    "powershell": "7.6.11",
+    "logicalProcessors": 4,
+    "pester": "5.6.1",
+    "sqlServerModule": "22.3.0",
+    "threadJobModule": "Microsoft.PowerShell.ThreadJob",
+    "threadJobVersion": "2.2.0",
+    "sqlEngine": "16.0.4325.4",
+    "sqlCU": "CU28",
+    "sqlEdition": "Developer"
+  },
+  "summary": {
+    "demosPassed": 30,
+    "executionsPassed": 55,
+    "executionsFailed": 0,
+    "syntaxScriptsPassed": 32,
+    "repeatabilityDemos": 25
+  },
+  "demos": [
+    {
+      "id": "001",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1600,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "002",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1172,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "003",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 967,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "004",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 2682,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "005",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1025,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "006",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 917,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 973,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "007",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1212,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 929,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "008",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1047,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1000,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "009",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 997,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1034,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "010",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1103,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1058,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "011",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 39412,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 39781,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "012",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1940,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1492,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "013",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 2262,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 2007,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "014",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1675,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1753,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "015",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1397,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1364,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "016",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 2524,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 2384,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "017",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1155,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1066,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "018",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1165,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1064,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "019",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1808,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1520,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "020",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1600,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1253,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "021",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1205,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1110,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "022",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1537,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1127,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "023",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1701,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1226,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "024",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1181,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1284,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "025",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 861,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 855,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "026",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1208,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1213,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "027",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 1271,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1140,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "028",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 2149,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 1777,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "029",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": 5934,
+          "exitCode": 0
+        },
+        {
+          "run": 2,
+          "durationMs": 3138,
+          "exitCode": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "030",
+      "runs": [
+        {
+          "run": 1,
+          "durationMs": null,
+          "exitCode": null,
+          "status": "PASS"
+        },
+        {
+          "run": 2,
+          "durationMs": null,
+          "exitCode": null,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "sql": {
+    "validLogin": "PASS",
+    "invalidPassword": "PASS_MANUAL_REVIEW",
+    "untrustedCertificate": "PASS_MANUAL_REVIEW",
+    "explicitLabTrust": "PASS",
+    "encryptOption": true,
+    "sysadmin": 0,
+    "dbOwner": 0,
+    "viewServerState": 0,
+    "viewServerPerformanceState": 0,
+    "visibleOnlineDatabases": 5,
+    "windowsAuthentication": "NOT_TESTED",
+    "trustedCertificatePositive": "NOT_TESTED"
+  },
+  "limits": [
+    "No cross-platform execution",
+    "No automated semantic regression suite",
+    "001–005 executed once",
+    "030 executed in current process; timings and native exit codes not recorded",
+    "Cleanup checks detect new matching temporary directories only",
+    "No independent reproduction by assistant"
+  ]
+}
