@@ -13,6 +13,6 @@ Local fixtures RT01–RT16, RT18 and RT24 passed on every profile. RT17, RT19, R
 
 ## Final acceptance
 
-Run scripts/Test-Phase01C4F.ps1 with the explicit three accepted 4e package paths. No new demo execution. It reuses 4e validation, checks recorded Linux metadata, produces a report and JSON/CSV matrix under artifacts/phase-01c4f/<GUID>, hashes three payloads and seven original files and checks five negative cases. The manifest is not a signature or independent attestation. Local results are pending; do not mark 01C closed until acceptance succeeds. Continue with 01D–H, then training architecture.
+Run scripts/Test-Phase01C4F.ps1 with the explicit three accepted 4e package paths. No new demo execution. It reuses 4e validation, checks recorded Linux metadata, produces a report and JSON/CSV matrix under artifacts/phase-01c4f/<GUID>, hashes three payloads and seven original files and checks five negative cases. The manifest is not a signature or independent attestation. Local acceptance succeeded on 82064d7 (exit 0); accepted package c764feb4-b09f-4c79-b65d-a521c35943eb. Phase 01C is VERIFIED within the documented scope. Continue with 01D–H, then training architecture.
 
 Initial 4f package 8694d5dc-4484-4e4c-90c1-e5b049afcfbb failed CSV validation and is not accepted. Use only a new package from a successful run. Manifest is published after all validation checks.
