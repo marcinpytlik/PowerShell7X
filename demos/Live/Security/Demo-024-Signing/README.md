@@ -1,16 +1,14 @@
 # Demo 024 — Signing
 
-Czas: 7 min. Status: draft, wymaga próby na PowerShell 7.6.x.
+Czas: 7 min. LD-03D: oczekuje na lokalną walidację.
 
-Cel: Sprawdź podpis pliku systemowego i pliku bez podpisu; opcjonalny podpis wymaga certyfikatu testowego.
+```powershell
+./Demo.ps1
+$r = ./Demo.ps1 -PassThru
+```
 
-## Przebieg
+Domyślnie tylko odczyt podpisu pliku pwsh.exe i fikcyjnego skryptu. Oczekiwane NotSigned dla fikstury; status runtime zależy od instalacji i zaufania. OptionalSigning.Status = SKIP.
 
-1. (1 min) Przedstaw problem i oczekiwany wynik.
-2. (1–2 min) Omów kod w Demo.ps1 i wymagania.
-3. (2 min) Uruchom skrypt w osobnym procesie: `pwsh -NoProfile -File ./Demo.ps1`.
-4. (1–2 min) Omów obserwowany wynik i ograniczenia.
+Opcjonalny test wymaga osobnego, jawnie wybranego certyfikatu LAB do podpisywania kodu z kluczem prywatnym i EKU Code Signing. Przekaż obiekt certyfikatu jako -LabCertificate w tej samej sesji. Nie używaj certyfikatu produkcyjnego ani klucza organizacji. Demo nie generuje certyfikatu, nie importuje go do magazynu i nie zmienia zaufania ani ExecutionPolicy.
 
-## Bezpieczeństwo
-
-Nie uruchamiaj na produkcji. Skrypty używające plików tworzą unikalny katalog tymczasowy i sprzątają go w finally. Nie instalują modułów. Demo SQL wymaga jawnego wskazania laboratorium i zaufanego certyfikatu. Demo podpisu nie tworzy certyfikatu ani nie podpisuje pliku. Demo watchdog symuluje reakcję. Wyniki pomiarów zależą od sprzętu.
+Podpisujemy wyłącznie nową fiksturę w unikalnym katalogu tymczasowym, nie uruchamiamy jej, odczytujemy status, modyfikujemy treść i oczekujemy HashMismatch oraz zmiany SHA256. Początkowy status Valid lub NotTrusted jest akceptowany; NotTrusted nie oznacza zaufanego podpisu. Inne statusy wymagają diagnostyki środowiska; nie obchodzimy walidacji. Katalog jest usuwany w finally. Opcjonalny scenariusz bez odpowiedniego certyfikatu pozostaje SKIP, a nie PASS.
