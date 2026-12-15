@@ -1,6 +1,6 @@
 @{
     RootModule = 'SQLManiak.Windows.UpdateAudit.psm1'
-    ModuleVersion = '0.2.0'
+    ModuleVersion = '0.3.0'
     GUID = '704f2b1f-e145-4844-99ce-f526c1f86ebc'
     Author = 'SQLManiak'
     Description = 'Read-only Windows update inventory and source-aware evidence export.'

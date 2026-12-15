@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.2.0 Preview — WU-02A.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.3.0 Preview — WU-02B.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -72,7 +72,7 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU01.ps
 
 Test syntetyczny nie kontaktuje się z AD, Windows Update ani zdalnymi hostami. Następnie wykonaj test live na pojedynczym zatwierdzonym hoście i porównaj QFE z Get-HotFix, bieżące pakiety z Get-WindowsPackage -Online i zdarzenia z historią Windows Update. WUA history może być obcięta; nie porównuj liczby zdarzeń do liczby pakietów. Szczegóły: [WU-01-ACCEPTANCE.md](docs/WU-01-ACCEPTANCE.md).
 
-Plan kolejnych faz: WU-02B — ustandaryzowane pełne zbieranie zdalne (DISM/WUA i SystemState wykonywane lokalnie na celu w zatwierdzonej sesji remoting); WU-02C — kontrola zakresu, równoległości i timeoutów; WU-03 — baseline zatwierdzonych poprawek, porównanie snapshotów, raport HTML i rozbieżności między węzłami; WU-04 — regresja Pester, CI i lab Windows Server/FCI. Nie są częścią WU-01.
+Plan kolejnych faz: WU-02C — kontrola zakresu, równoległości i timeoutów; WU-03 — baseline zatwierdzonych poprawek, porównanie snapshotów, raport HTML i rozbieżności między węzłami; WU-04 — regresja Pester, CI i lab Windows Server/FCI. Nie są częścią WU-01.
 
 ## Źródła Microsoft Learn
 
@@ -96,3 +96,27 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02A.p
 ```
 
 Instrukcja, interpretacja i kryteria: [WU-02A-ACCEPTANCE.md](docs/WU-02A-ACCEPTANCE.md).
+
+## WU-02B — Remote Collection (PowerShell Remoting)
+
+Dodatkowy zestaw parametrów `-PSSession` używa istniejącej, autoryzowanej sesji. Moduł nie tworzy ani nie usuwa sesji, nie skanuje sieci, nie instaluje plików na celu i nie zmienia WinRM. Zaufany kod kolektora z dwóch stałych plików repozytorium jest przesyłany w pamięci, wykonywany lokalnie na celu w osobnym zakresie. Kolektor Windows z PowerShell 7.4+; worker przeznaczony dla Windows PowerShell 5.1 i Core 7.4+, FullLanguage (zgodność runtime obu wymaga potwierdzenia). Nie osłabiaj ograniczonych endpointów. WUA i DISM mogą wymagać odpowiedniego kontekstu administracyjnego.
+
+```powershell
+$session = $null
+try {
+    $session = New-PSSession -ComputerName 'server01.example.test' -ErrorAction Stop
+    $inventory = @(Get-SqlManiakWindowsUpdateInventory -PSSession $session -IncludeSystemState)
+    $inventory | Select-Object RequestedComputerName,ComputerName,CollectionStatus,CollectionReason,TargetPowerShellVersion,TargetPSEdition
+    $inventory.Sources | Format-Table Source,Status,Reason,RecordCount
+} finally {
+    if ($null -ne $session) { Remove-PSSession -Session $session }
+}
+```
+
+Na autoryzowanym celu można dodatkowo jawnie podać `-IncludePackages -IncludeHistory -HistoryLimit 50`. Tryb CIM pozostaje OS/QFE. WU-02B przetwarza sesje sekwencyjnie; `OperationTimeoutSec` dotyczy tylko zapytań CIM, nie stanowi limitu całego polecenia. Brak połączenia przy New-PSSession odnotuj osobno. Błąd już wskazanej sesji zwraca snapshot Error w zakresie żądanych źródeł. `RequestedComputerName` zachowuje cel sesji, `ComputerName` to obserwowana nazwa węzła (null przy błędzie transportu). JSON/CSV zachowują status, metadane silnika i osobne czasy kolektora oraz celu. Nie jest to dowód kryptograficzny tożsamości ani ocena compliance.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02B.ps1
+```
+
+WU-02B: testy offline/runtime i zdalne NOT RUN przed akceptacją operatora. [Kontrakt i procedura testu](docs/WU-02B-ACCEPTANCE.md).
