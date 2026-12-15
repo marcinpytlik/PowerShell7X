@@ -1,6 +1,6 @@
-# SQLManiak.SPN.Audit — SPN-04
+# SQLManiak.SPN.Audit — SPN-05
 
-Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywny odczyt live istniejącego konta PBIRS potwierdzony przez operatora. Negatywne testy live i pozostałe typy kont pozostają do weryfikacji laboratoryjnej SPN-06. SPN-03 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywne próby DNS/ADComputer/TCP potwierdzone przez operatora. Negatywne scenariusze dostawców i pozostałe topologie: SPN-06. SPN-04 offline VERIFIED (PowerShell 7.6.11 / Windows; klasyfikacja na danych syntetycznych). Wersja 0.4.0, PowerShell 7.6+ Core.
+Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywny odczyt live istniejącego konta PBIRS potwierdzony przez operatora. Negatywne testy live i pozostałe typy kont pozostają do weryfikacji laboratoryjnej SPN-06. SPN-03 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywne próby DNS/ADComputer/TCP potwierdzone przez operatora. Negatywne scenariusze dostawców i pozostałe topologie: SPN-06. SPN-04 offline VERIFIED (PowerShell 7.6.11 / Windows; klasyfikacja na danych syntetycznych). SPN-05 IMPLEMENTED, acceptance pending. Wersja 0.5.0, PowerShell 7.6+ Core.
 
 Moduł samodzielny w toolkit. Fundament i tryb offline nie wymagają AD ani instalowania modułów. Tryb live wymaga Windows, RSAT ActiveDirectory i prawa odczytu wskazanych obiektów. Używa aktualnego kontekstu Windows. Żadnych zmian AD ani automatycznych napraw.
 
@@ -95,3 +95,30 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN04.ps1
 ```
 
 [Kontrakt SPN-04](docs/SPN-04-CONTRACT.md) | [Bramka SPN-04](docs/SPN-04-ACCEPTANCE.md)
+
+## SPN-05 — raporty i snapshoty
+
+Zachowaj wynik klasyfikatora w `$classification` (przykład SPN-04), a odczyt AD w `$inventory`. Lokalny katalog ma istnieć i mieć odpowiedni ACL; nie zapisuj do repo. Każdy eksport wymaga pełnej absolutnej ścieżki bez UNC — wybierz dysk lokalny pod swoją kontrolą. Pliku nie nadpisujemy; wersjonuj nazwy. W przypadku przerwanego zapisu zweryfikuj i usuń niekompletny plik ręcznie.
+
+```powershell
+# Istniejący katalog lokalny, poza repo; dostosuj do własnego środowiska.
+$out = 'C:\Audit\SPN'
+$classification | Export-SqlManiakSpnReport -Format HTML -Path (Join-Path $out 'report.html')
+$classification | Export-SqlManiakSpnReport -Format CSV -Path (Join-Path $out 'report.csv')
+$classification | Export-SqlManiakSpnReport -Format JSON -Path (Join-Path $out 'report.json')
+$inventory | Export-SqlManiakSpnSnapshot -Path (Join-Path $out 'before.json')
+$classification | New-SqlManiakSpnChangeRequest -Path (Join-Path $out 'change-request.json')
+
+# Po niezależnie zatwierdzonej i wykonanej zmianie: zapisz nowy odczyt jako after.json.
+$before = Get-Content (Join-Path $out 'before.json') -Raw | ConvertFrom-Json -DateKind String
+$after = Get-Content (Join-Path $out 'after.json') -Raw | ConvertFrom-Json -DateKind String
+Compare-SqlManiakSpnSnapshot -Before $before -After $after
+```
+
+JSON zachowuje surowe pola, HTML koduje wartości, CSV spłaszcza i prefiksuje teksty potencjalnie interpretowane jako formuły. Otwieraj CSV jako tekst przy nieufnych danych; ochrona zależy również od importera. Raporty mogą zawierać dane operacyjne. Pakiet zmian to rekomendacja bez wykonywalnych komend, nie zgoda na usunięcie. Domyślna ocena na bieżący czas UTC — historyczne fixtures mogą dać 0 kandydatów (przeterminowana recenzja). Porównanie dotyczy widocznych wartości SPN i trzech flag UAC, nie dowodzi zmian katalogowych ani pełnego stanu KCD/RBCD.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN05.ps1
+```
+
+[Kontrakt SPN-05](docs/SPN-05-CONTRACT.md) | [Bramka SPN-05](docs/SPN-05-ACCEPTANCE.md)
