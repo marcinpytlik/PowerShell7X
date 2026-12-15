@@ -1,0 +1,192 @@
+[
+  {
+    "spn": "HTTP/pbirs.example.test",
+    "status": "Parsed",
+    "serviceClass": "HTTP",
+    "hostName": "pbirs.example.test",
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": null
+  },
+  {
+    "spn": "HTTP/PBIRS",
+    "status": "Parsed",
+    "serviceClass": "HTTP",
+    "hostName": "PBIRS",
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": null
+  },
+  {
+    "spn": "MSSQLSvc/sql-fci.example.test:1520",
+    "status": "Parsed",
+    "serviceClass": "MSSQLSvc",
+    "hostName": "sql-fci.example.test",
+    "port": 1520,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": null
+  },
+  {
+    "spn": "MSSQLSvc/sql.example.test:TRAINING",
+    "status": "Parsed",
+    "serviceClass": "MSSQLSvc",
+    "hostName": "sql.example.test",
+    "port": null,
+    "instanceName": "TRAINING",
+    "serviceName": null,
+    "reason": null
+  },
+  {
+    "spn": "ldap/dc.example.test/example.test",
+    "status": "Parsed",
+    "serviceClass": "ldap",
+    "hostName": "dc.example.test",
+    "port": null,
+    "instanceName": null,
+    "serviceName": "example.test",
+    "reason": null
+  },
+  {
+    "spn": "ldap/dc.example.test:389/example.test",
+    "status": "Parsed",
+    "serviceClass": "ldap",
+    "hostName": "dc.example.test",
+    "port": 389,
+    "instanceName": null,
+    "serviceName": "example.test",
+    "reason": null
+  },
+  {
+    "spn": "MSSQLSvc/sql.example.test:65535",
+    "status": "Parsed",
+    "serviceClass": "MSSQLSvc",
+    "hostName": "sql.example.test",
+    "port": 65535,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": null
+  },
+  {
+    "spn": "MSSQLSvc/sql.example.test:0",
+    "status": "Unsupported",
+    "serviceClass": "MSSQLSvc",
+    "hostName": "sql.example.test",
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "PortOutOfRange"
+  },
+  {
+    "spn": "MSSQLSvc/sql.example.test:65536",
+    "status": "Unsupported",
+    "serviceClass": "MSSQLSvc",
+    "hostName": "sql.example.test",
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "PortOutOfRange"
+  },
+  {
+    "spn": "MSSQLSvc/sql.example.test:99999999999999999999",
+    "status": "Unsupported",
+    "serviceClass": "MSSQLSvc",
+    "hostName": "sql.example.test",
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "PortOutOfRange"
+  },
+  {
+    "spn": "",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP/",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP/host:",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP/host/",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP/host/a/b",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP/[::1]:443",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": " HTTP/host",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  },
+  {
+    "spn": "HTTP/host\n",
+    "status": "Unsupported",
+    "serviceClass": null,
+    "hostName": null,
+    "port": null,
+    "instanceName": null,
+    "serviceName": null,
+    "reason": "UnsupportedShape"
+  }
+]
