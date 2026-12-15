@@ -210,15 +210,7 @@ Z własnego konta domenowego, z RSAT i zaimportowanym modułem, wykonaj odczyt k
 
 ~~~powershell
 $scope = @{
-    Account    = 'gmsa-sql01
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-
+    Account    = 'gmsa-sql01$'
     Server     = 'dc.example.test'
     SearchBase = 'DC=example,DC=test'
 }
@@ -265,74 +257,10 @@ Na podstawie ewidencji z punktu 9 podaj listę rzeczywistych, uzgodnionych sAMAc
 
 ~~~powershell
 $accounts = @(
-    'gmsa-sql01
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-, 'gmsa-sql02
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-,
-    'gmsa-sql03
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-, 'gmsa-sql04
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-,
-    'gmsa-agent01
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-, 'gmsa-agent02
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-,
-    'gmsa-agent03
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-, 'gmsa-agent04
-
-- Kontrakt SPN-04: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-04-CONTRACT.md
-- Runbook PBIRS: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md
-- Lab integracyjny SPN-06: https://github.com/marcinpytlik/PowerShell7X/blob/main/toolkit/SQLManiak.SPN.Audit/docs/SPN-06-ACCEPTANCE.md
-- Microsoft Learn — poświadczenia źródeł Reporting Services: https://learn.microsoft.com/en-us/sql/reporting-services/report-data/specify-credential-and-connection-information-for-report-data-sources
-- Microsoft Learn — rejestracja SPN SQL Server: https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/register-a-service-principal-name-for-kerberos-connections
-- Microsoft Learn — Get-OdbcDsn: https://learn.microsoft.com/en-us/powershell/module/wdac/get-odbcdsn
-
+    'gmsa-sql01$', 'gmsa-sql02$',
+    'gmsa-sql03$', 'gmsa-sql04$',
+    'gmsa-agent01$', 'gmsa-agent02$',
+    'gmsa-agent03$', 'gmsa-agent04$'
 )
 $inventory = @(Get-SqlManiakSpnInventory `
     -Account $accounts -Server 'dc.example.test' `
