@@ -1,6 +1,6 @@
 # SQLManiak.SPN.Audit — changelog
 
-- **0.7.0 preview** — end-to-end synthetic PBIRS training, DBA runbook, release gate, SPN-07 test and CI extension; no API/schema changes. Runtime acceptance pending.
+- **0.7.0 preview** — end-to-end synthetic PBIRS training, DBA runbook, release gate, SPN-07 test and CI extension; no API/schema changes. Offline verified on 2026-12-15 (PowerShell 7.6.11, Windows; SPN-01–07 PASS, CI PASS); actual remaining integration NOT RUN.
 - **0.6.0** — offline quality gates, provider seams, local path hardening, 13 Pester tests, analyzer and CI. Authorized negative lab remains outstanding.
 - **0.5.0** — HTML/CSV/JSON, local snapshots and observed comparison, advisory change-review packet.
 - **0.4.0** — manually reviewed scoped classification with freshness and conflict checks.
