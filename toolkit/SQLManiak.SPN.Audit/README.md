@@ -1,6 +1,6 @@
 # SQLManiak.SPN.Audit — SPN-02
 
-Status: SPN-01 VERIFIED; SPN-02 IMPLEMENTED, runtime acceptance pending. Wersja 0.2.0, PowerShell 7.6+ Core.
+Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows); live AD acceptance pending. Wersja 0.2.0, PowerShell 7.6+ Core.
 
 Moduł samodzielny w toolkit. Fundament i tryb offline nie wymagają AD ani instalowania modułów. Tryb live wymaga Windows, RSAT ActiveDirectory i prawa odczytu wskazanych obiektów. Używa aktualnego kontekstu Windows. Żadnych zmian AD ani automatycznych napraw.
 
