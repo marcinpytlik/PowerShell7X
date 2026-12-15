@@ -5,7 +5,8 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $Before=@{Logs=20;Temp=10;Data=200}
 $After=@{Logs=90;Temp=15;Data=200}
-$Rows=@(foreach($k in $Before.Keys){[pscustomobject]@{Folder=$k;BeforeGiB=$Before[$k];AfterGiB=$After[$k];GrowthGiB=$After[$k]-$Before[$k]}} | Sort-Object GrowthGiB -Descending)
+$Rows=@(foreach($k in $Before.Keys){[pscustomobject]@{Folder=$k;BeforeGiB=$Before[$k];AfterGiB=$After[$k];GrowthGiB=$After[$k]-$Before[$k]}})
+$Rows=@($Rows | Sort-Object GrowthGiB -Descending)
 $FreeDrop=80;$Explained=($Rows|Measure-Object GrowthGiB -Sum).Sum
 if ($Rows[0].Folder -ne 'Logs' -or $FreeDrop-$Explained -ne 5) { throw 'Disk incident assertion failed' }
 $Rows
