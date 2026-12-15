@@ -4,6 +4,7 @@ $script:UpdateAuditWorkerRoot = Join-Path $PSScriptRoot 'Private'
 . (Join-Path $script:UpdateAuditWorkerRoot 'InventoryCore.ps1')
 . (Join-Path $script:UpdateAuditWorkerRoot 'SystemState.ps1')
 . (Join-Path $script:UpdateAuditWorkerRoot 'RemoteCollection.ps1')
+. (Join-Path $script:UpdateAuditWorkerRoot 'BatchCollection.ps1')
 
 function Get-SqlManiakWindowsUpdateInventory {
     <#
@@ -92,7 +93,11 @@ function Export-SqlManiakWindowsUpdateReport {
                             CollectionTransport = Get-UpdateAuditProperty $snapshot 'CollectionTransport'
                             CollectionStatus = Get-UpdateAuditProperty $snapshot 'CollectionStatus'; CollectionReason = Get-UpdateAuditProperty $snapshot 'CollectionReason'
                             TargetPowerShellVersion = Get-UpdateAuditProperty $snapshot 'TargetPowerShellVersion'; TargetPSEdition = Get-UpdateAuditProperty $snapshot 'TargetPSEdition'
-                            CollectorStartedUtc = Get-UpdateAuditProperty $snapshot 'CollectorStartedUtc'; CollectorCompletedUtc = Get-UpdateAuditProperty $snapshot 'CollectorCompletedUtc' 
+                            CollectorStartedUtc = Get-UpdateAuditProperty $snapshot 'CollectorStartedUtc'; CollectorCompletedUtc = Get-UpdateAuditProperty $snapshot 'CollectorCompletedUtc'
+                            BatchId = Get-UpdateAuditProperty $snapshot 'BatchId'; BatchOrdinal = Get-UpdateAuditProperty $snapshot 'BatchOrdinal'
+                            CollectionDurationMilliseconds = Get-UpdateAuditProperty $snapshot 'CollectionDurationMilliseconds'; TargetTimeoutSec = Get-UpdateAuditProperty $snapshot 'TargetTimeoutSec'
+                            ConnectionStartedUtc = Get-UpdateAuditProperty $snapshot 'ConnectionStartedUtc'; ConnectionCompletedUtc = Get-UpdateAuditProperty $snapshot 'ConnectionCompletedUtc'
+                            CancellationStatus = Get-UpdateAuditProperty $snapshot 'CancellationStatus'; JobCleanupStatus = Get-UpdateAuditProperty $snapshot 'JobCleanupStatus' 
                             Source = $source.Source; Status = $source.Status; Reason = $source.Reason
                             RecordCount = $source.RecordCount; TotalAvailable = $source.TotalAvailable
                             RowType = $(if ($null -eq $record) { 'SourceSummary' } else { 'Record' })
@@ -131,4 +136,4 @@ function Export-SqlManiakWindowsUpdateReport {
     }
 }
 
-Export-ModuleMember -Function Get-SqlManiakWindowsUpdateInventory,Export-SqlManiakWindowsUpdateReport
+Export-ModuleMember -Function Get-SqlManiakWindowsUpdateInventory,Export-SqlManiakWindowsUpdateReport,Get-SqlManiakWindowsUpdateBatch

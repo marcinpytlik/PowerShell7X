@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.3.0 Preview — WU-02B.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.4.0 Preview — WU-02C.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -72,7 +72,7 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU01.ps
 
 Test syntetyczny nie kontaktuje się z AD, Windows Update ani zdalnymi hostami. Następnie wykonaj test live na pojedynczym zatwierdzonym hoście i porównaj QFE z Get-HotFix, bieżące pakiety z Get-WindowsPackage -Online i zdarzenia z historią Windows Update. WUA history może być obcięta; nie porównuj liczby zdarzeń do liczby pakietów. Szczegóły: [WU-01-ACCEPTANCE.md](docs/WU-01-ACCEPTANCE.md).
 
-Plan kolejnych faz: WU-02C — kontrola zakresu, równoległości i timeoutów; WU-03 — baseline zatwierdzonych poprawek, porównanie snapshotów, raport HTML i rozbieżności między węzłami; WU-04 — regresja Pester, CI i lab Windows Server/FCI. Nie są częścią WU-01.
+Plan kolejnych faz: WU-03 — baseline zatwierdzonych poprawek, porównanie snapshotów, raport HTML i rozbieżności między węzłami; WU-04 — regresja Pester, CI i lab Windows Server/FCI. Nie są częścią WU-01.
 
 ## Źródła Microsoft Learn
 
@@ -120,3 +120,20 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02B.p
 ```
 
 WU-02B: regresja WU-01–02B offline PASS oraz dodatni odczyt przez PSSession do Windows PowerShell 5.1 Desktop potwierdzone przez operatora (kolektor PowerShell 7.6.11 Core na Windows, sesja podwyższona). OS/QFE/DISM i historia WUA Observed; SystemState Partial z WuaRebootRequired Unknown. Przyczyna niedostępności tej właściwości pozostaje nieustalona. Endpoint zdalny Core 7.4+, pełne testy Windows Server/FCI, negatywne testy live i zdalny eksport rzeczywistych danych nadal NOT RUN. [Kontrakt i procedura testu](docs/WU-02B-ACCEPTANCE.md).
+
+## WU-02C — Multi-Server Collection & Throttling
+
+```powershell
+$inventory = @(Get-SqlManiakWindowsUpdateBatch `
+    -ComputerName 'server01.example.test','server02.example.test' `
+    -IncludeSystemState -ThrottleLimit 2 -TargetTimeoutSec 180)
+$inventory | Select-Object BatchOrdinal,RequestedComputerName,ComputerName,CollectionStatus,CollectionReason,CollectionDurationMilliseconds,CancellationStatus,JobCleanupStatus | Format-Table -AutoSize
+```
+
+Wybierz 1–64 zatwierdzone nazwy lub istniejące `-PSSession`. W trybie nazw moduł otwiera sesje sekwencyjnie na już dostępnych endpointach WSMan i usuwa tylko własne sesje; istniejących sesji operatora nie usuwa. Następnie wykonuje zadania równolegle z `-ThrottleLimit` (1–16, domyślnie 4). `-ConnectionTimeoutSec` ustawia WSMan OpenTimeout, `-TargetTimeoutSec` to budżet od momentu zlecenia zadania, `-OperationTimeoutSec` dotyczy tylko CIM. Żaden z nich nie jest gwarantowaną granicą czasu całej operacji/transportu. Po przekroczeniu budżetu kolektor podejmuje próbę Stop-Job i sprząta tylko własne zadanie; Requested nie dowodzi przerwania pracy na celu. Gdy anulowanie lub sprzątanie zawiedzie, zatrzymujemy kolejne starty. Wyniki normalnie kończonej serii zachowują kolejność wejścia, w tym błędy połączeń i timeouty. Dodatkowe pola JSON/CSV obejmują identyfikator serii, numer celu, czasy połączenia, czas kolekcji i status anulowania/sprzątania. Moduł nie zmienia konfiguracji systemu.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02C.ps1
+```
+
+WU-02C: regresja WU-01–02C offline PASS oraz rzeczywisty batch w trybie nazw dla jednego zatwierdzonego celu VERIFIED przez operatora (PowerShell 7.6.11 Core na Windows). OS/QFE/DISM/WUA Observed, SystemState i zbiorcza kompletność Partial; JobCleanupStatus Succeeded. Równoległość i timeout/cancel potwierdzone syntetycznie, rzeczywiste 2+ cele, kontrolowane negatywne testy live, weryfikacja własności sesji i eksport danych rzeczywistych pozostają NOT RUN. [Kontrakt, ograniczenia i procedura](docs/WU-02C-ACCEPTANCE.md).
