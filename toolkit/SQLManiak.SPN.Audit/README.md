@@ -151,4 +151,4 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN07.ps1
 
 Wydanie 1.0.0 pozostaje odrębną decyzją po rzeczywistym labie i przeglądzie ograniczeń. Offline PASS nie oznacza pełnej gotowości integracyjnej.
 
-[Instrukcja praktycznego testowania PBIRS w środowisku operatora](docs/PBIRS-LOCAL-TEST.md) — pierwsze odczyty, dowody, lokalne raporty, sesja RDL/ODBC i walidacja po zatwierdzonej zmianie AD.
+[Instrukcja praktycznego testowania PBIRS i SQL Server (Markdown)](docs/PBIRS-LOCAL-TEST.md) | [Instrukcja praktycznego testowania PBIRS i SQL Server (Word)](docs/SQLManiak_SPN_Audit_Instrukcja_Testowania_PBIRS.docx) — audyt kont, FCI i gMSA, raporty, sesje Kerberos, walidacja po zatwierdzonej zmianie AD oraz plan SPN-08 (niezaimplementowany).
