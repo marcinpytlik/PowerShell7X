@@ -12,6 +12,8 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'Public/Test-SqlManiakSpnEndpoint.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SqlManiakSpnEvidence.ps1')
 
+. (Join-Path $PSScriptRoot 'Public/Get-SqlManiakSpnClassification.ps1')
+
 Export-ModuleMember -Function @(
     'ConvertFrom-SqlManiakSpn'
     'Get-SqlManiakSpnInventory'
@@ -21,4 +23,5 @@ Export-ModuleMember -Function @(
     'Get-SqlManiakSpnComputer'
     'Test-SqlManiakSpnEndpoint'
     'Get-SqlManiakSpnEvidence'
+    'Get-SqlManiakSpnClassification'
 )
