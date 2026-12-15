@@ -8,10 +8,11 @@ $manifest = Join-Path (Split-Path $PSScriptRoot -Parent) 'SQLManiak.SPN.Audit.ps
 $module = Import-Module $manifest -PassThru -Force
 $moduleInfo = Test-ModuleManifest -Path $manifest
 
-if ($moduleInfo.Version -ne [version]'0.1.0') { throw 'Unexpected version.' }
-if (@($module.ExportedFunctions.Keys).Count -ne 1 -or
-    -not $module.ExportedFunctions.ContainsKey('ConvertFrom-SqlManiakSpn')) {
-    throw 'Unexpected public contract.'
+if ($moduleInfo.Version -ne [version]'0.2.0') { throw 'Unexpected version.' }
+$expectedExports = @('ConvertFrom-SqlManiakSpn','Get-SqlManiakSpnInventory','Get-SqlManiakDelegationState','Get-SqlManiakSpnDuplicate')
+if (@($module.ExportedFunctions.Keys).Count -ne $expectedExports.Count) { throw 'Unexpected public contract.' }
+foreach ($name in $expectedExports) {
+    if (-not $module.ExportedFunctions.ContainsKey($name)) { throw "Missing export: $name" }
 }
 
 $cases = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Fixtures/spn-cases.json') -Raw |
