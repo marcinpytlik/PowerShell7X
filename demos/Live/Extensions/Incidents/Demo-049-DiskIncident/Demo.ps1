@@ -9,6 +9,8 @@ $Rows=@(foreach($k in $Before.Keys){[pscustomobject]@{Folder=$k;BeforeGiB=$Befor
 $Rows=@($Rows | Sort-Object GrowthGiB -Descending)
 $FreeDrop=80;$Explained=($Rows|Measure-Object GrowthGiB -Sum).Sum
 if ($Rows[0].Folder -ne 'Logs' -or $FreeDrop-$Explained -ne 5) { throw 'Disk incident assertion failed' }
-$Rows
-[pscustomobject]@{FreeDropGiB=$FreeDrop;AccountedGiB=$Explained;UnexplainedGiB=$FreeDrop-$Explained;Action='Investigate writer and retention; no deletion';Source='SIMULATED'}
+Write-Host '=== Folder growth ==='
+$Rows | Format-Table -AutoSize | Out-Host
+Write-Host '=== Capacity reconciliation ==='
+[pscustomobject]@{FreeDropGiB=$FreeDrop;AccountedGiB=$Explained;UnexplainedGiB=$FreeDrop-$Explained;Action='Investigate writer and retention; no deletion';Source='SIMULATED'} | Format-List | Out-Host
 Write-Host 'DEMO 049: PASS'

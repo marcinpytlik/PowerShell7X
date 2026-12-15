@@ -14,7 +14,9 @@ try {
     $Hashes=@(foreach($f in $Candidates){[pscustomobject]@{Name=$f.Name;Length=$f.Length;Hash=(Get-FileHash -LiteralPath $f.FullName).Hash}})
     $Duplicates=@($Hashes | Group-Object Hash | Where-Object Count -gt 1 | ForEach-Object {[pscustomobject]@{Files=($_.Group.Name | Sort-Object) -join ', ';Count=$_.Count;PotentialBytes=($_.Count-1)*$_.Group[0].Length}})
     if ($Candidates.Count -ne 3 -or $Duplicates.Count -ne 1 -or $Duplicates[0].PotentialBytes -ne 4) { throw 'Duplicate detection failed' }
-    $Duplicates
-    [pscustomobject]@{FilesScanned=$Files.Count;FilesHashed=$Candidates.Count;Deleted=0}
+    Write-Host '=== Duplicate groups ==='
+    $Duplicates | Format-Table -AutoSize | Out-Host
+    Write-Host '=== Scan summary ==='
+    [pscustomobject]@{FilesScanned=$Files.Count;FilesHashed=$Candidates.Count;Deleted=0} | Format-List | Out-Host
 } finally { Remove-Item -LiteralPath $Root -Recurse -Force }
 Write-Host 'DEMO 039: PASS'

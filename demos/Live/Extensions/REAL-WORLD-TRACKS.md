@@ -1,6 +1,6 @@
 # Real-World Administration & Incident Response
 
-20 dodatkowych demonstracji po 7 min (140 min). Skrypty bezpośrednie, nie rozszerzają zamrożonego katalogu 001–030. Domyślne wykonanie na fiksturach, opcjonalne rzeczywiste odczyty wyłącznie w instrukcjach. Status: lokalny smoke oczekuje.
+20 dodatkowych demonstracji po 7 min (140 min). Skrypty bezpośrednie, nie rozszerzają zamrożonego katalogu 001–030. Domyślne wykonanie na fiksturach, opcjonalne rzeczywiste odczyty wyłącznie w instrukcjach. Status: smoke 20/20 PASS na 7d0d9d0; po korekcie prezentacji sześciu demonstracji ponowny test oczekuje. [Akceptacja](ACCEPTANCE.md).
 
 | Id | Temat | Materiały |
 |---|---|---|

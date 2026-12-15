@@ -17,6 +17,8 @@ $Samples=@(0..4 | ForEach-Object { [pscustomobject]@{Time=$Start.AddDays($_);Fre
 $Result=Get-Forecast $Samples 100
 $Flat=Get-Forecast @([pscustomobject]@{Time=$Start;FreeGiB=450},[pscustomobject]@{Time=$Start.AddDays(1);FreeGiB=450}) 100
 if ($Result.DaysToZero -ne 18 -or $Result.DaysToReserve -ne 14 -or $null -ne $Flat.DaysToZero) { throw 'Forecast assertion failed' }
-$Samples
-$Result
+Write-Host '=== Capacity history ==='
+$Samples | Format-Table -AutoSize | Out-Host
+Write-Host '=== Forecast ==='
+$Result | Format-List | Out-Host
 Write-Host 'DEMO 034: PASS'

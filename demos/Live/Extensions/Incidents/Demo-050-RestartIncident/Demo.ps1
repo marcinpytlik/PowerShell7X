@@ -11,6 +11,8 @@ $Events=@(
 )
 $Unexpected=@($Events|Where-Object {($_.Provider -eq 'Microsoft-Windows-Kernel-Power' -and $_.Id -eq 41) -or ($_.Provider -eq 'EventLog' -and $_.Id -eq 6008)}).Count -gt 0
 if (-not $Unexpected) { throw 'Restart incident assertion failed' }
-$Events|Sort-Object Time
-[pscustomobject]@{Classification='UNCLEAN_SHUTDOWN_INDICATED';RootCause='UNKNOWN';Next='Correlate hypervisor, hardware, update and crash evidence';Source='SIMULATED'}
+Write-Host '=== Event timeline ==='
+$Events | Sort-Object Time | Format-Table -AutoSize | Out-Host
+Write-Host '=== Incident assessment ==='
+[pscustomobject]@{Classification='UNCLEAN_SHUTDOWN_INDICATED';RootCause='UNKNOWN';Next='Correlate hypervisor, hardware, update and crash evidence';Source='SIMULATED'} | Format-List | Out-Host
 Write-Host 'DEMO 050: PASS'
