@@ -1,6 +1,6 @@
-# SQLManiak.SPN.Audit — SPN-06
+# SQLManiak.SPN.Audit — SPN-07
 
-Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywny odczyt live istniejącego konta PBIRS potwierdzony przez operatora. Negatywne testy live i pozostałe typy kont pozostają do weryfikacji laboratoryjnej SPN-06. SPN-03 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywne próby DNS/ADComputer/TCP potwierdzone przez operatora. Negatywne scenariusze dostawców i pozostałe topologie: SPN-06. SPN-04 offline VERIFIED (PowerShell 7.6.11 / Windows; klasyfikacja na danych syntetycznych). SPN-05 offline VERIFIED (PowerShell 7.6.11 / Windows; raporty, WhatIf, snapshoty, pakiet rekomendacji i cleanup na danych syntetycznych). SPN-06 offline VERIFIED (PowerShell 7.6.11 / Windows; 19 AST sources, Pester 13/13, PSScriptAnalyzer 25 reviewed nonblocking diagnostics; GitHub Actions offline PASS). Autoryzowany negatywny lab AD/DNS/TCP oraz dodatkowe typy kont/topologie nadal NOT RUN. Wersja 0.6.0, PowerShell 7.6+ Core.
+Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywny odczyt live istniejącego konta PBIRS potwierdzony przez operatora. Negatywne testy live i pozostałe typy kont pozostają do weryfikacji laboratoryjnej SPN-06. SPN-03 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywne próby DNS/ADComputer/TCP potwierdzone przez operatora. Negatywne scenariusze dostawców i pozostałe topologie: SPN-06. SPN-04 offline VERIFIED (PowerShell 7.6.11 / Windows; klasyfikacja na danych syntetycznych). SPN-05 offline VERIFIED (PowerShell 7.6.11 / Windows; raporty, WhatIf, snapshoty, pakiet rekomendacji i cleanup na danych syntetycznych). SPN-06 offline VERIFIED (PowerShell 7.6.11 / Windows; 19 AST sources, Pester 13/13, PSScriptAnalyzer 25 reviewed nonblocking diagnostics; GitHub Actions offline PASS). Autoryzowany negatywny lab AD/DNS/TCP oraz dodatkowe typy kont/topologie nadal NOT RUN. SPN-07 IMPLEMENTED, runtime NOT RUN. Wersja 0.7.0 preview (nie GA), PowerShell 7.6+ Core.
 
 Moduł samodzielny w toolkit. Fundament i tryb offline nie wymagają AD ani instalowania modułów. Tryb live wymaga Windows, RSAT ActiveDirectory i prawa odczytu wskazanych obiektów. Używa aktualnego kontekstu Windows. Żadnych zmian AD ani automatycznych napraw.
 
@@ -138,3 +138,15 @@ Bramki: regresja SPN-01–05, parser AST i allowlista poleceń, Pester z atrapam
 Rzeczywista integracja to osobny, jawnie autoryzowany lab; skrypt nie przygotowuje AD, DNS ani reguł firewall. Nie wykonuj prób negatywnych na produkcji.
 
 [Bramka SPN-06 i instrukcja lab](docs/SPN-06-ACCEPTANCE.md)
+
+## SPN-07 — training and release preparation
+
+[Runbook DBA / PBIRS](docs/PBIRS-RUNBOOK.md) | [Laboratorium 45 minut](docs/TRAINING-LAB.md) | [Bramka końcowa](docs/SPN-07-ACCEPTANCE.md) | [Changelog](docs/CHANGELOG.md)
+
+Demo jest całkowicie offline, korzysta z fikcyjnego fixture, zapisuje sześć artefaktów w podanym istniejącym pustym katalogu lokalnym i symuluje zmianę wyłącznie w pamięci. Nie należy używać jego stałej daty oceny do produkcji. Testy:
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN07.ps1
+```
+
+Wydanie 1.0.0 pozostaje odrębną decyzją po rzeczywistym labie i przeglądzie ograniczeń. Offline PASS nie oznacza pełnej gotowości integracyjnej.
