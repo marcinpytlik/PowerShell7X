@@ -8,8 +8,8 @@ $manifest = Join-Path (Split-Path $PSScriptRoot -Parent) 'SQLManiak.SPN.Audit.ps
 $module = Import-Module $manifest -PassThru -Force
 $moduleInfo = Test-ModuleManifest -Path $manifest
 
-if ($moduleInfo.Version -ne [version]'0.2.0') { throw 'Unexpected version.' }
-$expectedExports = @('ConvertFrom-SqlManiakSpn','Get-SqlManiakSpnInventory','Get-SqlManiakDelegationState','Get-SqlManiakSpnDuplicate')
+if ($moduleInfo.Version -ne [version]'0.3.0') { throw 'Unexpected version.' }
+$expectedExports = @('ConvertFrom-SqlManiakSpn','Get-SqlManiakSpnInventory','Get-SqlManiakDelegationState','Get-SqlManiakSpnDuplicate','Resolve-SqlManiakSpnHost','Get-SqlManiakSpnComputer','Test-SqlManiakSpnEndpoint','Get-SqlManiakSpnEvidence')
 if (@($module.ExportedFunctions.Keys).Count -ne $expectedExports.Count) { throw 'Unexpected public contract.' }
 foreach ($name in $expectedExports) {
     if (-not $module.ExportedFunctions.ContainsKey($name)) { throw "Missing export: $name" }

@@ -1,0 +1,118 @@
+[
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-DNS-PBIRS.example.test-0",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "DNS",
+    "HostName": "PBIRS.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "Observed",
+    "Reason": "Synthetic",
+    "Details": {
+      "Addresses": [
+        "192.0.2.20"
+      ],
+      "Aliases": [
+        {
+          "Name": "pbirs.example.test",
+          "Target": "node.example.test"
+        }
+      ]
+    }
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-ADComputer-pbirs.example.test-0",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "ADComputer",
+    "HostName": "pbirs.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "NotObserved",
+    "Reason": "Synthetic",
+    "Details": {
+      "MatchCount": 0,
+      "Objects": []
+    }
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-TCP-sql-fci.example.test-1520",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "TCP",
+    "HostName": "sql-fci.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "Observed",
+    "Reason": "Synthetic",
+    "Details": {
+      "TargetIP": "192.0.2.30",
+      "Port": 1520
+    }
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-TCP-sql-fci.example.test-1433",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "TCP",
+    "HostName": "sql-fci.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "NotObserved",
+    "Reason": "Synthetic",
+    "Details": {
+      "TargetIP": "192.0.2.30",
+      "Port": 1433
+    }
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-TCP-pbirs.example.test-443",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "TCP",
+    "HostName": "pbirs.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "Observed",
+    "Reason": "Synthetic",
+    "Details": {
+      "TargetIP": "192.0.2.20",
+      "Port": 443
+    }
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-DNS-node.example.test-0",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "DNS",
+    "HostName": "node.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "Observed",
+    "Reason": "Synthetic",
+    "Details": {
+      "Addresses": [
+        "192.0.2.20"
+      ]
+    }
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-CMDB-unused.example.test-0",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "CMDB",
+    "HostName": "unused.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "Unknown",
+    "Reason": "Synthetic",
+    "Details": {}
+  },
+  {
+    "SchemaVersion": 3,
+    "ObservationId": "synthetic-DNS-unused.example.test-0",
+    "ObservedUtc": "2026-01-01T00:00:00Z",
+    "Kind": "DNS",
+    "HostName": "unused.example.test",
+    "Source": "SyntheticFixture",
+    "Status": "Error",
+    "Reason": "Synthetic",
+    "Details": {
+      "Queries": []
+    }
+  }
+]
