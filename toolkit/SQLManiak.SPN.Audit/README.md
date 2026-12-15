@@ -150,3 +150,5 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN07.ps1
 ```
 
 Wydanie 1.0.0 pozostaje odrębną decyzją po rzeczywistym labie i przeglądzie ograniczeń. Offline PASS nie oznacza pełnej gotowości integracyjnej.
+
+[Instrukcja praktycznego testowania PBIRS w środowisku operatora](docs/PBIRS-LOCAL-TEST.md) — pierwsze odczyty, dowody, lokalne raporty, sesja RDL/ODBC i walidacja po zatwierdzonej zmianie AD.
