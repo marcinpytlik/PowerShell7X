@@ -1,7 +1,7 @@
 # SPN-03 — Acceptance
 
 Baseline: main ca90e023d4759371c278c1fb99737aa5de5ba7b0.
-Status: OFFLINE VERIFIED — 2026-12-15; live evidence adapters pending.
+Status: VERIFIED w zakresie testów offline oraz pozytywnych prób live DNS/ADComputer/TCP — 2026-12-15.
 
 | Bramka | Status |
 |---|---|
@@ -9,7 +9,7 @@ Status: OFFLINE VERIFIED — 2026-12-15; live evidence adapters pending.
 | Regresja SPN-01 i SPN-02 offline | PASS |
 | Domyślne NotRequested, walidacja literal IP/port, krótka nazwa bez sieci | PASS |
 | Korelacja 8 syntetycznych obserwacji, alias, identyczny port, duplikaty | PASS |
-| DNS/ADComputer/TCP live | NOT RUN — jawnie zatwierdzony cel i osobna próba |
+| DNS/ADComputer/TCP live — pozytywny scenariusz | PASS — ręczne potwierdzenie operatora, bez danych środowiska |
 | Pester/PSScriptAnalyzer oraz błędy adapterów live | NOT RUN — SPN-06 |
 
 ## Dowód wykonania offline (operator, 2026-12-15)
@@ -25,7 +25,7 @@ SPN-03: PASS (inert defaults, strict endpoint, synthetic DNS/AD/TCP/CMDB evidenc
 nothing to commit, working tree clean
 ```
 
-Po teście zmieniono jedynie dokumentację; kod i testy nie zmieniły się. Testy pozytywne live pozostają NOT RUN.
+Po teście zmieniono jedynie dokumentację; kod i testy nie zmieniły się. Pozytywne testy live operator potwierdził poniżej.
 
 ```powershell
 pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN03.ps1
@@ -33,4 +33,10 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN03.ps1
 
 Oczekiwane: SPN-01 PASS, SPN-02 PASS, SPN-03: PASS (inert defaults, strict endpoint, synthetic DNS/AD/TCP/CMDB evidence, exact correlation).
 
-Po pozytywnym teście offline: na zatwierdzonym hoście sprawdzić DNS FQDN, jawny DC/zakres i dokładny zatwierdzony IP/port, bez zbiorczych prób. Porównać obserwacje z niezależnym stanem i potwierdzić brak inferencji nieużywania. Żadnych surowych danych produkcyjnych w repo. Testy negatywne dostawców i różne adresy/aliasy/FCI/AG w izolowanym labie SPN-06.
+## Dowód pozytywnej próby live (operator, 2026-12-15)
+
+Operator potwierdził zgodność wyników DNS/ADComputer/TCP w zaproponowanej kontrolowanej próbie na wskazanym istniejącym zasobie. Nie przekazano surowego wyniku ani danych środowiska. Jest to ręczne potwierdzenie, nie niezależna automatyczna kontrola ani dowód testów wszystkich dostawców i topologii. Po teście offline zmieniano tylko dokumentację.
+
+## Ograniczenia
+
+Testy negatywne dostawców i różne adresy/aliasy/FCI/AG pozostają NOT RUN do izolowanego labu SPN-06. Nie wnioskujemy nieużywania SPN ani działania protokołu aplikacji na podstawie wyniku DNS/AD/TCP. Akceptacja dotyczy przedstawionego scenariusza offline i pozytywnych prób live. Żadnych surowych danych produkcyjnych w repo.
