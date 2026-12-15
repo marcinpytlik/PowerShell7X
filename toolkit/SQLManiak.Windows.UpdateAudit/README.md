@@ -136,4 +136,4 @@ Wybierz 1–64 zatwierdzone nazwy lub istniejące `-PSSession`. W trybie nazw mo
 pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02C.ps1
 ```
 
-WU-02C: nowe testy syntetyczne i rzeczywiste wieloserwerowe NOT RUN do weryfikacji operatora. [Kontrakt, ograniczenia i procedura](docs/WU-02C-ACCEPTANCE.md).
+WU-02C: regresja WU-01–02C offline PASS oraz rzeczywisty batch w trybie nazw dla jednego zatwierdzonego celu VERIFIED przez operatora (PowerShell 7.6.11 Core na Windows). OS/QFE/DISM/WUA Observed, SystemState i zbiorcza kompletność Partial; JobCleanupStatus Succeeded. Równoległość i timeout/cancel potwierdzone syntetycznie, rzeczywiste 2+ cele, kontrolowane negatywne testy live, weryfikacja własności sesji i eksport danych rzeczywistych pozostają NOT RUN. [Kontrakt, ograniczenia i procedura](docs/WU-02C-ACCEPTANCE.md).

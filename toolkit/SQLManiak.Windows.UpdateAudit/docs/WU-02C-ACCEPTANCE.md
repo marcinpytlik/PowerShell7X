@@ -1,6 +1,21 @@
 # WU-02C — Multi-Server Collection & Throttling
 
-Status: NOT RUN (Windows execution/remote batch integration pending operator acceptance). Module 0.4.0 Preview; WU-02B baseline b8ccd33.
+Status: **VERIFIED offline and positive single-target named batch with limitations — Preview**. Module 0.4.0 Preview; WU-02B baseline b8ccd33. Operator confirmed Windows / PowerShell 7.6.11 Core at commit `223d8914b5bbee0a891f4099eba5e45ad4e322f8`.
+
+| Gate | Result |
+|---|---|
+| WU-01–WU-02C synthetic regression | PASS, clean working tree |
+| Named batch (one authorised target) | VERIFIED, requested/observed computer match, batch ordinal 1 |
+| OS/QFE/DISM/WUA history | Observed |
+| SystemState and CollectionStatus | Partial / IncompleteSources, consistent with contract |
+| Collection duration | ~8 s, local observed measurement only |
+| CancellationStatus / JobCleanupStatus | NotRequested / Succeeded |
+| Throttle, timeout/cancel, fail-closed, JSON/CSV | PASS synthetic |
+| Actual simultaneous collection on 2+ targets | NOT RUN |
+| Caller-owned session verification, live export and controlled negative tests | NOT RUN / not reported |
+| Windows Server/FCI and remote Core endpoint matrix | NOT RUN |
+
+No new provider diagnosis was supplied for the SystemState partial result; WU-02B previously reported an unknown WUA reboot flag on the test context. Real target name, batch ID and other operational details are not published. No code change. Preview merge records successful single-target batch evidence, not proof of multi-target transport concurrency or production approval.
 
 ## Contract
 
