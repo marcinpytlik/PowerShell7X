@@ -1,6 +1,6 @@
 # SQLManiak.SPN.Audit — SPN-01
 
-Status: IMPLEMENTED (foundation only); PowerShell execution pending.
+Status: VERIFIED (fundament SPN-01; PowerShell 7.6.11 / Windows, 19 fixtures, manifest, exports, pipeline PASS). Szczegóły w bramce akceptacji.
 
 Moduł PowerShell 7.6+ (Core), samodzielny w toolkit. Fundament jest wieloplatformowy i nie wymaga RSAT, AD, DNS ani dodatkowych modułów. Przyszłe adaptery AD mają osobne wymagania Windows i uprawnień odczytu. Brak poświadczeń, zmian AD i napraw automatycznych.
 
