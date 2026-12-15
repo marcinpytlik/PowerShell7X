@@ -35,7 +35,9 @@ try {
     $HashMatches = (Get-FileHash -LiteralPath $ScriptPath).Hash -eq (Get-FileHash -LiteralPath $Saved[0].FullName).Hash
     if (-not $HashMatches) { throw 'Downloaded script hash differs' }
     # Do not execute a downloaded artifact or modify PATH/install scope.
-    [pscustomobject]@{ Name=$ScriptName; Version='1.0.0'; Packages=@(Get-ChildItem -LiteralPath $Feed -File -Filter '*.nupkg').Count; HashMatches=$HashMatches }
+    $PackageCount = @(Get-ChildItem -LiteralPath $Feed -File -Filter '*.nupkg').Count
+    if ($PackageCount -ne 1) { throw 'Expected exactly one package' }
+    [pscustomobject]@{ Name=$ScriptName; Version='1.0.0'; Packages=$PackageCount; HashMatches=$HashMatches }
 }
 finally {
     try {
