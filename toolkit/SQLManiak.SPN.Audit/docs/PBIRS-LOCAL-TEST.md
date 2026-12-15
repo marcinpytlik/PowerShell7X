@@ -1,8 +1,8 @@
-# Instrukcja testowania SQLManiak SPN Audit w środowisku PBIRS
+# Instrukcja testowania SQLManiak SPN Audit dla PBIRS i SQL Server
 
 Wersja modułu 0.7.0 Preview, baseline 2f2adb7. SPN-01–07 offline PASS; pozostała integracja laboratoryjna NOT RUN.
 
-Celem jest sprawdzenie konta usługi Power BI Report Server z historycznymi SPN i przygotowanie dowodów dla administratorów AD. Nie zmieniamy konfiguracji AD, usług, DSN, raportów produkcyjnych ani delegacji. Nie potrzebujesz prawa zapisu do katalogu.
+Celem jest sprawdzenie kont usługowych Power BI Report Server i SQL Server, w tym FCI i gMSA, oraz przygotowanie dowodów dla administratorów AD. Nie zmieniamy konfiguracji AD, usług, DSN, raportów produkcyjnych ani delegacji. Nie potrzebujesz prawa zapisu do katalogu.
 
 ## 1. Przygotowanie
 
@@ -185,6 +185,150 @@ Oczekuj różnicy wyłącznie w zaplanowanych SPN. NoLongerObserved oznacza brak
 | Ponowny odczyt po zmianie AD | PASS / FAIL / NOT RUN |
 
 Przekaż administratorom AD tylko w uzgodnionym kanale raport, snapshot, pakiet, referencje dowodów, zakres odczytu i datę UTC. Nie przekazuj haseł. Brak zgody na test lub brak przesłanek pozostaje UNKNOWN/NOT RUN. Negatywne testy ACL, DNS, timeout/refusal oraz dodatkowe typy kont i topologie wykonujemy wyłącznie w izolowanym labie z instrukcją SPN-06. Wydanie v1.0.0 pozostaje odrębną decyzją.
+
+## 9. Audyt kont usługowych SQL Server
+
+Ten scenariusz dotyczy SQL Server 2022, instancji samodzielnych i FCI oraz kont domenowych i gMSA. Można go wykonać za pomocą modułu 0.7.0 Preview, ale ustalenie konfiguracji instancji i porównanie oczekiwanych SPN są na tym etapie ręczne. Wykonaj przygotowanie i regresję offline z punktów 1–2. Wszystkie nazwy kont, adresy i porty poniżej są przykładowe.
+
+Na każdej docelowej instancji uruchom z uprawnieniami pozwalającymi czytać DMV:
+
+~~~sql
+SELECT servicename, service_account, status_desc,
+       startup_type_desc, is_clustered, cluster_nodename
+FROM sys.dm_server_services;
+
+SELECT SERVERPROPERTY('ServerName') AS ServerName,
+       SERVERPROPERTY('MachineName') AS MachineName,
+       SERVERPROPERTY('ComputerNamePhysicalNetBIOS') AS PhysicalNode,
+       SERVERPROPERTY('InstanceName') AS InstanceName,
+       SERVERPROPERTY('IsClustered') AS IsClustered;
+~~~
+
+Zapisz w lokalnej ewidencji osobno konto Database Engine, SQL Agent, nazwę usługi, nazwę VNN (dla FCI), nazwę instancji, rzeczywisty port TCP, aktywny węzeł i czas UTC. Ustal pełną nazwę DNS, którą wykorzystują klienci, również w przypadku aliasów. Konto usługi SQL Agent nie jest automatycznie właścicielem SPN Database Engine. Konto proxy audytuj odrębnie, jeżeli jest w zakresie. Nie rozszerzaj uprawnień SQL ani AD wyłącznie na potrzeby audytu.
+
+Z własnego konta domenowego, z RSAT i zaimportowanym modułem, wykonaj odczyt konkretnego gMSA. Znak $ w sAMAccountName jest istotny.
+
+~~~powershell
+$scope = @{
+    Account    = 'gmsa-sql01$'
+    Server     = 'dc.example.test'
+    SearchBase = 'DC=example,DC=test'
+}
+$inventory = @(Get-SqlManiakSpnInventory @scope)
+$inventory | Select-Object SamAccountName,ObjectGuid,
+    ReadStatus,SpnReadStatus,Reason
+$inventory.Spns | Format-Table RawSpn, ServiceClass,
+    HostName, Port, InstanceName, ParseStatus -AutoSize
+$inventory | Get-SqlManiakDelegationState | Format-List
+~~~
+
+Sprawdź statusy odczytu zgodnie z punktem 3. Wyłączona delegacja nie oznacza braku Kerberos na pierwszym hopie. Jeżeli instancja używa linked server z bieżącym kontekstem Windows, osobno zweryfikuj wymagania drugiego hopu. Nie włączaj delegacji na potrzeby testu i nie restartuj usług.
+
+## 10. Weryfikacja SPN w klastrach FCI
+
+Dla połączeń TCP oczekiwany format to MSSQLSvc/FQDN:port. Porównuj pełną nazwę logiczną usługi FCI (VNN), rzeczywisty port i konto Database Engine. Fizyczny węzeł nie zastępuje VNN; podczas failover nazwa logiczna i konfiguracja SPN powinny pozostać poprawne. Alias DNS i inne protokoły mogą wymagać odrębnej analizy. Przykład: VNN sql01.example.test, port 1520, konto gmsa-sql01$.
+
+| Przykładowy SPN | Ocena |
+|---|---|
+| MSSQLSvc/sql01.example.test:1520 | Oczekiwany dla tego połączenia TCP. |
+| MSSQLSvc/sql01.example.test:1433 | Ustal, czy port obsługuje inną usługę. |
+| MSSQLSvc/wezel01.example.test:1520 | Sprawdź przeznaczenie nazwy fizycznej. |
+| MSSQLSvc/starysql.example.test:1433 | Zweryfikuj historię, właściciela i zależności. |
+| MSSQLSvc/sql01.example.test:1530 | Potwierdź przypisanie portu i instancji. |
+| HTTP/report.example.test | Zweryfikuj właściciela i przeznaczenie. |
+
+Porównanie ręczne dla jednej instancji, tylko po udanym odczycie właściwego konta:
+
+~~~powershell
+$expectedSpn = 'MSSQLSvc/sql01.example.test:1520'
+if ($inventory.Count -ne 1 -or
+    $inventory[0].ReadStatus -ne 'Observed' -or
+    $inventory[0].SpnReadStatus -ne 'ValuesReturned') {
+    throw 'Insufficient inventory for comparison.'
+}
+$inventory[0].Spns.RawSpn -contains $expectedSpn
+~~~
+
+False oznacza brak oczekiwanego SPN w przekazanym odczycie, nie dowód braku w całym AD. True nie dowodzi unikatowości ani użycia. Administrator AD potwierdza pełną własność, unikatowość i zakres. Nie traktuj alternatywnych SPN jako kandydatów do usunięcia bez indywidualnej recenzji.
+
+## 11. Zbiorczy audyt kont SQL Server i SQL Agent
+
+Na podstawie ewidencji z punktu 9 podaj listę rzeczywistych, uzgodnionych sAMAccountName (maksymalnie 100 w jednym wywołaniu). Jeżeli konta występują w kilku domenach, wykonaj odrębny odczyt dla każdej domeny i połącz zebrane snapshoty. Nie zakładaj kompletności po stronie AD.
+
+~~~powershell
+$accounts = @(
+    'gmsa-sql01$', 'gmsa-sql02$',
+    'gmsa-sql03$', 'gmsa-sql04$',
+    'gmsa-agent01$', 'gmsa-agent02$',
+    'gmsa-agent03$', 'gmsa-agent04$'
+)
+$inventory = @(Get-SqlManiakSpnInventory `
+    -Account $accounts -Server 'dc.example.test' `
+    -SearchBase 'DC=example,DC=test')
+$inventory | Select-Object SamAccountName,ReadStatus,
+    SpnReadStatus,Reason
+$duplicates = $inventory | Get-SqlManiakSpnDuplicate
+$duplicates | Format-List
+$inventory | Get-SqlManiakDelegationState | Format-List
+~~~
+
+Nie przechodź do oceny kandydatów, jeżeli którykolwiek wymagany odczyt jest niekompletny. Moduł porównuje dokładne wartości SPN bez rozróżniania wielkości liter, wyłącznie w przekazanych snapshotach. Brak wykrytych duplikatów nie oznacza unikatowości w lesie AD.
+
+## 12. Potwierdzenie Kerberos na rzeczywistej sesji SQL
+
+Z oddzielnej stacji administracyjnej nawiąż nowe połączenie SSMS z Windows Authentication przez właściwy VNN/FQDN i port, np. tcp:sql01.example.test,1520. Nie wymuszaj failover i nie czyść cache biletów produkcyjnych.
+
+~~~sql
+SELECT @@SERVERNAME AS ServerName,
+       ORIGINAL_LOGIN() AS OriginalLogin,
+       SUSER_SNAME() AS CurrentLogin,
+       net_transport, auth_scheme,
+       local_net_address, local_tcp_port,
+       client_net_address
+FROM sys.dm_exec_connections
+WHERE session_id = @@SPID;
+~~~
+
+Oczekiwane dla testu TCP: net_transport=TCP, auth_scheme=KERBEROS, local_tcp_port zgodny z konfiguracją. NTLM wymaga analizy SPN, rozwiązywania nazwy i konfiguracji klienta, a nie automatycznego włączenia delegacji. Zapisz wyniki dla każdej instancji, w tym dla produkcyjnych aliasów, o ile test został uzgodniony. W przypadku braku uprawnień do DMV zleć korelację DBA. SQL Agent, RDL i linked server sprawdzaj w ich rzeczywistych kontekstach, niezależnie od sesji SSMS.
+
+## 13. Zbiorczy raport i kryteria akceptacji
+
+Po kompletnym odczycie użyj procedury raportowania z punktu 5, zachowując osobny lokalny katalog dla audytu SQL. Przykładowa ścieżka powinna być istniejącym, zatwierdzonym i chronionym katalogiem; plik raportu nie może istnieć. Jeżeli nie zgromadzono żadnych SPN, nie uruchamiaj klasyfikacji, lecz zachowaj snapshot i opisz brak dowodów.
+
+~~~powershell
+$evidence = @($inventory | Get-SqlManiakSpnEvidence)
+if ($evidence.Count -eq 0) { throw 'No SPNs to classify.' }
+$classification = @($evidence |
+    Get-SqlManiakSpnClassification `
+        -DuplicateSummary $duplicates)
+$classification | Export-SqlManiakSpnReport `
+    -Format HTML -Path 'C:\Audit\SQLServer-SPN-Audit.html'
+~~~
+
+Raport bez recenzji jest materiałem do dalszej analizy, nie zatwierdzeniem zmian. Wykorzystaj też CSV, JSON, snapshot i pakiet rekomendacji oraz procedurę porównania przed i po zmianie z punktów 5 i 7.
+
+| Test | Wynik do uzupełnienia |
+|---|---|
+| Ewidencja instancji, kont i VNN/portów | PASS / FAIL / UNKNOWN |
+| Odczyt AD dla wszystkich zatwierdzonych kont | PASS / FAIL / UNKNOWN |
+| Oczekiwane SPN i właściciel | PASS / FAIL / UNKNOWN |
+| Duplikaty w zakresie snapshotów | obserwacje / UNKNOWN |
+| Zdalne sesje TCP i auth_scheme | PASS / FAIL / NOT RUN |
+| Raport i niezależna weryfikacja AD | PASS / FAIL / NOT RUN |
+
+## 14. Plan SPN-08 SQL Server i FCI Audit
+
+Status: PLANOWANE, NIE ZAIMPLEMENTOWANO. Obecny moduł 0.7.0 umożliwia audyt odczytowy kont, ręczne porównanie oczekiwań i raportowanie, ale nie automatyzuje pobierania konfiguracji SQL ani jej korelacji z AD. Rozszerzenie SPN-08 wymaga osobnego projektu, implementacji i akceptacji.
+
+- Automatyczne pobieranie kont Database Engine i SQL Agent z jawnie wskazanych instancji przez zatwierdzone połączenia odczytowe.
+- Obsługa kont domenowych i gMSA, oddzielna identyfikacja właścicieli SPN.
+- Rozpoznawanie instancji standalone i FCI, nazw logicznych VNN, aliasów oraz rzeczywistych portów TCP; zachowanie niepewności bez zgadywania.
+- Generowanie oczekiwanych SPN i korelacja z odczytem AD (właściciel, brak w zakresie, duplikat, niezgodność, historyczny wpis do sprawdzenia).
+- Weryfikacja rzeczywistych sesji SQL pod kątem Kerberos bez utożsamiania pierwszego hopu z delegacją.
+- Zbiorczy raport HTML/CSV/JSON dla wszystkich zatwierdzonych instancji, wraz ze statusem kompletności i źródłami dowodów.
+- Regresja offline, testy syntetyczne standalone/FCI/gMSA, izolowany lab dla negatywnych przypadków i pozytywna integracja live w uzgodnionym zakresie.
+- Zachowanie granicy read-only: brak modyfikacji AD, usług, SQL, delegacji i brak automatycznego zatwierdzania usunięć.
+
 
 ## Materiały uzupełniające
 
