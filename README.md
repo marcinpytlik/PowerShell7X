@@ -29,3 +29,7 @@ Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym 
 ## Toolkit — SQLManiak.SPN.Audit
 
 [Moduł audytu SPN](toolkit/SQLManiak.SPN.Audit/README.md) (Phase 06, z powiązaniem do Phase 07/09): read-only AD, dowody infrastrukturalne, klasyfikacja i raporty. [Laboratorium PBIRS](toolkit/SQLManiak.SPN.Audit/docs/TRAINING-LAB.md) oraz [runbook DBA](toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md). Zobacz bramki akceptacyjne modułu; wydanie produkcyjne nie jest automatycznie zatwierdzone.
+
+## Toolkit — SQLManiak.Windows.UpdateAudit
+
+[Moduł audytu aktualizacji Windows](toolkit/SQLManiak.Windows.UpdateAudit/README.md) (WU-01 Preview): odczyt OS/QFE, opcjonalne lokalne DISM/WUA History, JSON/CSV, jawny status dostawców. Offline i pozytywny lokalny odczyt potwierdzone; zdalny CIM i integracja Windows Server/FCI pozostają do weryfikacji. [Bramka WU-01](toolkit/SQLManiak.Windows.UpdateAudit/docs/WU-01-ACCEPTANCE.md).
