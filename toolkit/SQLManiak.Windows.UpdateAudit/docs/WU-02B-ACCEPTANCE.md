@@ -1,6 +1,20 @@
 # WU-02B — Remote Collection
 
-Status: NOT RUN (Windows execution/remote integration pending operator acceptance). Module 0.3.0 Preview; WU-02A baseline f59e91d.
+Status: **VERIFIED offline and positive remote Desktop 5.1 with limitations — Preview**. Module 0.3.0 Preview; WU-02A baseline f59e91d. Operator confirmed collector on Windows / PowerShell 7.6.11 Core with elevated session; worker Windows PowerShell 5.1 Desktop, tested commit `36f55d7c6e5f41984a038605713f6bb76cf38076`.
+
+| Gate | Result |
+|---|---|
+| WU-01, WU-02A, WU-02B synthetic regression | PASS |
+| Remote session target/observed computer | Match |
+| Remote OperatingSystem and QFE | Observed |
+| Remote DISM and WUAHistory | Observed |
+| Remote SystemState | Partial: build/UBR and uptime Observed; one rename signal positive; WuaRebootRequired Unknown |
+| CollectionStatus | Partial / IncompleteSources, consistent with contract |
+| Remote JSON/CSV synthetic projection and failed target handling | PASS offline |
+| Remote independent provider cross-check, live export, session ownership verification | NOT RUN / not reported |
+| Remote Core 7.4+, Windows Server/FCI and controlled failure scenarios | NOT RUN |
+
+The WUA history succeeded while WUA SystemInfo.RebootRequired was unavailable/undetermined in the remote context. The exact cause was not established; no code or endpoint settings were changed to force a result. The positive file rename signal was preserved alongside the unknown. The reported names, concrete build/time and real update records are not published. Preview merge records successful Desktop worker evidence, not full remote platform compatibility or production approval.
 
 ## Contract
 

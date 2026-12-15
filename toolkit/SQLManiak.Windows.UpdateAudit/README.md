@@ -119,4 +119,4 @@ Na autoryzowanym celu można dodatkowo jawnie podać `-IncludePackages -IncludeH
 pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02B.ps1
 ```
 
-WU-02B: testy offline/runtime i zdalne NOT RUN przed akceptacją operatora. [Kontrakt i procedura testu](docs/WU-02B-ACCEPTANCE.md).
+WU-02B: regresja WU-01–02B offline PASS oraz dodatni odczyt przez PSSession do Windows PowerShell 5.1 Desktop potwierdzone przez operatora (kolektor PowerShell 7.6.11 Core na Windows, sesja podwyższona). OS/QFE/DISM i historia WUA Observed; SystemState Partial z WuaRebootRequired Unknown. Przyczyna niedostępności tej właściwości pozostaje nieustalona. Endpoint zdalny Core 7.4+, pełne testy Windows Server/FCI, negatywne testy live i zdalny eksport rzeczywistych danych nadal NOT RUN. [Kontrakt i procedura testu](docs/WU-02B-ACCEPTANCE.md).
