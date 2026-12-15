@@ -1,5 +1,6 @@
 Set-StrictMode -Version Latest
 
+. (Join-Path $PSScriptRoot 'Private/Invoke-SpnReadProvider.ps1')
 . (Join-Path $PSScriptRoot 'Public/ConvertFrom-SqlManiakSpn.ps1')
 . (Join-Path $PSScriptRoot 'Private/New-SpnInventorySnapshot.ps1')
 . (Join-Path $PSScriptRoot 'Public/Get-SqlManiakSpnInventory.ps1')

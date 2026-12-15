@@ -23,7 +23,7 @@ function Get-SqlManiakSpnComputer {
         [string]::IsNullOrWhiteSpace($SearchBase)) {
         throw 'Live ADComputer requires an explicit DC and SearchBase.'
     }
-    if (-not $IsWindows) {
+    if (-not (Test-SpnWindowsPlatform)) {
         New-SpnEvidenceObservation @context -Status Error -Reason ActiveDirectoryUnavailable -Details $details
         return
     }
@@ -37,10 +37,8 @@ function Get-SqlManiakSpnComputer {
         "(&(objectClass=computer)(sAMAccountName=$name`$))"
     }
     try {
-        Import-Module ActiveDirectory -ErrorAction Stop
-        $objects = @(ActiveDirectory\Get-ADObject -LDAPFilter $filter -Server $Server `
-            -SearchBase $SearchBase -SearchScope Subtree -ResultSetSize 2 `
-            -Properties dNSHostName,sAMAccountName -ErrorAction Stop)
+        Initialize-SpnReadProvider -Name ActiveDirectory
+        $objects = @(Get-SpnDirectoryRecord -Filter $filter -Server $Server -SearchBase $SearchBase -Properties dNSHostName,sAMAccountName)
         $details.MatchCount = $objects.Count
         $details.Objects = @(
             foreach ($item in $objects) {

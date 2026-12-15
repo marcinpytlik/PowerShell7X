@@ -38,9 +38,9 @@ function Get-SqlManiakSpnInventory {
         }
         else {
             if (-not $liveInitialized) {
-                if (-not $IsWindows) { throw 'Live AD reads require Windows and RSAT ActiveDirectory.' }
+                if (-not (Test-SpnWindowsPlatform)) { throw 'Live AD reads require Windows and RSAT ActiveDirectory.' }
                 if ([string]::IsNullOrWhiteSpace($SearchBase)) { throw 'SearchBase must not be blank.' }
-                Import-Module ActiveDirectory -ErrorAction Stop
+                Initialize-SpnReadProvider -Name ActiveDirectory
                 $properties = @(
                     'sAMAccountName', 'servicePrincipalName', 'userAccountControl',
                     'msDS-AllowedToDelegateTo', 'msDS-AllowedToActOnBehalfOfOtherIdentity'
@@ -64,9 +64,7 @@ function Get-SqlManiakSpnInventory {
                 }
 
                 try {
-                    $records = @(ActiveDirectory\Get-ADObject -LDAPFilter $filter -Server $Server `
-                        -SearchBase $SearchBase -SearchScope Subtree -ResultSetSize 2 `
-                        -Properties $properties -ErrorAction Stop)
+                    $records = @(Get-SpnDirectoryRecord -Filter $filter -Server $Server -SearchBase $SearchBase -Properties $properties)
                 }
                 catch {
                     # Error categories can be provider-dependent; preserve

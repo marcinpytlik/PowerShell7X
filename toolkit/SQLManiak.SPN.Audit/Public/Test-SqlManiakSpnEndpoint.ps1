@@ -35,14 +35,10 @@ function Test-SqlManiakSpnEndpoint {
         return
     }
 
-    $client = $null
-    $cts = $null
     $status = 'Error'
     $reason = 'ConnectFailed'
     try {
-        $cts = [System.Threading.CancellationTokenSource]::new($TimeoutMilliseconds)
-        $client = [System.Net.Sockets.TcpClient]::new($target.AddressFamily)
-        $client.ConnectAsync($target, $Port, $cts.Token).AsTask().GetAwaiter().GetResult()
+        Connect-SpnTcpEndpoint -Target $target -Port $Port -TimeoutMilliseconds $TimeoutMilliseconds
         $status = 'Observed'
         $reason = 'TcpConnected'
     }
@@ -58,10 +54,6 @@ function Test-SqlManiakSpnEndpoint {
                 'TimedOut' { $status = 'Unknown'; $reason = 'TimeoutOrCanceled' }
             }
         }
-    }
-    finally {
-        if ($null -ne $client) { $client.Dispose() }
-        if ($null -ne $cts) { $cts.Dispose() }
     }
     New-SpnEvidenceObservation @context -Status $status -Reason $reason -Details $details
 }
