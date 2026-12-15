@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.1.0 Preview — WU-01.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.2.0 Preview — WU-02A.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -72,10 +72,27 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU01.ps
 
 Test syntetyczny nie kontaktuje się z AD, Windows Update ani zdalnymi hostami. Następnie wykonaj test live na pojedynczym zatwierdzonym hoście i porównaj QFE z Get-HotFix, bieżące pakiety z Get-WindowsPackage -Online i zdarzenia z historią Windows Update. WUA history może być obcięta; nie porównuj liczby zdarzeń do liczby pakietów. Szczegóły: [WU-01-ACCEPTANCE.md](docs/WU-01-ACCEPTANCE.md).
 
-Plan kolejnych faz: WU-02 — ustandaryzowane pełne zbieranie zdalne (DISM/WUA wykonywane lokalnie na celu w zatwierdzonej sesji remoting), UBR i sygnały restartu z jawnym statusem niepewności; WU-03 — baseline zatwierdzonych poprawek, porównanie snapshotów, raport HTML i rozbieżności między węzłami; WU-04 — regresja Pester, CI i lab Windows Server/FCI. Nie są częścią WU-01.
+Plan kolejnych faz: WU-02B — ustandaryzowane pełne zbieranie zdalne (DISM/WUA i SystemState wykonywane lokalnie na celu w zatwierdzonej sesji remoting); WU-02C — kontrola zakresu, równoległości i timeoutów; WU-03 — baseline zatwierdzonych poprawek, porównanie snapshotów, raport HTML i rozbieżności między węzłami; WU-04 — regresja Pester, CI i lab Windows Server/FCI. Nie są częścią WU-01.
 
 ## Źródła Microsoft Learn
 
 - [Win32_QuickFixEngineering](https://learn.microsoft.com/windows/win32/cimwin32prov/win32-quickfixengineering)
 - [Get-WindowsPackage](https://learn.microsoft.com/powershell/module/dism/get-windowspackage)
 - [Windows Update Agent IUpdateSearcher](https://learn.microsoft.com/windows/win32/api/wuapi/nn-wuapi-iupdatesearcher)
+
+## WU-02A — Windows System State (lokalnie)
+
+```powershell
+$inventory = @(Get-SqlManiakWindowsUpdateInventory -Local -IncludeSystemState)
+$inventory.Sources | Format-Table Source,Status,Reason,RecordCount
+$inventory.Sources | Where-Object Source -eq SystemState |
+    Select-Object -ExpandProperty Records | Format-List
+```
+
+Opcja `-IncludeSystemState` jest jawna i tylko lokalna. Pokazuje build z CIM i UBR z rejestru (FullBuild tylko przy zgodności), ostatni start UTC, uptime w sekundach, pięć sygnałów restartu (CBS, Windows Update, dwie wartości pending file rename oraz WUA SystemInfo). `SignalObserved` oznacza wykryty sygnał, `Unknown` — niepełne dane bez pozytywnych sygnałów, `NoSelectedSignalObserved` — brak wyłącznie badanych sygnałów. Nie jest to decyzja o restarcie ani pełna ocena compliance. Dane z odrębnych odczytów nie są atomowe. Nie zapisuje ścieżek plików z rejestru. W JSON/CSV pola stanu są dodatkiem do schematu v1; dotychczasowe cztery źródła pozostają bez zmian, jeśli opcja nie została podana. WU-02A: regresja WU-01, test syntetyczny oraz dodatni lokalny odczyt SystemState VERIFIED przez operatora (PowerShell 7.6.11 Core na Windows). Zdalne testy, niezależne porównania dostawców i kontrolowane przypadki live nadal NOT RUN.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02A.ps1
+```
+
+Instrukcja, interpretacja i kryteria: [WU-02A-ACCEPTANCE.md](docs/WU-02A-ACCEPTANCE.md).
