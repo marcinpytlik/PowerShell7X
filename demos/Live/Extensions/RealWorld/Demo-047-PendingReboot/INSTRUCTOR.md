@@ -19,9 +19,19 @@ A PENDING, B NOT_DETECTED, C UNKNOWN. PASS oznacza spełnienie asercji tej fikst
 Wyłącznie na zatwierdzonym hoście, jeśli cmdlet jest dostępny. Może ujawnić informacje o środowisku; nie pokazuj ich bez zgody. To dodatkowy odczyt, nie asercja i nie część smoke testu. Błąd dostępu nie oznacza pustego wyniku.
 
 ```powershell
-Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'
+$Cbs = Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending' -ErrorAction Stop
+$Wu = Test-Path -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired' -ErrorAction Stop
+$SessionManager = Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -ErrorAction Stop
+$Rename = $SessionManager.PSObject.Properties['PendingFileRenameOperations']
+[pscustomobject]@{
+    CBS = $Cbs
+    WindowsUpdate = $Wu
+    PendingRename = ($null -ne $Rename -and @($Rename.Value | Where-Object { $_ }).Count -gt 0)
+}
 ```
 
 ## Plan awaryjny
 
 W razie błędu pokaż oczekiwany wynik jako przykład, nie jako wynik uruchomienia. Nie obchodź zabezpieczeń i nie modyfikuj produkcji. Przy adaptacji dodaj walidację, limity, obsługę błędów i politykę dostępu.
+
+Błąd odczytu należy traktować jako UNKNOWN, nie jako False. To zestaw wskaźników, a nie pełny audyt wszystkich instalatorów.

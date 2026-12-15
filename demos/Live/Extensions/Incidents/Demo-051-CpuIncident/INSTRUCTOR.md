@@ -19,9 +19,35 @@
 Wyłącznie na zatwierdzonym hoście, jeśli cmdlet jest dostępny. Może ujawnić informacje o środowisku; nie pokazuj ich bez zgody. To dodatkowy odczyt, nie asercja i nie część smoke testu. Błąd dostępu nie oznacza pustego wyniku.
 
 ```powershell
-Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,Id,CPU
+function Get-LabCpuSnapshot {
+    foreach ($p in Get-Process) {
+        try {
+            $start = $p.StartTime
+            $cpu = $p.CPU
+            if ($null -ne $start -and $null -ne $cpu) {
+                [pscustomobject]@{Id=$p.Id;Name=$p.ProcessName;Start=$start;Cpu=[double]$cpu}
+            }
+        } catch { } # inaccessible/exited process omitted, not zero
+    }
+}
+$Timer = [Diagnostics.Stopwatch]::StartNew()
+$First = @{}
+Get-LabCpuSnapshot | ForEach-Object { $First[$_.Id] = $_ }
+Start-Sleep -Seconds 3
+$Second = @(Get-LabCpuSnapshot)
+$Seconds = $Timer.Elapsed.TotalSeconds
+$CpuCount = [Environment]::ProcessorCount
+$Rates = foreach ($p in $Second) {
+    $old = $First[$p.Id]
+    if ($null -ne $old -and $old.Start -eq $p.Start -and $p.Cpu -ge $old.Cpu) {
+        [pscustomobject]@{Name=$p.Name;Id=$p.Id;ApproxCpuPercent=[math]::Round(100*($p.Cpu-$old.Cpu)/$Seconds/$CpuCount,2)}
+    }
+}
+$Rates | Sort-Object ApproxCpuPercent -Descending | Select-Object -First 5
 ```
 
 ## Plan awaryjny
 
 W razie błędu pokaż oczekiwany wynik jako przykład, nie jako wynik uruchomienia. Nie obchodź zabezpieczeń i nie modyfikuj produkcji. Przy adaptacji dodaj walidację, limity, obsługę błędów i politykę dostępu.
+
+Pomiar lokalny jest przybliżony: próbki nie są jednoczesne, niedostępne procesy są pomijane, a ProcessorCount odnosi się do procesorów dostępnych dla bieżącego procesu. Nie uruchamiamy generatora obciążenia.

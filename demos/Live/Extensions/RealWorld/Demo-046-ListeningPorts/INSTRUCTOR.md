@@ -19,7 +19,12 @@
 Wyłącznie na zatwierdzonym hoście, jeśli cmdlet jest dostępny. Może ujawnić informacje o środowisku; nie pokazuj ich bez zgody. To dodatkowy odczyt, nie asercja i nie część smoke testu. Błąd dostępu nie oznacza pustego wyniku.
 
 ```powershell
-Get-NetTCPConnection -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess
+$Processes = @{}
+Get-Process | ForEach-Object { $Processes[[int]$_.Id] = $_.ProcessName }
+Get-NetTCPConnection -State Listen -ErrorAction Stop |
+    Select-Object LocalAddress,LocalPort,OwningProcess,@{
+        n='ProcessName'; e={ $Processes[[int]$_.OwningProcess] ?? 'UNKNOWN' }
+    } | Sort-Object LocalPort
 ```
 
 ## Plan awaryjny
