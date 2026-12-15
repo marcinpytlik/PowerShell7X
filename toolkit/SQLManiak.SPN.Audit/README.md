@@ -1,6 +1,6 @@
-# SQLManiak.SPN.Audit — SPN-03
+# SQLManiak.SPN.Audit — SPN-04
 
-Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywny odczyt live istniejącego konta PBIRS potwierdzony przez operatora. Negatywne testy live i pozostałe typy kont pozostają do weryfikacji laboratoryjnej SPN-06. SPN-03 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywne próby DNS/ADComputer/TCP potwierdzone przez operatora. Negatywne scenariusze dostawców i pozostałe topologie: SPN-06. Wersja 0.3.0, PowerShell 7.6+ Core.
+Status: SPN-01 VERIFIED; SPN-02 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywny odczyt live istniejącego konta PBIRS potwierdzony przez operatora. Negatywne testy live i pozostałe typy kont pozostają do weryfikacji laboratoryjnej SPN-06. SPN-03 offline VERIFIED (PowerShell 7.6.11 / Windows), pozytywne próby DNS/ADComputer/TCP potwierdzone przez operatora. Negatywne scenariusze dostawców i pozostałe topologie: SPN-06. SPN-04 IMPLEMENTED, acceptance pending. Wersja 0.4.0, PowerShell 7.6+ Core.
 
 Moduł samodzielny w toolkit. Fundament i tryb offline nie wymagają AD ani instalowania modułów. Tryb live wymaga Windows, RSAT ActiveDirectory i prawa odczytu wskazanych obiektów. Używa aktualnego kontekstu Windows. Żadnych zmian AD ani automatycznych napraw.
 
@@ -72,3 +72,26 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN03.ps1
 ```
 
 [Kontrakt SPN-03](docs/SPN-03-CONTRACT.md) | [Bramka SPN-03](docs/SPN-03-ACCEPTANCE.md)
+
+## SPN-04 — klasyfikacja offline
+
+Bez ręcznej recenzji wynik to INVESTIGATE, nawet jeśli usługa nie odpowiada w DNS/AD/TCP. Aktywna usługa potwierdzona przez właściciela z referencją dowodu => KEEP. Udokumentowane wycofanie, sprawdzone zależności i brak niezrozumiałych sprzeczności => REMOVE-CANDIDATE, **nie zgoda na usunięcie**.
+
+```powershell
+$fixtureRoot = './toolkit/SQLManiak.SPN.Audit/Tests/Fixtures'
+$inventory = @(Get-Content "$fixtureRoot/inventory-cases.json" -Raw | ConvertFrom-Json | Get-SqlManiakSpnInventory)
+$observations = @(Get-Content "$fixtureRoot/evidence-cases.json" -Raw | ConvertFrom-Json)
+$reviews = @(Get-Content "$fixtureRoot/review-cases.json" -Raw | ConvertFrom-Json -DateKind String)
+$duplicates = $inventory | Get-SqlManiakSpnDuplicate
+$inventory | Get-SqlManiakSpnEvidence -Observation $observations |
+    Get-SqlManiakSpnClassification -Review $reviews -DuplicateSummary $duplicates -AsOfUtc '2026-01-20T12:00:00Z' |
+    Select-Object RawSpn,Decision,ReasonCode,AdModificationAuthorized
+```
+
+Przykład syntetyczny ze stałą datą fixture: jeden REMOVE-CANDIDATE, pozostałe INVESTIGATE. W pracy rzeczywistej nie zmieniaj daty oceny w celu obejścia świeżości dowodów, trzymaj recenzje i raporty lokalnie. Domyślna ważność recenzji 30 dni (konfigurowalna 1–365; polityka projektu, nie standard AD). Administrator AD musi niezależnie zatwierdzić i wykonać ewentualną zmianę poza modułem.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN04.ps1
+```
+
+[Kontrakt SPN-04](docs/SPN-04-CONTRACT.md) | [Bramka SPN-04](docs/SPN-04-ACCEPTANCE.md)

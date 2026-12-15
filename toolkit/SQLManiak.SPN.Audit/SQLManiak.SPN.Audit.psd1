@@ -1,9 +1,9 @@
 @{
     RootModule = 'SQLManiak.SPN.Audit.psm1'
-    ModuleVersion = '0.3.0'
+    ModuleVersion = '0.4.0'
     GUID = '3ea5b88a-3ca4-46ce-a0b4-40107819d320'
     Author = 'SQLManiak'
-    Description = 'Read-only SPN inventory and explicitly requested infrastructure observations.'
+    Description = 'Read-only SPN inventory, infrastructure observations and manual-evidence classification.'
     PowerShellVersion = '7.6'
     CompatiblePSEditions = @('Core')
     FunctionsToExport = @(
@@ -15,6 +15,7 @@
         'Get-SqlManiakSpnComputer'
         'Test-SqlManiakSpnEndpoint'
         'Get-SqlManiakSpnEvidence'
+        'Get-SqlManiakSpnClassification'
     )
     CmdletsToExport = @()
     VariablesToExport = @()
