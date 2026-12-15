@@ -25,3 +25,7 @@ Skrypt nie instaluje pakietów, nie łączy się z chmurą ani nie zmienia konfi
 
 Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym dostępem: odpowiedzi, prywatne notatki i klucze ocen nie trafią do publicznego repozytorium.
 
+
+## Toolkit — SQLManiak.SPN.Audit
+
+[Moduł audytu SPN](toolkit/SQLManiak.SPN.Audit/README.md) (Phase 06, z powiązaniem do Phase 07/09): read-only AD, dowody infrastrukturalne, klasyfikacja i raporty. [Laboratorium PBIRS](toolkit/SQLManiak.SPN.Audit/docs/TRAINING-LAB.md) oraz [runbook DBA](toolkit/SQLManiak.SPN.Audit/docs/PBIRS-RUNBOOK.md). Zobacz bramki akceptacyjne modułu; wydanie produkcyjne nie jest automatycznie zatwierdzone.

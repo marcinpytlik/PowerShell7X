@@ -29,4 +29,4 @@ jobs:
           Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force -Repository PSGallery
       - name: Offline quality gate
         shell: pwsh
-        run: ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN06.ps1
+        run: ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN07.ps1

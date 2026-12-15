@@ -1,0 +1,174 @@
+{
+  "Inventory": [
+    {
+      "ObjectGUID": "11111111-1111-4111-8111-111111111111",
+      "DistinguishedName": "CN=svc-pbirs,DC=example,DC=test",
+      "SamAccountName": "svc-pbirs",
+      "ObjectClass": "user",
+      "servicePrincipalName": [
+        "HTTP/pbirs.example.test",
+        "HTTP/retired.example.test",
+        "HTTP/shared.example.test",
+        "HTTP/unknown.example.test",
+        "unsupported-format"
+      ],
+      "userAccountControl": 512,
+      "msDS-AllowedToDelegateTo": []
+    },
+    {
+      "ObjectGUID": "22222222-2222-4222-8222-222222222222",
+      "DistinguishedName": "CN=svc-sql,DC=example,DC=test",
+      "SamAccountName": "svc-sql",
+      "ObjectClass": "user",
+      "servicePrincipalName": [
+        "MSSQLSvc/sql-fci.example.test:1520",
+        "http/SHARED.example.test"
+      ],
+      "userAccountControl": 512,
+      "msDS-AllowedToDelegateTo": []
+    }
+  ],
+  "Observations": [
+    {
+      "SchemaVersion": 3,
+      "ObservationId": "synthetic-DNS-pbirs.example.test",
+      "ObservedUtc": "2026-01-19T10:00:00Z",
+      "Kind": "DNS",
+      "HostName": "pbirs.example.test",
+      "Source": "SyntheticTraining",
+      "Status": "Observed",
+      "Reason": "Synthetic",
+      "Details": {
+        "Addresses": [
+          "192.0.2.20"
+        ],
+        "Aliases": []
+      }
+    },
+    {
+      "SchemaVersion": 3,
+      "ObservationId": "synthetic-DNS-sql-fci.example.test",
+      "ObservedUtc": "2026-01-19T10:00:00Z",
+      "Kind": "DNS",
+      "HostName": "sql-fci.example.test",
+      "Source": "SyntheticTraining",
+      "Status": "Observed",
+      "Reason": "Synthetic",
+      "Details": {
+        "Addresses": [
+          "192.0.2.30"
+        ],
+        "Aliases": [
+          {
+            "Name": "sql-fci.example.test",
+            "Target": "node.example.test"
+          }
+        ]
+      }
+    },
+    {
+      "SchemaVersion": 3,
+      "ObservationId": "synthetic-TCP-sql-fci.example.test",
+      "ObservedUtc": "2026-01-19T10:00:00Z",
+      "Kind": "TCP",
+      "HostName": "sql-fci.example.test",
+      "Source": "SyntheticTraining",
+      "Status": "Observed",
+      "Reason": "Synthetic",
+      "Details": {
+        "TargetIP": "192.0.2.30",
+        "Port": 1520
+      }
+    },
+    {
+      "SchemaVersion": 3,
+      "ObservationId": "synthetic-ADComputer-sql-fci.example.test",
+      "ObservedUtc": "2026-01-19T10:00:00Z",
+      "Kind": "ADComputer",
+      "HostName": "sql-fci.example.test",
+      "Source": "SyntheticTraining",
+      "Status": "NotObserved",
+      "Reason": "Synthetic",
+      "Details": {
+        "MatchCount": 0,
+        "Objects": []
+      }
+    },
+    {
+      "SchemaVersion": 3,
+      "ObservationId": "synthetic-DNS-retired.example.test",
+      "ObservedUtc": "2026-01-19T10:00:00Z",
+      "Kind": "DNS",
+      "HostName": "retired.example.test",
+      "Source": "SyntheticTraining",
+      "Status": "Error",
+      "Reason": "Synthetic",
+      "Details": {
+        "Queries": []
+      }
+    },
+    {
+      "SchemaVersion": 3,
+      "ObservationId": "synthetic-DNS-unknown.example.test",
+      "ObservedUtc": "2026-01-19T10:00:00Z",
+      "Kind": "DNS",
+      "HostName": "unknown.example.test",
+      "Source": "SyntheticTraining",
+      "Status": "Error",
+      "Reason": "Synthetic",
+      "Details": {
+        "Queries": []
+      }
+    }
+  ],
+  "Reviews": [
+    {
+      "AccountGuid": "11111111-1111-4111-8111-111111111111",
+      "RawSpn": "HTTP/pbirs.example.test",
+      "ServiceState": "Active",
+      "Reviewer": "synthetic-owner",
+      "ReviewedUtc": "2026-01-19T12:00:00Z",
+      "OwnerConfirmed": true,
+      "OwnerConfirmationReference": "LAB-OWNER-Active",
+      "ServiceEvidenceReference": "LAB-SERVICE-Active",
+      "DependencyEvidenceReference": "LAB-DEPENDENCY-Active",
+      "AliasesChecked": true,
+      "ClusterDependenciesChecked": true,
+      "ConsumersChecked": true,
+      "DuplicateOwnershipChecked": true,
+      "ResidualInfrastructureExplanation": ""
+    },
+    {
+      "AccountGuid": "22222222-2222-4222-8222-222222222222",
+      "RawSpn": "MSSQLSvc/sql-fci.example.test:1520",
+      "ServiceState": "Active",
+      "Reviewer": "synthetic-owner",
+      "ReviewedUtc": "2026-01-19T12:00:00Z",
+      "OwnerConfirmed": true,
+      "OwnerConfirmationReference": "LAB-OWNER-Active",
+      "ServiceEvidenceReference": "LAB-SERVICE-Active",
+      "DependencyEvidenceReference": "LAB-DEPENDENCY-Active",
+      "AliasesChecked": true,
+      "ClusterDependenciesChecked": true,
+      "ConsumersChecked": true,
+      "DuplicateOwnershipChecked": true,
+      "ResidualInfrastructureExplanation": ""
+    },
+    {
+      "AccountGuid": "11111111-1111-4111-8111-111111111111",
+      "RawSpn": "HTTP/retired.example.test",
+      "ServiceState": "Retired",
+      "Reviewer": "synthetic-owner",
+      "ReviewedUtc": "2026-01-19T12:00:00Z",
+      "OwnerConfirmed": true,
+      "OwnerConfirmationReference": "LAB-OWNER-Retired",
+      "ServiceEvidenceReference": "LAB-SERVICE-Retired",
+      "DependencyEvidenceReference": "LAB-DEPENDENCY-Retired",
+      "AliasesChecked": true,
+      "ClusterDependenciesChecked": true,
+      "ConsumersChecked": true,
+      "DuplicateOwnershipChecked": true,
+      "ResidualInfrastructureExplanation": ""
+    }
+  ]
+}
