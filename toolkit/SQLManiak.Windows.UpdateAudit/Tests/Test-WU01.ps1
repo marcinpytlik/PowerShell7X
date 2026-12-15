@@ -6,7 +6,8 @@ function Assert-True([bool] $Condition, [string] $Label) {
     if (-not $Condition) { throw "FAILED: $Label" }
 }
 $functions = @(Get-Command -Module SQLManiak.Windows.UpdateAudit | Select-Object -ExpandProperty Name | Sort-Object)
-Assert-True ($functions.Count -eq 2) 'exports'
+Assert-True ($functions.Count -eq 3) 'exports'
+Assert-True ($functions -contains 'Get-SqlManiakWindowsUpdateBatch') 'batch export'
 Assert-True ($functions -contains 'Get-SqlManiakWindowsUpdateInventory') 'inventory export'
 Assert-True ($functions -contains 'Export-SqlManiakWindowsUpdateReport') 'report export'
 $fixture = & $module {
