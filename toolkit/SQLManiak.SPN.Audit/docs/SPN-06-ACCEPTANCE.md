@@ -1,15 +1,15 @@
 # SPN-06 — Acceptance
 
 Baseline: main 9f4fe0c26689a7f2fa73fd2cbc5c790a89fb5eb2.
-Status: IMPLEMENTED — runtime NOT RUN. Module 0.6.0; existing public contract and schema versions unchanged.
+Status: OFFLINE VERIFIED — 2026-12-15. Live lab remains NOT RUN. Module 0.6.0; existing public contract and schema versions unchanged.
 
 | Gate | State |
 |---|---|
-| SPN-01–05 offline regression | NOT RUN on this revision |
-| AST parser and command allowlist | NOT RUN |
-| Pester 5.7.1 (provider doubles, negative inputs, artifact boundary) | NOT RUN |
-| PSScriptAnalyzer 1.24.0 (all diagnostics, blocking policy) | NOT RUN |
-| GitHub Actions offline workflow | NOT RUN |
+| SPN-01–05 offline regression | PASS |
+| AST parser and command allowlist | PASS (19 sources) |
+| Pester 5.7.1 (provider doubles, negative inputs, artifact boundary) | PASS (13/13) |
+| PSScriptAnalyzer 1.24.0 (all diagnostics, blocking policy) | PASS (25 nonblocking diagnostics reviewed) |
+| GitHub Actions offline workflow | PASS (run 49656614175, tested revision) |
 | Authorized lab: known and missing account, AD permission denial, negative DNS, TCP timeout/refusal | NOT RUN |
 | Additional actual AD gMSA/computer account, alias/FCI topology | NOT RUN |
 
@@ -22,7 +22,35 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN06.ps1
 ```
 
 Expected: SPN-01–05 PASS; AST PASS; Pester PASS (13 Windows tests, or 12 + one Windows-specific skip elsewhere); analyzer PASS with diagnostic count and review of any nonblocking warnings; final SPN-06 PASS. Any failure blocks offline acceptance. Do not copy infrastructure identifiers or paths into issue comments; only share aggregate test evidence.
-The implementation host has no pwsh; this gate is unverified until operator/CI evidence is recorded.
+### Operator and CI evidence (2026-12-15)
+
+Tested implementation commit: `d375065f2bcf954f48ecb04c8c78fe1f42364364`. Operator ran PowerShell 7.6.11 Core on Windows 10.0.26300 (Win32NT). Working tree clean. Synthetic offline results only; local paths and infrastructure details omitted.
+
+```text
+SPN-01: PASS (19 fixtures, manifest, exports, pipeline)
+SPN-02: PASS (offline inventory, delegation, duplicate candidates, unknown states)
+SPN-03: PASS (inert defaults, strict endpoint, synthetic DNS/AD/TCP/CMDB evidence, exact correlation)
+SPN-04: PASS (manual evidence, freshness, scope, conflicts, no automatic approval)
+SPN-05: PASS (HTML/CSV/JSON, safe export, snapshots, advisory change packet, cleanup)
+SPN-06 AST: PASS (19 module source files)
+Pester v5.7.1: 13 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run (3.66s)
+SPN-06 Pester: PASS (13 passed, 0 skipped)
+SPN-06 PSScriptAnalyzer: PASS (25 nonblocking diagnostics for review)
+SPN-06: PASS (offline regression, AST, Pester, analyzer policy; live integration NOT RUN)
+```
+
+WhatIf messages observed for report and snapshot; tests assert no file was created. GitHub Actions [run 49656614175](https://github.com/marcinpytlik/PowerShell7X/actions/runs/49656614175), retrieved for the tested commit, returned success; the offline quality gate step also returned success. The post-test changes are documentation only.
+
+### Review of 25 nonblocking analyzer diagnostics
+
+| Rule | Count / severity | Review disposition |
+|---|---|---|
+| PSUseShouldProcessForStateChangingFunctions | 3 Warning | New-SpnEvidenceObservation and New-SpnInventorySnapshot construct in-memory objects; New-TestReview in Test-SPN04 constructs synthetic data. No external mutation in these functions. No ShouldProcess required for object creation alone. |
+| PSUseBOMForUnicodeEncodedFile | 1 Warning | Export-SqlManiakSpnReport.ps1 contains intentional Unicode full-width formula prefixes. UTF-8 source works in the supported PowerShell 7.6+ runtime; Windows PowerShell 5.1 is not supported. Preserve the characters and current encoding. |
+| PSUseDeclaredVarsMoreThanAssignments | 1 Warning | Security.Tests.ps1 line 121 assigns rows in BeforeAll; these are consumed in subsequent It blocks. Static analysis does not follow this Pester lifecycle; all 13 cases pass. |
+| PSAvoidUsingPositionalParameters | 20 Information | Test-SPN04.ps1 uses positional test-helper arguments. Readability debt only in test code; no security or runtime failure observed. Named arguments can be adopted in a later cleanup. |
+
+No error/parse-error or selected blocking security rule reported. All findings are retained in analyzer output, not suppressed or claimed absent. Accepted for this offline gate; not a security certification.
 
 ## Authorized isolated Windows AD lab — separately
 
