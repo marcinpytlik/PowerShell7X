@@ -17,4 +17,4 @@ Wymagania: PowerShell 7.6 lub nowszy zgodnie z #Requires; wybrane demonstracje W
 
 ## Live Extensions
 
-[Demo 031–032](Extensions/README.md): lokalne repozytorium skryptów i pełny cykl podpisywania Authenticode. Dodatkowe 14 min, poza zamrożonym katalogiem 001–030. Operator potwierdził wykonanie 031–032. [Real-World Administration & Incidents](Extensions/REAL-WORLD-TRACKS.md) — 20 kolejnych demo, 140 minut, smoke 20/20 PASS na 7d0d9d0; ponowna kontrola po korekcie formatowania oczekuje.
+[Demo 031–032](Extensions/README.md): lokalne repozytorium skryptów i pełny cykl podpisywania Authenticode. Dodatkowe 14 min, poza zamrożonym katalogiem 001–030. Operator potwierdził wykonanie 031–032. [Real-World Administration & Incidents](Extensions/REAL-WORLD-TRACKS.md) — 20 kolejnych demo, 140 minut, smoke 20/20 PASS na 7d0d9d0; ponowny smoke na a2a5660: 20/20 PASS; tag v1.1.0-training opublikowany.

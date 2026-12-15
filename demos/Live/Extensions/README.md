@@ -1,6 +1,6 @@
 # Live Extensions — 031–052
 
-Dodatki do zamrożonej wersji v1.0.0-training. Uruchamiane bezpośrednio, poza katalogiem 001–030 i standardowym runnerem. Nie zmieniamy kontraktu 30 demonstracji / 196 min. Dodatkowe 14 min. Status 031–032: operator potwierdził poprawne wykonanie; szczegółowe logi nie zostały przekazane. 033–052: smoke 20/20 PASS na 7d0d9d0; sześć zmian prezentacyjnych wymaga ponownego odczytu.
+Dodatki do zamrożonej wersji v1.0.0-training. Uruchamiane bezpośrednio, poza katalogiem 001–030 i standardowym runnerem. Nie zmieniamy kontraktu 30 demonstracji / 196 min. Dodatkowe 14 min. Status 031–032: operator potwierdził poprawne wykonanie; szczegółowe logi nie zostały przekazane. 033–052: smoke 20/20 PASS na 7d0d9d0; ponowny smoke po sześciu poprawkach na a2a5660: 20/20 PASS, składnia 57/57 PASS.
 
 | Id | Temat | Czas | Instrukcja |
 |---|---|---:|---|
