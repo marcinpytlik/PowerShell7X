@@ -1,0 +1,32 @@
+name: SPN Audit offline quality
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'toolkit/SQLManiak.SPN.Audit/**'
+      - '.github/workflows/spn-audit-quality.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check runtime
+        shell: pwsh
+        run: |
+          if ($PSVersionTable.PSVersion -lt [version]'7.6') {
+            throw 'Runner requires PowerShell 7.6+; do not lower the module contract.'
+          }
+      - name: Provision pinned test dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -Repository PSGallery
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force -Repository PSGallery
+      - name: Offline quality gate
+        shell: pwsh
+        run: ./toolkit/SQLManiak.SPN.Audit/Tests/Test-SPN06.ps1

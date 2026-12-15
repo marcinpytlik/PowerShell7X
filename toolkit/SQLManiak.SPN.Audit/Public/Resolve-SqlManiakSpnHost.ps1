@@ -35,11 +35,11 @@ function Resolve-SqlManiakSpnHost {
         New-SpnEvidenceObservation @context -Status Unknown -Reason ShortNameRequiresExplicitFqdn -Details $details
         return
     }
-    if (-not $IsWindows) {
+    if (-not (Test-SpnWindowsPlatform)) {
         New-SpnEvidenceObservation @context -Status Error -Reason DnsClientUnavailable -Details $details
         return
     }
-    try { Import-Module DnsClient -ErrorAction Stop }
+    try { Initialize-SpnReadProvider -Name DnsClient }
     catch {
         New-SpnEvidenceObservation @context -Status Error -Reason DnsClientUnavailable -Details $details
         return
@@ -55,7 +55,7 @@ function Resolve-SqlManiakSpnHost {
 
     foreach ($type in @('A','AAAA')) {
         try {
-            $records = @(DnsClient\Resolve-DnsName @params -Type $type)
+            $records = @(Get-SpnDnsAnswer -Query $params -Type $type)
             $answerCount = 0
             foreach ($record in $records) {
                 if ([string] $record.Section -ne 'Answer') { continue }
