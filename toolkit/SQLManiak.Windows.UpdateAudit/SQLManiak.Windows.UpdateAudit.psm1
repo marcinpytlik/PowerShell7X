@@ -1,5 +1,7 @@
 Set-StrictMode -Version Latest
 
+. (Join-Path $PSScriptRoot 'Private/SystemState.ps1')
+
 function Get-UpdateAuditProperty {
     param([object] $Record, [string] $Name)
     if ($null -eq $Record) { return $null }
@@ -144,7 +146,7 @@ function Get-SqlManiakWindowsUpdateInventory {
     .SYNOPSIS
     Collects read-only Windows update evidence with explicit target scope.
     .DESCRIPTION
-    Local: OS and QFE, optional DISM and WUA history. Remote: OS/QFE via caller-owned CimSession. No session creation, scanning or update actions.
+    Local: OS and QFE, optional DISM, WUA history and local system state. Remote: OS/QFE via caller-owned CimSession. No session creation, scanning or update actions.
     #>
     [CmdletBinding(DefaultParameterSetName='Local')]
     param(
@@ -153,6 +155,7 @@ function Get-SqlManiakWindowsUpdateInventory {
         [ValidateNotNullOrEmpty()][Microsoft.Management.Infrastructure.CimSession[]] $CimSession,
         [Parameter(ParameterSetName='Local')][switch] $IncludePackages,
         [Parameter(ParameterSetName='Local')][switch] $IncludeHistory,
+        [Parameter(ParameterSetName='Local')][switch] $IncludeSystemState,
         [Parameter(ParameterSetName='Local')][ValidateRange(1,10000)][int] $HistoryLimit = 200,
         [ValidateRange(1,300)][int] $OperationTimeoutSec = 30
     )
@@ -174,12 +177,17 @@ function Get-SqlManiakWindowsUpdateInventory {
             $history = if ($IncludeHistory -and $null -eq $target) {
                 Get-UpdateAuditWuaHistory -Limit $HistoryLimit
             } else { New-UpdateAuditSource -Name WUAHistory -Status NotRequested }
+            $sources = @($os,$qfe,$packages,$history)
+            if ($IncludeSystemState -and $null -eq $target) {
+                try { $sources += Get-UpdateAuditSystemState -OperationTimeoutSec $OperationTimeoutSec }
+                catch { $sources += New-UpdateAuditSource -Name SystemState -Status Error -Reason ReadFailed }
+            }
             [pscustomobject][ordered]@{
                 SchemaVersion = 1
                 ComputerName = $name
                 StartedUtc = $started
                 CompletedUtc = [datetimeoffset]::UtcNow.ToString('o')
-                Sources = @($os,$qfe,$packages,$history)
+                Sources = $sources
                 ComplianceStatus = 'NotAssessed'
             }
         }
@@ -239,6 +247,16 @@ function Export-SqlManiakWindowsUpdateReport {
                             Revision = Get-UpdateAuditProperty $record 'Revision'; OSVersion = Get-UpdateAuditProperty $record 'Version'
                             OSCaption = Get-UpdateAuditProperty $record 'Caption'; OSBuild = Get-UpdateAuditProperty $record 'BuildNumber'
                             OSArchitecture = Get-UpdateAuditProperty $record 'Architecture'; ObservedComputerName = Get-UpdateAuditProperty $record 'ComputerName'
+                            StateObservedUtc = Get-UpdateAuditProperty $record 'ObservedUtc'
+                            RegistryBuildNumber = Get-UpdateAuditProperty $record 'RegistryBuildNumber'; UBR = Get-UpdateAuditProperty $record 'UBR'
+                            FullBuild = Get-UpdateAuditProperty $record 'FullBuild'; BuildStatus = Get-UpdateAuditProperty $record 'BuildStatus'
+                            LastBootUtc = Get-UpdateAuditProperty $record 'LastBootUtc'; UptimeSeconds = Get-UpdateAuditProperty $record 'UptimeSeconds'
+                            BootStatus = Get-UpdateAuditProperty $record 'BootStatus'; RebootAssessment = Get-UpdateAuditProperty $record 'RebootAssessment'
+                            CBSRebootPending = Get-UpdateAuditProperty $record 'CBSRebootPending'
+                            WindowsUpdateRebootRequired = Get-UpdateAuditProperty $record 'WindowsUpdateRebootRequired'
+                            PendingFileRenameOperations = Get-UpdateAuditProperty $record 'PendingFileRenameOperations'
+                            PendingFileRenameOperations2 = Get-UpdateAuditProperty $record 'PendingFileRenameOperations2'
+                            WuaRebootRequired = Get-UpdateAuditProperty $record 'WuaRebootRequired'
                         }
                         foreach ($key in @($row.Keys)) { $row[$key] = Protect-UpdateAuditCsvValue $row[$key] }
                         [pscustomobject] $row
