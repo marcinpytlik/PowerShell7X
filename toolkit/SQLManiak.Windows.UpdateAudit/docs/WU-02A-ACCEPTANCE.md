@@ -1,6 +1,20 @@
 # WU-02A — Windows System State & Reboot Detection
 
-Status: NOT RUN (Windows PowerShell 7.x test execution pending operator acceptance). Module 0.2.0 Preview; WU-01 baseline 147cc6b. No system changes or reboot required.
+Status: **VERIFIED offline and positive local inventory — Preview**. Module 0.2.0 Preview; WU-01 baseline 147cc6b. Operator confirmed Windows / PowerShell 7.6.11 Core at commit `4e6a2db9dc72d78f103aa47d0e6022aaf60e8d8f`. No system changes or reboot required.
+
+| Gate | Result |
+|---|---|
+| WU-01 offline regression | PASS |
+| WU-02A synthetic tests | PASS |
+| Local OperatingSystem, QFE, SystemState | Observed |
+| Build and UBR | Observed; CIM and registry build match |
+| Boot time and uptime | Observed; nonnegative elapsed seconds |
+| Reboot indicators | Observed; one selected file-rename signal positive, other four negative |
+| JSON/CSV state export | PASS synthetic |
+| Independent local provider cross-check and live export | NOT RUN / not reported |
+| Remote and controlled live negative tests | NOT RUN |
+
+The positive rename signal does not identify a Windows Update cause or authorize reboot. Specific machine identifiers, timestamps, package names and pending file paths are not published. Operator output was clean; code unchanged. Preview merge is not a full integration or production GA approval.
 
 ## Contract
 
