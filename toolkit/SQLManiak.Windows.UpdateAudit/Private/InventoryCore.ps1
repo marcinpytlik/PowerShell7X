@@ -144,7 +144,7 @@ function Get-UpdateAuditTargetInventory {
     $started = [datetimeoffset]::UtcNow.ToString('o')
     $cimArgs = @{ ErrorAction = 'Stop'; OperationTimeoutSec = $OperationTimeoutSec }
     $name = $env:COMPUTERNAME
-    if ($null -ne $target) { $name = $target.ComputerName; $cimArgs.CimSession = $target }
+    if ($null -ne $target) { $name = $null; $cimArgs.CimSession = $target }
     $os = Invoke-UpdateAuditSource -Name OperatingSystem -Read { Get-CimInstance -ClassName Win32_OperatingSystem @cimArgs }
     $qfe = Invoke-UpdateAuditSource -Name QFE -Read { Get-CimInstance -ClassName Win32_QuickFixEngineering @cimArgs }
     $packages = if ($IncludePackages -and $null -eq $target) {
@@ -158,7 +158,11 @@ function Get-UpdateAuditTargetInventory {
         try { $sources += Get-UpdateAuditSystemState -OperationTimeoutSec $OperationTimeoutSec }
         catch { $sources += New-UpdateAuditSource -Name SystemState -Status Error -Reason ReadFailed }
     }
-    [pscustomobject][ordered]@{
+    if ($null -ne $target -and $os.Status -eq 'Observed' -and $os.Records.Count -eq 1) {
+        $reported = Get-UpdateAuditProperty $os.Records[0] 'ComputerName'
+        if ($reported -is [string] -and -not [string]::IsNullOrWhiteSpace($reported)) { $name = $reported }
+    }
+    $inventory = [pscustomobject][ordered]@{
         SchemaVersion = 1
         ComputerName = $name
         StartedUtc = $started
@@ -166,4 +170,6 @@ function Get-UpdateAuditTargetInventory {
         Sources = $sources
         ComplianceStatus = 'NotAssessed'
     }
+    if ($null -ne $target) { $inventory | Add-Member -NotePropertyName RequestedComputerName -NotePropertyValue $target.ComputerName }
+    $inventory
 }

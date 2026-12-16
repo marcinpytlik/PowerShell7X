@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.7.0 Preview — WU-03D (regresja, lokalny HTML i działanie na klastrze potwierdzone przez operatora).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.8.0 Preview — WU-04A (regresja, lokalny HTML i dodatni PSSession zweryfikowane).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -214,4 +214,18 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU03D.p
 
 [Kontrakt i akceptacja WU-03D](docs/WU-03D-ACCEPTANCE.md).
 
-WU-03D: regresja WU-01–03D offline PASS, rzeczywisty lokalny raport HTML wyświetlony i zweryfikowany wizualnie, działanie na klastrze potwierdzone przez operatora (16.12.2026). Nie publikowano rzeczywistych danych infrastruktury. Szczegóły topologii i pełna macierz testów FCI nie zostały udostępnione; testy failover (poza zakresem) i porównanie cyklu instalacji poprawek NOT RUN. Pole CollectionStatus w lokalnym HTML może być puste — jawne NotReported do rozważenia w WU-04.
+WU-03D: regresja WU-01–03D offline PASS, rzeczywisty lokalny raport HTML wyświetlony i zweryfikowany wizualnie, działanie na klastrze potwierdzone przez operatora (16.12.2026). Nie publikowano rzeczywistych danych infrastruktury. Szczegóły topologii i pełna macierz testów FCI nie zostały udostępnione; testy failover (poza zakresem) i porównanie cyklu instalacji poprawek NOT RUN. W WU-04A brak lokalnego CollectionStatus jest jawnie przedstawiany jako NotReported.
+
+## WU-04A — Quality & Security Gates
+
+W lokalnym raporcie HTML brak zbiorczego statusu kolekcji jest wyświetlany jako NotReported. W trybie CIM nazwa sesji jest RequestedComputerName, a ComputerName pochodzi z pojedynczego obserwowanego rekordu OS (CSName) lub pozostaje null. Nie zakładamy, że alias jest tożsamością fizycznego węzła. Zdalny protokół odrzuca nienumeryczne wersje oraz null w rekordach Observed/Partial.
+
+Bramka uruchamia pełną regresję offline, kontrolę AST, 12 testów Pester i PSScriptAnalyzer. Zainstaluj zależności zgodnie z polityką organizacji przed testem; skrypt nie instaluje niczego automatycznie. Przypięte wersje to Pester 5.7.1 i PSScriptAnalyzer 1.24.0.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04A.ps1
+```
+
+Wszystkie diagnostyki analizatora są widoczne; błędy i wybrane reguły bezpieczeństwa blokują bramkę, pozostałe wymagają przeglądu. AST to kontrola regresji, nie dowód bezpieczeństwa wszystkich zachowań runtime. Testy nie zastępują integracji Windows Server/FCI. Szczegóły: [WU-04A-ACCEPTANCE](docs/WU-04A-ACCEPTANCE.md).
+
+WU-04A: końcowa bramka offline PASS (10 AST, pełna regresja, 12 Pester bez niepowodzeń/pominięć, 83 jawne nieblokujące diagnostyki analizatora) i dodatnie testy operatora 16.12.2026: lokalny HTML z NotReported oraz odczyt przez PSSession do Windows PowerShell 5.1 z zachowaniem Partial dla niekompletnego SystemState. Rzeczywista poprawka tożsamości CIM nadal wymaga testu integracyjnego. Nie zapisano rzeczywistych danych infrastruktury.

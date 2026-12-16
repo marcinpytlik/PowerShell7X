@@ -117,8 +117,8 @@ function New-UpdateAuditComplianceRule {
 
 function Get-UpdateAuditComplianceSource {
     param([object]$Item,[string]$Name)
-    $matches=@($Item.Sources | Where-Object Source -CEQ $Name)
-    if ($matches.Count -eq 1) { return $matches[0] }
+    $sourceMatches=@($Item.Sources | Where-Object Source -CEQ $Name)
+    if ($sourceMatches.Count -eq 1) { return $sourceMatches[0] }
     return $null
 }
 

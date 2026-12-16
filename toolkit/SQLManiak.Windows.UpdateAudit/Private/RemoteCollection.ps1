@@ -70,7 +70,7 @@ function ConvertFrom-UpdateAuditRemoteEnvelope {
         $jsonArgs = @{ InputObject=$Payload[0]; Depth=30; ErrorAction='Stop' }
         if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) { $jsonArgs.DateKind='String' }
         $envelope = ConvertFrom-Json @jsonArgs
-        if ($envelope.ProtocolVersion -ne 1) { throw 'Unsupported protocol.' }
+        if (($envelope.ProtocolVersion -isnot [int] -and $envelope.ProtocolVersion -isnot [long]) -or $envelope.ProtocolVersion -ne 1) { throw 'Unsupported protocol.' }
         if ($envelope.TargetPowerShellVersion -isnot [string] -or $envelope.TargetPSEdition -isnot [string]) { throw 'Malformed target version.' }
         $failureArgs.TargetPowerShellVersion = $envelope.TargetPowerShellVersion
         $failureArgs.TargetPSEdition = $envelope.TargetPSEdition
@@ -79,7 +79,7 @@ function ConvertFrom-UpdateAuditRemoteEnvelope {
         }
         if ($envelope.Result -cne 'Collected') { throw 'Unknown remote result.' }
         $snapshot = $envelope.Snapshot
-        if ($null -eq $snapshot -or $snapshot.SchemaVersion -ne 1 -or
+        if ($null -eq $snapshot -or ($snapshot.SchemaVersion -isnot [int] -and $snapshot.SchemaVersion -isnot [long]) -or $snapshot.SchemaVersion -ne 1 -or
             $snapshot.ComputerName -isnot [string] -or [string]::IsNullOrWhiteSpace($snapshot.ComputerName) -or
             $snapshot.ComplianceStatus -cne 'NotAssessed' -or
             $null -eq $snapshot.StartedUtc -or $null -eq $snapshot.CompletedUtc -or
@@ -97,7 +97,7 @@ function ConvertFrom-UpdateAuditRemoteEnvelope {
                 if ($source.Status -cin 'Observed','Partial') {
                     $anyEvidence = $true
                     if (($source.RecordCount -isnot [int] -and $source.RecordCount -isnot [long]) -or
-                        $source.RecordCount -ne $source.Records.Count) { throw 'Record count mismatch.' }
+                        $source.RecordCount -ne $source.Records.Count -or $source.Records -contains $null) { throw 'Record count mismatch.' }
                 } elseif ($null -ne $source.RecordCount -or $source.Records.Count -ne 0) { throw 'Invalid failure record count.' }
             } elseif ($source.Status -cne 'NotRequested' -or $null -ne $source.RecordCount -or $source.Records.Count -ne 0) {
                 throw 'Unrequested source unexpectedly executed.'
