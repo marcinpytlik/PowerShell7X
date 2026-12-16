@@ -1,0 +1,29 @@
+name: Cluster Update Planner offline quality
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'toolkit/SQLManiak.Cluster.UpdatePlanner/**'
+      - '.github/workflows/cluster-update-planner-quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'toolkit/SQLManiak.Cluster.UpdatePlanner/**'
+      - '.github/workflows/cluster-update-planner-quality.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Synthetic planner tests (no cluster access)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Cluster.UpdatePlanner/Tests/Test-CUP01.ps1
+          if ($LASTEXITCODE -ne 0) { throw "CUP-01 exit code: $LASTEXITCODE" }
