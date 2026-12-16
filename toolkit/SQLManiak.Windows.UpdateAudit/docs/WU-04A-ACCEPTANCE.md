@@ -1,0 +1,27 @@
+# WU-04A — Quality & Security Gates (preview)
+
+## Changes
+
+- HTML: absent/blank aggregate CollectionStatus is displayed explicitly as NotReported, not inferred Observed.
+- Remote CIM: RequestedComputerName is the session target label, ComputerName comes only from a single observed OS record (CSName). If unavailable it is null; alias or session label is not evidence of physical identity. Local/PowerShell worker identity behavior is unchanged. CIM scope remains caller-owned, OS/QFE only. Positive real CIM regression is not yet verified.
+- Remote envelope: reject noninteger protocol/schema versions and null observed record entries as InvalidRemoteResult. Do not copy raw exception detail.
+
+## Offline quality gate
+
+Prerequisites: PowerShell **7.4+ Core on Windows** (recommended 7.6), Pester 5.7.1 and PSScriptAnalyzer 1.24.0 provisioned by operator. The gate does not install dependencies. Check them with:
+
+```powershell
+Get-Module -ListAvailable Pester,PSScriptAnalyzer |
+    Select-Object Name,Version
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04A.ps1
+```
+
+- Parse every module source and manifest using PowerShell AST. Named command allowlist includes internal functions and reviewed external commands. Dynamic invocations are limited to existing local read/scheduler delegates and fixed worker source. Additional guards review expected WUA COM creation, CIM classes, remote worker, registry read-only opening and file modes; reject selected mutation/scan methods. This is a static regression guard, not a sandbox or proof about all .NET calls, runtime provider behavior or malicious changes.
+- Execute WU-01–03D synthetic regressions. They do not contact external systems.
+- Run 12 Pester security/quality tests: rejected local/batch input, optional provider dispatch, CIM identity with fake inputs, source failure sanitization, mocked WUA success/failure, malformed remote envelopes, CSV formula mitigation, and explicit local HTML summary. Test doubles are not real integration tests.
+- Run analyzer recursively and display every diagnostic with rule/severity/file/line. Error/ParseError and explicit security rules fail gate. Other warnings/information are nonblocking review items, not zero findings or auto-waivers.
+- Expected final line: WU-04A: PASS. No skipped Pester cases accepted.
+
+Operator smoke: re-export local HTML using freshly collected data, verify CollectionStatus=NotReported. Existing positive PowerShell remoting and FCI results relate to the previous accepted build; remote CIM alias fix and tightened remote protocol require separate real endpoint verification before claiming that live integration. Do not expose hostname, patch inventory, or policy details.
+
+Next: WU-04B CI and separate WU-04C training/documentation. Real controlled negative tests, failover readiness (out of scope), and actual patch-cycle comparison still not verified.

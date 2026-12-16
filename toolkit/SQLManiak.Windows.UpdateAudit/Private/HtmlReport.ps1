@@ -91,9 +91,11 @@ td{overflow-wrap:anywhere;min-width:5rem}tbody tr:nth-child(even){background:#f3
         $state=Get-UpdateAuditComplianceSource $item 'SystemState'
         $record=$null
         if ($null -ne $state -and $state.Status -in 'Observed','Partial' -and $state.Records.Count -eq 1) {$record=$state.Records[0]}
+        $collectionStatus=Get-UpdateAuditProperty $item 'CollectionStatus'
+        if ([string]::IsNullOrWhiteSpace($collectionStatus)) { $collectionStatus='NotReported' }
         [pscustomobject]@{
             Target=Get-UpdateAuditSnapshotKey $item;ComputerName=$item.ComputerName
-            CompletedUtc=$item.CompletedUtc;CollectionStatus=Get-UpdateAuditProperty $item 'CollectionStatus'
+            CompletedUtc=$item.CompletedUtc;CollectionStatus=$collectionStatus
             FullBuild=Get-UpdateAuditProperty $record 'FullBuild';BuildStatus=Get-UpdateAuditProperty $record 'BuildStatus'
             RebootAssessment=Get-UpdateAuditProperty $record 'RebootAssessment';UptimeSeconds=Get-UpdateAuditProperty $record 'UptimeSeconds'
         }
