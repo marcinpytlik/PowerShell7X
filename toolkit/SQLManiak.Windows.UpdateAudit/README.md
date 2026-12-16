@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.4.0 Preview — WU-02C.** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.5.0 Preview — WU-03A/B (oczekuje na akceptację operatora).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -137,3 +137,26 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU02C.p
 ```
 
 WU-02C: regresja WU-01–02C offline PASS oraz rzeczywisty batch w trybie nazw dla jednego zatwierdzonego celu VERIFIED przez operatora (PowerShell 7.6.11 Core na Windows). OS/QFE/DISM/WUA Observed, SystemState i zbiorcza kompletność Partial; JobCleanupStatus Succeeded. Równoległość i timeout/cancel potwierdzone syntetycznie, rzeczywiste 2+ cele, kontrolowane negatywne testy live, weryfikacja własności sesji i eksport danych rzeczywistych pozostają NOT RUN. [Kontrakt, ograniczenia i procedura](docs/WU-02C-ACCEPTANCE.md).
+
+## WU-03A/B — Snapshot i porównanie obserwacji
+
+Snapshot jest odrębnym, wersjonowanym formatem JSON z kontrolą SHA-256, nie zwykłym raportem JSON. Pracuje offline na zebranych danych. Poniższe dwa odczyty nie instalują poprawek. Użyj zatwierdzonego lokalnego katalogu (przykład korzysta z TEMP); zachowaj pliki w bezpiecznym miejscu poza repozytorium.
+
+```powershell
+$beforePath = Join-Path $env:TEMP ("wu-before-{0}.json" -f [guid]::NewGuid())
+$afterPath = Join-Path $env:TEMP ("wu-after-{0}.json" -f [guid]::NewGuid())
+
+Get-SqlManiakWindowsUpdateInventory -Local -IncludePackages -IncludeHistory -IncludeSystemState |
+    Export-SqlManiakWindowsUpdateSnapshot -Path $beforePath
+
+# Po zaplanowanym oknie serwisowym lub w ramach testu bez zmian:
+Get-SqlManiakWindowsUpdateInventory -Local -IncludePackages -IncludeHistory -IncludeSystemState |
+    Export-SqlManiakWindowsUpdateSnapshot -Path $afterPath
+
+$before = Import-SqlManiakWindowsUpdateSnapshot -Path $beforePath
+$after = Import-SqlManiakWindowsUpdateSnapshot -Path $afterPath
+Compare-SqlManiakWindowsUpdateSnapshot -Before $before -After $after |
+    Format-Table Target,Source,Change,Id,BeforeValue,AfterValue,Reason -AutoSize
+```
+
+Ten sam eksport przyjmuje wyniki zdalne i batch. `NewlyObserved` / `NoLongerObserved` opisują obserwacje, nie dowodzą instalacji/deinstalacji. Niepełne źródła dają `NotComparable`, a nie brak KB. Historia WUA nie jest listą zainstalowanych aktualizacji. SHA-256 wykrywa zmianę treści, nie uwierzytelnia autora. Ocena baseline będzie oddzielnym etapem WU-03C. Szczegóły: [WU-03AB-ACCEPTANCE](docs/WU-03AB-ACCEPTANCE.md).
