@@ -58,6 +58,7 @@ $win=[pscustomobject]@{
     Sources=@([pscustomobject]@{Source='SystemState';Status='Partial';Records=@([pscustomobject]@{FullBuild='20348.200';BuildStatus='Observed';RebootAssessment='SignalObserved'})})
 }
 $enriched=Add-SqlManiakClusterWindowsEvidence -Schedule $s -Inventory @($win) -AsOfUtc $now
+$enriched.Plan | Select-Object Node,WindowsEvidenceStatus,WindowsEvidenceReason,WindowsFullBuild,WindowsRebootAssessment,WindowsCompliance | Format-Table -AutoSize | Out-Host
 Assert-True ($enriched.Plan[0].WindowsFullBuild -eq '20348.200' -and $enriched.Plan[0].WindowsRebootAssessment -eq 'SignalObserved' -and $enriched.Plan[0].WindowsCompliance -eq 'NotAssessed' -and $enriched.Plan[1].WindowsEvidenceStatus -eq 'Unknown') 'Windows evidence only'
 Assert-True ($null -eq $s.Plan[0].PSObject.Properties['WindowsFullBuild']) 'original schedule unchanged'
 $duplicates=Add-SqlManiakClusterWindowsEvidence -Schedule $s -Inventory @($win,$win) -AsOfUtc $now

@@ -86,7 +86,7 @@ function Test-SqlManiakClusterSafetyEvidence {
 
 function Get-ClusterPlannerProperty {
     param([AllowNull()][object]$Item,[string]$Name)
-    if ($null -ne $Item -and $null -ne $Item.PSObject.Properties[$Name]) { Write-Output -NoEnumerate $Item.$Name }
+    if ($null -ne $Item -and $null -ne $Item.PSObject.Properties[$Name]) { return $Item.PSObject.Properties[$Name].Value }
 }
 
 function Add-SqlManiakClusterWindowsEvidence {
