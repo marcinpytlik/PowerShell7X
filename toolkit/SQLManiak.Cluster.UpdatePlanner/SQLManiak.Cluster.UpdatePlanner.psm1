@@ -151,4 +151,7 @@ function New-SqlManiakClusterUpdatePlan {
         }
     }
 }
-Export-ModuleMember -Function Get-SqlManiakClusterObservation,New-SqlManiakClusterUpdatePlan
+. (Join-Path $PSScriptRoot 'Private/Schedule.ps1')
+. (Join-Path $PSScriptRoot 'Private/Evidence.ps1')
+. (Join-Path $PSScriptRoot 'Private/Reporting.ps1')
+Export-ModuleMember -Function Get-SqlManiakClusterObservation,New-SqlManiakClusterUpdatePlan,Get-SqlManiakClusterUpdateSchedule,Get-SqlManiakClusterSafetyObservation,Test-SqlManiakClusterSafetyEvidence,Add-SqlManiakClusterWindowsEvidence,Compare-SqlManiakClusterUpdateSchedule,Export-SqlManiakClusterUpdateSchedule

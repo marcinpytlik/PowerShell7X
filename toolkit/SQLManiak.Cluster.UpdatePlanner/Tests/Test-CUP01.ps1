@@ -13,7 +13,7 @@ function Assert-Throws([scriptblock]$Action,[string]$Label) {
     try { & $Action | Out-Null } catch { $caught=$true }
     Assert-True $caught $Label
 }
-Assert-True (@(Get-Command -Module SQLManiak.Cluster.UpdatePlanner).Count -eq 2) 'exports'
+Assert-True (@(Get-Command -Module SQLManiak.Cluster.UpdatePlanner).Count -eq 8) 'exports'
 Assert-True (@(Get-Module FailoverClusters).Count -eq $loadedBefore) 'inert import'
 $now=[datetimeoffset]'2026-12-16T08:00:00Z'
 function New-Fixture {

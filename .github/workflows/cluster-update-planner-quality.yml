@@ -25,5 +25,5 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Cluster.UpdatePlanner/Tests/Test-CUP01.ps1
-          if ($LASTEXITCODE -ne 0) { throw "CUP-01 exit code: $LASTEXITCODE" }
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Cluster.UpdatePlanner/Tests/Test-CUP02-07.ps1
+          if ($LASTEXITCODE -ne 0) { throw "CUP full gate exit code: $LASTEXITCODE" }
