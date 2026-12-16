@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.8.0 Preview — WU-04A (regresja, lokalny HTML i dodatni PSSession zweryfikowane).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**1.0.0 Preview — WU-04C (kandydat do wydania, oczekuje akceptacji).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Pozytywny test PSSession i działanie na FCI potwierdzone przez operatora; pełna macierz FCI, walidacja poprawki CIM na rzeczywistym aliasie i porównanie cyklu instalacji pozostają niezweryfikowane. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -232,7 +232,7 @@ WU-04A: końcowa bramka offline PASS (10 AST, pełna regresja, 12 Pester bez nie
 
 ## WU-04B — GitHub Actions
 
-Workflow [windows-update-audit-quality.yml](../../.github/workflows/windows-update-audit-quality.yml) uruchamia syntetyczną bramkę jakości na Windows dla zmian tego modułu lub workflow (PR do main, push na main i ręczne uruchomienie). Wersja modułu pozostaje 0.8.0 Preview; WU-04B nie zmienia funkcjonalności publicznej.
+Workflow [windows-update-audit-quality.yml](../../.github/workflows/windows-update-audit-quality.yml) uruchamia syntetyczną bramkę jakości na Windows dla zmian tego modułu lub workflow (PR do main, push na main i ręczne uruchomienie). WU-04B nie zmieniało funkcjonalności publicznej wersji 0.8.0 Preview; od WU-04C workflow wykonuje rozszerzoną bramkę.
 
 ```powershell
 pwsh -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04B.ps1
@@ -241,3 +241,23 @@ pwsh -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Te
 Dodatkowo sprawdza składnię źródeł workera parserem Windows PowerShell 5.1, nie uruchamiając źródeł. CI wymaga publicznego dostępu do PSGallery w celu instalacji przypiętych wersji zależności; testy nie wykonują operacji Windows Update ani zdalnej integracji. Wynik hosted CI trzeba potwierdzić w Actions niezależnie od testu lokalnego. Nie zmieniono branch protection. [Procedura akceptacji WU-04B](docs/WU-04B-ACCEPTANCE.md).
 
 WU-04B: lokalna bramka PASS (PowerShell 7.6.11) i pierwszy hosted CI PASS (PowerShell 7.6.10, [Actions run 49729598727](https://github.com/marcinpytlik/PowerShell7X/actions/runs/49729598727), 16.12.2026). Parser Desktop: 3 źródła, AST: 10, Pester: 12/12, 83 jawne diagnostyki nieblokujące. Weryfikacja dotyczy testów syntetycznych, nie rzeczywistej integracji. Nie zmieniono ochrony main.
+
+
+## WU-04C — dokumentacja, wdrożenie i szkolenie
+
+- [Podręcznik administratora (Markdown)](docs/ADMIN-RUNBOOK-PL.md)
+- [SQLManiak_Windows_UpdateAudit_Podrecznik_Administratora.docx](docs/SQLManiak_Windows_UpdateAudit_Podrecznik_Administratora.docx)
+- [Laboratorium 45 minut](docs/TRAINING-LAB-PL.md)
+- [Historia zmian](docs/CHANGELOG.md)
+- [Warunki akceptacji](docs/WU-04C-ACCEPTANCE.md)
+
+```powershell
+$lab = Join-Path $env:TEMP ('WU-training-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $lab | Out-Null
+$r = & ./toolkit/SQLManiak.Windows.UpdateAudit/Demos/Invoke-WindowsUpdateAuditDemo.ps1 -OutputDirectory $lab
+$r.Compliance | Format-Table Target, ComplianceStatus, Reason
+Invoke-Item -LiteralPath $r.HtmlPath
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04C.ps1
+```
+
+Dane demo są fikcyjne, z czasem oceny 2026-02-03. Nie używaj ich jako baseline produkcyjnego. WU-04C nie rozszerza publicznego API ani operacji live. Wersja 1.0.0-preview nie jest certyfikacją produkcyjną.

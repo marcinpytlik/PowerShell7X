@@ -53,9 +53,9 @@ jobs:
           Import-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -ErrorAction Stop
           Get-Module Pester,PSScriptAnalyzer | Select-Object Name,Version
 
-      - name: Offline quality and Desktop worker syntax gate
+      - name: Offline quality, Desktop worker syntax and training gate
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04B.ps1
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04C.ps1
           if ($LASTEXITCODE -ne 0) { throw "Quality gate exit code: $LASTEXITCODE" }
