@@ -41,6 +41,13 @@ Export-SqlManiakWindowsUpdateHtmlReport -Inventory $inventory -FciGroup @($group
     -Path 'C:\Audit\WindowsUpdateAudit.html'
 ```
 
-Smoke: collect fresh local observations and export a unique HTML file outside the repository. Open locally and verify coverage/data are legible, no baseline defaults to NotAssessed. Optionally declare a fictional second node (without contacting it): NotComparable/TargetNotCollected is expected. Use synthetic data for positive pair comparisons unless actual FCI nodes are explicitly authorized and collected. Record only outcomes, do not paste/upload the real report. Real two-node FCI integration, failover validation (out of scope) and real patch-cycle comparison remain NOT RUN.
+Smoke: collect fresh local observations and export a unique HTML file outside the repository. Open locally and verify coverage/data are legible, no baseline defaults to NotAssessed. Optionally declare a fictional second node (without contacting it): NotComparable/TargetNotCollected is expected. Use synthetic data for positive pair comparisons unless actual FCI nodes are explicitly authorized and collected. Record only outcomes, do not paste/upload the real report. Detailed real FCI integration matrix, failover validation (out of scope) and real patch-cycle comparison require separate evidence.
 
 WU-04 will extend quality/security gates and training material.
+
+## Operator acceptance — 2026-12-16
+
+- Tested implementation: `c50a610b01731525a3500b23617599f11fef56df`.
+- Offline regression WU-01 through WU-03D: PASS; working tree clean.
+- Positive local smoke: real HTML report generated and opened; visual confirmation of inventory/source coverage, with baseline correctly NotAssessed. Local CollectionStatus may be blank because the field is not supplied; make this explicit in WU-04.
+- Operator confirmed operation on a real cluster and explicitly authorized merge. No topology, detailed pair output or real infrastructure reports committed. Detailed FCI matrix and missing-node live scenario not independently verified; missing-node behavior covered by synthetic test. Failover validation (out of scope) and actual patch-cycle comparison NOT RUN.

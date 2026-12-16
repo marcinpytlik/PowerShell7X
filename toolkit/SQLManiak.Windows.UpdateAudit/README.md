@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.7.0 Preview — WU-03D (oczekuje na akceptację operatora).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.7.0 Preview — WU-03D (regresja, lokalny HTML i działanie na klastrze potwierdzone przez operatora).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -213,3 +213,5 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU03D.p
 ```
 
 [Kontrakt i akceptacja WU-03D](docs/WU-03D-ACCEPTANCE.md).
+
+WU-03D: regresja WU-01–03D offline PASS, rzeczywisty lokalny raport HTML wyświetlony i zweryfikowany wizualnie, działanie na klastrze potwierdzone przez operatora (16.12.2026). Nie publikowano rzeczywistych danych infrastruktury. Szczegóły topologii i pełna macierz testów FCI nie zostały udostępnione; testy failover (poza zakresem) i porównanie cyklu instalacji poprawek NOT RUN. Pole CollectionStatus w lokalnym HTML może być puste — jawne NotReported do rozważenia w WU-04.
