@@ -101,7 +101,7 @@ function Export-SqlManiakWindowsUpdateReport {
                             BatchId = Get-UpdateAuditProperty $snapshot 'BatchId'; BatchOrdinal = Get-UpdateAuditProperty $snapshot 'BatchOrdinal'
                             CollectionDurationMilliseconds = Get-UpdateAuditProperty $snapshot 'CollectionDurationMilliseconds'; TargetTimeoutSec = Get-UpdateAuditProperty $snapshot 'TargetTimeoutSec'
                             ConnectionStartedUtc = Get-UpdateAuditProperty $snapshot 'ConnectionStartedUtc'; ConnectionCompletedUtc = Get-UpdateAuditProperty $snapshot 'ConnectionCompletedUtc'
-                            CancellationStatus = Get-UpdateAuditProperty $snapshot 'CancellationStatus'; JobCleanupStatus = Get-UpdateAuditProperty $snapshot 'JobCleanupStatus' 
+                            CancellationStatus = Get-UpdateAuditProperty $snapshot 'CancellationStatus'; JobCleanupStatus = Get-UpdateAuditProperty $snapshot 'JobCleanupStatus'
                             Source = $source.Source; Status = $source.Status; Reason = $source.Reason
                             RecordCount = $source.RecordCount; TotalAvailable = $source.TotalAvailable
                             RowType = $(if ($null -eq $record) { 'SourceSummary' } else { 'Record' })

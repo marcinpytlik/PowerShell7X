@@ -75,7 +75,7 @@ if ($result.Result -ne 'Passed' -or $result.FailedCount -ne 0 -or $result.Skippe
 Write-Output "WU-04A Pester: PASS ($($result.PassedCount) passed, $($result.SkippedCount) skipped)"
 $diagnostics=@(Invoke-ScriptAnalyzer -Path $root -Recurse -ErrorAction Stop)
 if ($diagnostics.Count -gt 0) {$diagnostics | Select-Object RuleName,Severity,ScriptName,Line | Format-Table -AutoSize | Out-Host}
-$securityRules=@('PSAvoidUsingInvokeExpression','PSAvoidUsingPlainTextForPassword','PSAvoidUsingConvertToSecureStringWithPlainText','PSAvoidUsingUsernameAndPasswordParams')
+$securityRules=@('PSAvoidUsingInvokeExpression','PSAvoidUsingPlainTextForPassword','PSAvoidUsingConvertToSecureStringWithPlainText','PSAvoidUsingUsernameAndPasswordParams','PSAvoidAssignmentToAutomaticVariable')
 $blocking=@($diagnostics | Where-Object {$_.Severity -in 'Error','ParseError' -or $_.RuleName -in $securityRules})
 if ($blocking.Count -gt 0) { throw "PSScriptAnalyzer has $($blocking.Count) blocking diagnostics." }
 Write-Output "WU-04A PSScriptAnalyzer: PASS ($($diagnostics.Count) nonblocking diagnostics for review)"
