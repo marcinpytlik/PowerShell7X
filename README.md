@@ -37,3 +37,7 @@ Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym 
 ## Toolkit — SQLManiak.Cluster.UpdatePlanner
 
 [Moduł przygotowania okien aktualizacji WSFC](toolkit/SQLManiak.Cluster.UpdatePlanner/README.md) (Phase 08, CUP-01 Preview): odczyt właścicieli ról SQL FCI, piątkowe i niedzielne propozycje, blokada przy niepewności. Nie wykonuje zmian na klastrze. [Akceptacja CUP-01](toolkit/SQLManiak.Cluster.UpdatePlanner/docs/CUP-01-ACCEPTANCE.md).
+
+## Toolkit — SQLManiak.SQLServer.UpdateAudit
+
+[Moduł audytu aktualizacji SQL Server](toolkit/SQLManiak.SQLServer.UpdateAudit/README.md) (Phase 09 Preview): dowody działającego silnika, lokalnego rejestru SQL/OLAP, deklarowane FCI, jawna polityka dokładnych buildów, snapshoty i raporty. [Akceptacja offline](toolkit/SQLManiak.SQLServer.UpdateAudit/docs/SQLU-ACCEPTANCE.md); live integration odrębna.

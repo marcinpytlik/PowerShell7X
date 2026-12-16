@@ -1,0 +1,17 @@
+{
+  "SchemaVersion": 1,
+  "BaselineId": "SYNTHETIC-NOT-PRODUCTION",
+  "ApprovedBy": "Synthetic test operator",
+  "ValidFromUtc": "2026-02-01T00:00:00Z",
+  "ValidUntilUtc": "2026-03-01T00:00:00Z",
+  "MaxAgeHours": 24,
+  "Targets": [
+    {
+      "RequestedInstance": "FCI-LAB\\INST1",
+      "ServerName": "FCI-LAB\\INST1",
+      "ApprovedBuilds": [
+        "16.0.9000.1"
+      ]
+    }
+  ]
+}
