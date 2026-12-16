@@ -229,3 +229,15 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04A.p
 Wszystkie diagnostyki analizatora są widoczne; błędy i wybrane reguły bezpieczeństwa blokują bramkę, pozostałe wymagają przeglądu. AST to kontrola regresji, nie dowód bezpieczeństwa wszystkich zachowań runtime. Testy nie zastępują integracji Windows Server/FCI. Szczegóły: [WU-04A-ACCEPTANCE](docs/WU-04A-ACCEPTANCE.md).
 
 WU-04A: końcowa bramka offline PASS (10 AST, pełna regresja, 12 Pester bez niepowodzeń/pominięć, 83 jawne nieblokujące diagnostyki analizatora) i dodatnie testy operatora 16.12.2026: lokalny HTML z NotReported oraz odczyt przez PSSession do Windows PowerShell 5.1 z zachowaniem Partial dla niekompletnego SystemState. Rzeczywista poprawka tożsamości CIM nadal wymaga testu integracyjnego. Nie zapisano rzeczywistych danych infrastruktury.
+
+## WU-04B — GitHub Actions
+
+Workflow [windows-update-audit-quality.yml](../../.github/workflows/windows-update-audit-quality.yml) uruchamia syntetyczną bramkę jakości na Windows dla zmian tego modułu lub workflow (PR do main, push na main i ręczne uruchomienie). Wersja modułu pozostaje 0.8.0 Preview; WU-04B nie zmienia funkcjonalności publicznej.
+
+```powershell
+pwsh -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04B.ps1
+```
+
+Dodatkowo sprawdza składnię źródeł workera parserem Windows PowerShell 5.1, nie uruchamiając źródeł. CI wymaga publicznego dostępu do PSGallery w celu instalacji przypiętych wersji zależności; testy nie wykonują operacji Windows Update ani zdalnej integracji. Wynik hosted CI trzeba potwierdzić w Actions niezależnie od testu lokalnego. Nie zmieniono branch protection. [Procedura akceptacji WU-04B](docs/WU-04B-ACCEPTANCE.md).
+
+WU-04B: lokalna bramka PASS (PowerShell 7.6.11) i pierwszy hosted CI PASS (PowerShell 7.6.10, [Actions run 49729598727](https://github.com/marcinpytlik/PowerShell7X/actions/runs/49729598727), 16.12.2026). Parser Desktop: 3 źródła, AST: 10, Pester: 12/12, 83 jawne diagnostyki nieblokujące. Weryfikacja dotyczy testów syntetycznych, nie rzeczywistej integracji. Nie zmieniono ochrony main.

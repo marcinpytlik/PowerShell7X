@@ -1,0 +1,61 @@
+name: Windows Update Audit offline quality
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'toolkit/SQLManiak.Windows.UpdateAudit/**'
+      - '.github/workflows/windows-update-audit-quality.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'toolkit/SQLManiak.Windows.UpdateAudit/**'
+      - '.github/workflows/windows-update-audit-quality.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Windows Update Audit / offline quality
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # v7.0.1; use an immutable reviewed commit, not a mutable version tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Check runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $IsWindows -or $PSVersionTable.PSEdition -ne 'Core' -or
+              $PSVersionTable.PSVersion -lt [version]'7.4') {
+            throw 'Runner requires PowerShell 7.4+ Core on Windows.'
+          }
+          $PSVersionTable
+
+      - name: Provision pinned test dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -Repository PSGallery -ErrorAction Stop
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force -Repository PSGallery -ErrorAction Stop
+          Import-Module Pester -RequiredVersion 5.7.1 -ErrorAction Stop
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -ErrorAction Stop
+          Get-Module Pester,PSScriptAnalyzer | Select-Object Name,Version
+
+      - name: Offline quality and Desktop worker syntax gate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU04B.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Quality gate exit code: $LASTEXITCODE" }
