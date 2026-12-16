@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.5.0 Preview — WU-03A/B (regresja i dodatni lokalny test zweryfikowane).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.6.0 Preview — WU-03C (regresja i lokalny test silnika zweryfikowane).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -159,6 +159,27 @@ Compare-SqlManiakWindowsUpdateSnapshot -Before $before -After $after |
     Format-Table Target,Source,Change,Id,BeforeValue,AfterValue,Reason -AutoSize
 ```
 
-Ten sam eksport przyjmuje wyniki zdalne i batch. `NewlyObserved` / `NoLongerObserved` opisują obserwacje, nie dowodzą instalacji/deinstalacji. Niepełne źródła dają `NotComparable`, a nie brak KB. Historia WUA nie jest listą zainstalowanych aktualizacji. SHA-256 wykrywa zmianę treści, nie uwierzytelnia autora. Ocena baseline będzie oddzielnym etapem WU-03C. Szczegóły: [WU-03AB-ACCEPTANCE](docs/WU-03AB-ACCEPTANCE.md).
+Ten sam eksport przyjmuje wyniki zdalne i batch. `NewlyObserved` / `NoLongerObserved` opisują obserwacje, nie dowodzą instalacji/deinstalacji. Niepełne źródła dają `NotComparable`, a nie brak KB. Historia WUA nie jest listą zainstalowanych aktualizacji. SHA-256 wykrywa zmianę treści, nie uwierzytelnia autora. Ocena baseline jest odrębnym etapem WU-03C. Szczegóły: [WU-03AB-ACCEPTANCE](docs/WU-03AB-ACCEPTANCE.md).
 
 WU-03A/B: regresja WU-01–03AB offline PASS oraz dodatni lokalny test dwóch rzeczywistych snapshotów (16.12.2026) potwierdzone przez operatora. QFE, DISM i FullBuild: NoChange. ComplianceStatus pozostaje NotAssessed. Rzeczywiste porównanie przed/po instalacji, zdalne snapshoty i FCI NOT RUN.
+
+## WU-03C — Patch Baseline & Compliance Engine
+
+`Import-SqlManiakWindowsUpdateBaseline` odczytuje wersjonowaną politykę JSON z zaufanego katalogu. Zawiera zatwierdzającego, okno ważności, maksymalny wiek danych, jawne mapowanie celu i obserwowanej nazwy, dokładną rodzinę build, minimalne UBR, wymagane KB i zaakceptowane zamienniki, opcjonalną regułę sygnałów restartu oraz czasowe wyjątki. Nie weryfikuje tożsamości zatwierdzającego ani nie pobiera katalogu poprawek. Przykład w `Tests/Fixtures/baseline-synthetic.json` jest fikcyjny i nie jest polityką produkcyjną.
+
+```powershell
+$baseline = Import-SqlManiakWindowsUpdateBaseline -Path 'C:\Audit\approved-baseline.json'
+$result = @(Test-SqlManiakWindowsUpdateCompliance -Inventory $inventory -Baseline $baseline)
+$result | Format-Table Target,ComplianceStatus,Reason
+$result | ForEach-Object { $_.Rules } | Format-Table RuleId,Status,Reason,Expected,Evidence
+```
+
+Dane mogą pochodzić z kolekcji lub świeżo zaimportowanego snapshotu (`-Inventory $snapshot.Inventory`). Brak KB w QFE nie jest dowodem braku instalacji. WUA history i tekst pakietów DISM nie stanowią zastępczego dowodu KB. Wyjątki nie zmieniają niezgodności w Compliant. Niezebrane cele, niepasujący build, nieznane lub przestarzałe dane pozostają Unknown. Wynik dotyczy wyłącznie przekazanej polityki; nie potwierdza pełnego bezpieczeństwa, stanu CVE lub możliwości restartu. Ocena nie modyfikuje inventory i nie wykonuje operacji na Windows Update.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU03C.ps1
+```
+
+[Kontrakt i akceptacja WU-03C](docs/WU-03C-ACCEPTANCE.md).
+
+WU-03C: regresja WU-01–03C offline PASS oraz trzy scenariusze na rzeczywistej lokalnej inwentaryzacji z tymczasową polityką testową (16.12.2026) potwierdzone przez operatora: Compliant / AllRequirementsMet, NonCompliant / RequirementFailed, Unknown / IncompleteOrExceptedEvidence. Nie jest to akceptacja produkcyjnej polityki aktualizacji. Rzeczywista polityka, zdalna ocena i FCI NOT RUN.

@@ -1,0 +1,32 @@
+{
+  "Format": "SQLManiak.Windows.UpdateAudit.Baseline",
+  "SchemaVersion": 1,
+  "BaselineId": "SYNTHETIC-DEMO-NOT-PRODUCTION",
+  "BaselineVersion": "1.0",
+  "ApprovedBy": "Synthetic test authority (not real approval)",
+  "ApprovedUtc": "2026-02-01T00:00:00Z",
+  "ValidFromUtc": "2026-02-01T00:00:00Z",
+  "ValidUntilUtc": "2026-03-01T00:00:00Z",
+  "MaxAgeHours": 24,
+  "Targets": [
+    { "RequestedComputerName": "node-a.example.test", "ComputerName": "NODE-A" },
+    { "RequestedComputerName": "NODE-B", "ComputerName": "NODE-B" },
+    { "RequestedComputerName": "NODE-C", "ComputerName": "NODE-C" }
+  ],
+  "BuildNumber": 20348,
+  "MinimumUBR": 200,
+  "RequiredKB": [
+    { "KB": "KB9999901", "AcceptedReplacementKB": ["KB9999902"] }
+  ],
+  "RequireNoRebootSignal": true,
+  "Exceptions": [
+    {
+      "Target": "NODE-B",
+      "RuleId": "BuildFloor",
+      "ApprovedBy": "Synthetic test authority",
+      "Reason": "Synthetic servicing exception",
+      "EffectiveUtc": "2026-02-02T00:00:00Z",
+      "ExpiresUtc": "2026-02-04T00:00:00Z"
+    }
+  ]
+}

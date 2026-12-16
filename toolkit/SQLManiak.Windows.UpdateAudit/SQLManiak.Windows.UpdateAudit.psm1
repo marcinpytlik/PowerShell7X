@@ -6,6 +6,7 @@ $script:UpdateAuditWorkerRoot = Join-Path $PSScriptRoot 'Private'
 . (Join-Path $script:UpdateAuditWorkerRoot 'RemoteCollection.ps1')
 . (Join-Path $script:UpdateAuditWorkerRoot 'BatchCollection.ps1')
 . (Join-Path $script:UpdateAuditWorkerRoot 'Snapshot.ps1')
+. (Join-Path $script:UpdateAuditWorkerRoot 'Compliance.ps1')
 
 function Get-SqlManiakWindowsUpdateInventory {
     <#
@@ -137,4 +138,4 @@ function Export-SqlManiakWindowsUpdateReport {
     }
 }
 
-Export-ModuleMember -Function Get-SqlManiakWindowsUpdateInventory,Export-SqlManiakWindowsUpdateReport,Get-SqlManiakWindowsUpdateBatch,Export-SqlManiakWindowsUpdateSnapshot,Import-SqlManiakWindowsUpdateSnapshot,Compare-SqlManiakWindowsUpdateSnapshot
+Export-ModuleMember -Function Get-SqlManiakWindowsUpdateInventory,Export-SqlManiakWindowsUpdateReport,Get-SqlManiakWindowsUpdateBatch,Export-SqlManiakWindowsUpdateSnapshot,Import-SqlManiakWindowsUpdateSnapshot,Compare-SqlManiakWindowsUpdateSnapshot,Import-SqlManiakWindowsUpdateBaseline,Test-SqlManiakWindowsUpdateCompliance
