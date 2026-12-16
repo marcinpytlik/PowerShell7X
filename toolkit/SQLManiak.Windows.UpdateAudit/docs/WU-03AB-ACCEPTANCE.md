@@ -12,7 +12,7 @@
 
 ## Acceptance
 
-Run on PowerShell 7.4+ (operator uses Windows PowerShell 7.6.11 Core):
+Run on PowerShell 7.4+ (operator uses PowerShell 7.6.11 Core on Windows):
 
 ```powershell
 pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU03AB.ps1
@@ -23,3 +23,10 @@ Expected final line: WU-03AB: PASS. Includes WU-01 through WU-02C, synthetic rou
 Positive live smoke: collect the same allowed target twice using identical source options; export twice to two unique local paths; import and compare. No installation needed. Record only PASS/FAIL and aggregate statuses; keep raw infrastructure information internal. Real patch-cycle comparison and FCI integration NOT RUN until validated separately.
 
 WU-03C will add independently approved, versioned baselines, requirement evidence, freshness and three-way compliance; WU-03D will cover summary/reporting. Do not equate this stage to compliance.
+
+## Operator acceptance — 2026-12-16
+
+- Tested implementation: `b6d92a5c256a6893c25b256936e6ad369ca67cb5`.
+- Offline regression WU-01, WU-02A, WU-02B, WU-02C and WU-03AB: PASS; working tree clean.
+- Positive local smoke: two real inventory snapshots exported and imported successfully. QFE, DISM and SystemState FullBuild each returned NoChange; all rows NotAssessed. No raw inventory committed.
+- Actual patch-cycle delta, remote snapshot smoke and Windows Server/FCI remain NOT RUN. Compliance evaluation is not part of this acceptance.

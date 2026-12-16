@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.5.0 Preview — WU-03A/B (oczekuje na akceptację operatora).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, eksport live i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.5.0 Preview — WU-03A/B (regresja i dodatni lokalny test zweryfikowane).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Nie ocenia zgodności z aktualnym wymaganym baseline. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -160,3 +160,5 @@ Compare-SqlManiakWindowsUpdateSnapshot -Before $before -After $after |
 ```
 
 Ten sam eksport przyjmuje wyniki zdalne i batch. `NewlyObserved` / `NoLongerObserved` opisują obserwacje, nie dowodzą instalacji/deinstalacji. Niepełne źródła dają `NotComparable`, a nie brak KB. Historia WUA nie jest listą zainstalowanych aktualizacji. SHA-256 wykrywa zmianę treści, nie uwierzytelnia autora. Ocena baseline będzie oddzielnym etapem WU-03C. Szczegóły: [WU-03AB-ACCEPTANCE](docs/WU-03AB-ACCEPTANCE.md).
+
+WU-03A/B: regresja WU-01–03AB offline PASS oraz dodatni lokalny test dwóch rzeczywistych snapshotów (16.12.2026) potwierdzone przez operatora. QFE, DISM i FullBuild: NoChange. ComplianceStatus pozostaje NotAssessed. Rzeczywiste porównanie przed/po instalacji, zdalne snapshoty i FCI NOT RUN.
