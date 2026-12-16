@@ -60,10 +60,10 @@ function New-SqlAuditConnectionString {
     param([string]$Endpoint,[int]$ConnectionTimeout,[bool]$MultiSubnetFailover)
     Assert-SqlAuditEndpoint $Endpoint
     $b=[Data.Common.DbConnectionStringBuilder]::new()
-    $b['Data Source']=$Endpoint;$b['Initial Catalog']='master';$b['Integrated Security']='True';$b['Encrypt']='True'
-    $b['TrustServerCertificate']='False';$b['Connect Timeout']=$ConnectionTimeout;$b['Pooling']='False'
-    $b['Application Name']='SQLManiak.SQLServer.UpdateAudit';$b['MultiSubnetFailover']=$MultiSubnetFailover
-    $b.ConnectionString
+    $b.set_Item('Data Source',$Endpoint);$b.set_Item('Initial Catalog','master');$b.set_Item('Integrated Security','True');$b.set_Item('Encrypt','True')
+    $b.set_Item('TrustServerCertificate','False');$b.set_Item('Connect Timeout',$ConnectionTimeout);$b.set_Item('Pooling','False')
+    $b.set_Item('Application Name','SQLManiak.SQLServer.UpdateAudit');$b.set_Item('MultiSubnetFailover',$MultiSubnetFailover)
+    $b.psbase.ConnectionString
 }
 function ConvertTo-SqlManiakSqlServerObservation {
     <#

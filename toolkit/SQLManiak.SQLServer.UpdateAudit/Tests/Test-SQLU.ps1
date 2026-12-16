@@ -32,8 +32,8 @@ Assert-Throws {Get-SqlManiakSqlServerBatch -ServerInstance @('LAB','lab')} 'dupl
 Assert-Throws {Get-SqlManiakSqlServerInventory -ServerInstance 'LAB;TrustServerCertificate=True'} 'reject connection injection'
 Assert-Throws {Get-SqlManiakSqlServerInventory -ServerInstance 'LAB,99999'} 'reject invalid port'
 $connection=& $module {New-SqlAuditConnectionString -Endpoint 'tcp:FCI-LAB,1433' -ConnectionTimeout 10 -MultiSubnetFailover $true}
-$b=[Data.Common.DbConnectionStringBuilder]::new();$b.ConnectionString=$connection
-Assert-True ($b['Integrated Security'] -eq 'True' -and $b['Encrypt'] -eq 'True' -and $b['TrustServerCertificate'] -eq 'False' -and $b['MultiSubnetFailover'] -eq 'True' -and -not $b.ContainsKey('Password')) 'TLS and Windows auth'
+$b=[Data.Common.DbConnectionStringBuilder]::new();$b.psbase.ConnectionString=$connection
+Assert-True ($b.get_Item('Integrated Security') -eq 'True' -and $b.get_Item('Encrypt') -eq 'True' -and $b.get_Item('TrustServerCertificate') -eq 'False' -and $b.get_Item('MultiSubnetFailover') -eq 'True' -and -not $b.ContainsKey('Password')) 'TLS and Windows auth'
 $agrow=[pscustomobject]@{ServerName=$engine.ServerName;PhysicalNode=$engine.PhysicalNode;GroupName='AG-LAB';ReplicaServerName='FCI-LAB\INST1';LocalRole='PRIMARY';OperationalState='ONLINE'}
 $ag=& $module {param($e,$r) ConvertTo-SqlAuditAgEvidence -Engine $e -Rows @($r)} $engine $agrow
 Assert-True ($ag.Status -eq 'LocalRowsObserved' -and $ag.Rows[0].LocalRole -eq 'PRIMARY') 'local AG row'
