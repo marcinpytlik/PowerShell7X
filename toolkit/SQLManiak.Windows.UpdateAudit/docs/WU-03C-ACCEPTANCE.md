@@ -49,3 +49,10 @@ $result | ForEach-Object { $_.Rules } | Format-Table RuleId,Status,Reason,Expect
 ```
 
 Real policy evaluation, multi-server/FCI and live patch-cycle tests remain NOT RUN until separately verified. WU-03D will introduce reporting; WU-04 will add further quality gates.
+
+## Operator acceptance — 2026-12-16
+
+- Tested implementation: `804e359790ae2cd9e4d55ee59faa9e687f9c7214`.
+- Offline regression WU-01, WU-02A, WU-02B, WU-02C, WU-03AB and WU-03C: PASS; working tree clean.
+- Positive local smoke using fresh real inventory and a disposable build-only policy: current floor Compliant / AllRequirementsMet, floor +1 NonCompliant / RequirementFailed, different build family Unknown / IncompleteOrExceptedEvidence. All expected statuses confirmed.
+- No real inventory or production policy committed. The disposable baseline is not a security or production patch approval. Production policy evaluation, remote/multi-server and FCI assessment, and real patch-cycle testing remain NOT RUN.
