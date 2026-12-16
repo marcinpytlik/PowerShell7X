@@ -33,3 +33,7 @@ Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym 
 ## Toolkit — SQLManiak.Windows.UpdateAudit
 
 [Moduł audytu aktualizacji Windows](toolkit/SQLManiak.Windows.UpdateAudit/README.md) (WU-01 Preview): odczyt OS/QFE, opcjonalne lokalne DISM/WUA History, JSON/CSV, jawny status dostawców. Offline i pozytywny lokalny odczyt potwierdzone; zdalny CIM i integracja Windows Server/FCI pozostają do weryfikacji. [Bramka WU-01](toolkit/SQLManiak.Windows.UpdateAudit/docs/WU-01-ACCEPTANCE.md).
+
+## Toolkit — SQLManiak.Cluster.UpdatePlanner
+
+[Moduł przygotowania okien aktualizacji WSFC](toolkit/SQLManiak.Cluster.UpdatePlanner/README.md) (Phase 08, CUP-01 Preview): odczyt właścicieli ról SQL FCI, piątkowe i niedzielne propozycje, blokada przy niepewności. Nie wykonuje zmian na klastrze. [Akceptacja CUP-01](toolkit/SQLManiak.Cluster.UpdatePlanner/docs/CUP-01-ACCEPTANCE.md).
