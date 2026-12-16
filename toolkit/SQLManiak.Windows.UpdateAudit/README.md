@@ -1,6 +1,6 @@
 # SQLManiak.Windows.UpdateAudit
 
-**0.6.0 Preview — WU-03C (regresja i lokalny test silnika zweryfikowane).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
+**0.7.0 Preview — WU-03D (oczekuje na akceptację operatora).** Odczytowa inwentaryzacja poprawek Windows na lokalnym systemie i wskazanych serwerach. PowerShell 7.4+ Core na Windows (do testów zalecane 7.6). Nie instaluje, nie wyszukuje online, nie pobiera ani nie usuwa aktualizacji. Nie zmienia konfiguracji Windows Update, CIM/WinRM ani firewall. Ocenia zgodność wyłącznie względem jawnie przekazanego, zatwierdzonego zewnętrznie baseline; nie ustala najnowszych wymaganych poprawek. Regresja offline i dodatnie testy lokalne OS/QFE/DISM/WUA zweryfikowane przez operatora na Windows / PowerShell 7.6.11. Zdalny CIM, zdalny eksport rzeczywistych danych i integracja Windows Server/FCI pozostają NOT RUN. Przy DISM użyj sesji z podwyższonymi uprawnieniami; awarii źródła nie interpretuj jako braku poprawek. Szczegóły w bramce WU-01.
 
 ## Szybki start
 
@@ -183,3 +183,33 @@ pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU03C.p
 [Kontrakt i akceptacja WU-03C](docs/WU-03C-ACCEPTANCE.md).
 
 WU-03C: regresja WU-01–03C offline PASS oraz trzy scenariusze na rzeczywistej lokalnej inwentaryzacji z tymczasową polityką testową (16.12.2026) potwierdzone przez operatora: Compliant / AllRequirementsMet, NonCompliant / RequirementFailed, Unknown / IncompleteOrExceptedEvidence. Nie jest to akceptacja produkcyjnej polityki aktualizacji. Rzeczywista polityka, zdalna ocena i FCI NOT RUN.
+
+## WU-03D — Raport HTML i porównanie węzłów FCI
+
+`Export-SqlManiakWindowsUpdateHtmlReport` tworzy samodzielny, lokalny raport HTML bez skryptów i zasobów zewnętrznych. Zawiera inwentaryzację, pokrycie źródeł, zaobserwowane rekordy oraz opcjonalne wyniki baseline, porównania grup węzłów i dostarczonego porównania snapshotów. Bez przekazania baseline status pozostaje NotAssessed. `Compare-SqlManiakWindowsUpdateFciNode` porównuje każdą parę jawnie zadeklarowanych fizycznych węzłów. Nie odkrywa ani nie weryfikuje członkostwa WSFC.
+
+```powershell
+$group = [pscustomobject]@{
+    ClusterName = 'SQL-FCI-LAB'
+    Nodes = @(
+        [pscustomobject]@{ RequestedComputerName='node1.example.test'; ComputerName='NODE1' }
+        [pscustomobject]@{ RequestedComputerName='node2.example.test'; ComputerName='NODE2' }
+    )
+}
+# $inventory zawiera już obserwacje zatwierdzonych fizycznych węzłów.
+Compare-SqlManiakWindowsUpdateFciNode -Inventory $inventory -Group $group |
+    Format-Table NodeA,NodeB,Source,ComparisonStatus,Reason -AutoSize
+
+Export-SqlManiakWindowsUpdateHtmlReport -Inventory $inventory -FciGroup @($group) `
+    -Path 'C:\Audit\WindowsUpdateAudit.html'
+```
+
+Porównujemy FullBuild, QFE, DISM i wybrane sygnały restartu. Nieporównywalne dane dają NotComparable, a nie zgodność. Pakiety porównujemy wyłącznie w tej samej potwierdzonej rodzinie Build; domyślnie obserwacje muszą mieć maksymalnie 24 h i mieścić się w 60-minutowym wspólnym przedziale kolekcji. SameObserved oznacza zgodność jedynie porównanych pól, nie gotowość failover. Elementy OnlyOnA/OnlyOnB nie dowodzą instalacji/deinstalacji.
+
+Opcjonalne `-Baseline $baseline` ocenia tę samą inwentaryzację, `-SnapshotDelta $comparison` dodaje osobne porównanie przed/po (bez niezależnej weryfikacji powiązania). Używaj zaufanego lokalnego katalogu poza repozytorium. Nowy plik nie nadpisuje istniejącego, WhatIf nie zapisuje. Nie publikuj raportów rzeczywistej infrastruktury.
+
+```powershell
+pwsh -NoProfile -File ./toolkit/SQLManiak.Windows.UpdateAudit/Tests/Test-WU03D.ps1
+```
+
+[Kontrakt i akceptacja WU-03D](docs/WU-03D-ACCEPTANCE.md).
