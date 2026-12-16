@@ -239,3 +239,5 @@ pwsh -NoProfile -NonInteractive -File ./toolkit/SQLManiak.Windows.UpdateAudit/Te
 ```
 
 Dodatkowo sprawdza składnię źródeł workera parserem Windows PowerShell 5.1, nie uruchamiając źródeł. CI wymaga publicznego dostępu do PSGallery w celu instalacji przypiętych wersji zależności; testy nie wykonują operacji Windows Update ani zdalnej integracji. Wynik hosted CI trzeba potwierdzić w Actions niezależnie od testu lokalnego. Nie zmieniono branch protection. [Procedura akceptacji WU-04B](docs/WU-04B-ACCEPTANCE.md).
+
+WU-04B: lokalna bramka PASS (PowerShell 7.6.11) i pierwszy hosted CI PASS (PowerShell 7.6.10, [Actions run 49729598727](https://github.com/marcinpytlik/PowerShell7X/actions/runs/49729598727), 16.12.2026). Parser Desktop: 3 źródła, AST: 10, Pester: 12/12, 83 jawne diagnostyki nieblokujące. Weryfikacja dotyczy testów syntetycznych, nie rzeczywistej integracji. Nie zmieniono ochrony main.

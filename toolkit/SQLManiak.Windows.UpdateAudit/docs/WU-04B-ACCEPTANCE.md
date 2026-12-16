@@ -32,3 +32,9 @@ Expected:
 Open repository Actions or the PR Checks tab and select Windows Update Audit offline quality. Verify the run is associated with the expected commit/PR, its single offline job succeeds, exact dependency versions are logged, and final WU-04B line is present. A queued, skipped, missing or cancelled run is NOT PASS. First manual dispatch might be unavailable until workflow is present on the default branch. If it is not triggered on the PR, record the reason; do not infer a hosted PASS from local success. On main verify push run; manual dispatch as needed. Do not change repo settings or branch protection without separate approval.
 
 Hosted runner infrastructure/PSGallery access are not guaranteed. The gate is offline with respect to Windows Update and production systems; setup does use network for checkout and dependency installation. No CI validation of actual Windows patch cycle, AD, SQL Server FCI, CIM alias integration, remoting, or failover readiness.
+
+## Operator and hosted acceptance — 2026-12-16
+
+- Tested implementation `e890c9f5791bb06eeb0669ebf8d74eb7dd0f0842`. Local PowerShell 7.6.11: Desktop syntax PASS (3 sources), AST PASS (10), WU-01–03D PASS, Pester 12 passed/0 failed/0 skipped, analyzer PASS 83 nonblocking diagnostics, WU-04B PASS; clean working tree.
+- Hosted pull_request run [49729598727](https://github.com/marcinpytlik/PowerShell7X/actions/runs/49729598727), job `153192294125`: completed/success, all steps successful. Verified decoded job log: Core 7.6.10, Pester 5.7.1, PSScriptAnalyzer 1.24.0, Desktop syntax PASS, AST PASS, 12 Pester passed, 83 nonblocking diagnostics, WU-04B PASS. No live integration inferred.
+- This acceptance update changes documentation only, not the tested workflow or gate. Post-merge push and manual dispatch are separate event checks; not yet verified by this record. No branch protection changed.
