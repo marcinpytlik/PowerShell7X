@@ -1,0 +1,22 @@
+name: sqlmaniak-ibmmq-lab
+services:
+  mq:
+    image: icr.io/ibm-messaging/mq:9.4.5.1-r1
+    environment:
+      LICENSE: "${IBMMQ_LICENSE_ACCEPTANCE:?Review and accept IBM developer license first}"
+      MQ_QMGR_NAME: SQLMANIAK.QM
+      MQ_CONNAUTH_USE_HTP: "true"
+    ports:
+      - "127.0.0.1:15444:1414"
+    secrets:
+      - mqAppPassword
+      - mqAdminPassword
+    volumes:
+      - mq-data:/mnt/mqm
+secrets:
+  mqAppPassword:
+    file: "${IBMMQ_APP_SECRET_FILE:?Set path to private app secret file}"
+  mqAdminPassword:
+    file: "${IBMMQ_ADMIN_SECRET_FILE:?Set path to private admin secret file}"
+volumes:
+  mq-data:
