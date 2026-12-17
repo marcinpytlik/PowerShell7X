@@ -45,3 +45,7 @@ Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym 
 ### SQLManiak.SQLServer.HealthCheck (Phase 10)
 
 [Pre/Post Maintenance Validation](toolkit/SQLManiak.SQLServer.HealthCheck/README.md) — read-only SQL evidence, offline comparisons and reports; live integration pending.
+
+### SQLManiak.IBMMQ (IBMMQ-00/01 Preview)
+
+[IBM MQ client discovery & PowerShell 7.6](toolkit/SQLManiak.IBMMQ/README.md) — odczyt metadanych i jawny probe zatwierdzonej biblioteki .NET; bez połączenia MQ. [Roadmap i bramki](toolkit/SQLManiak.IBMMQ/docs/IBMMQ-ROADMAP.md).
