@@ -1,0 +1,33 @@
+name: SQL Server ConfigurationAudit offline quality
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'toolkit/SQLManiak.SQLServer.ConfigurationAudit/**'
+      - '.github/workflows/sqlserver-configurationaudit-quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'toolkit/SQLManiak.SQLServer.ConfigurationAudit/**'
+      - '.github/workflows/sqlserver-configurationaudit-quality.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Synthetic configuration validation
+        shell: pwsh
+        run: |
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.SQLServer.ConfigurationAudit/Tests/Test-CA.ps1
+          if ($LASTEXITCODE -ne 0) { throw "CA gate exit code: $LASTEXITCODE" }
+      - name: Synthetic report demo
+        shell: pwsh
+        run: |
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.SQLServer.ConfigurationAudit/Demos/Invoke-ConfigurationAuditDemo.ps1
+          if ($LASTEXITCODE -ne 0) { throw "CA demo exit code: $LASTEXITCODE" }

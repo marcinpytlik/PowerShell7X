@@ -45,3 +45,7 @@ Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym 
 ### SQLManiak.SQLServer.HealthCheck (Phase 10)
 
 [Pre/Post Maintenance Validation](toolkit/SQLManiak.SQLServer.HealthCheck/README.md) — read-only SQL evidence, offline comparisons and reports; live integration pending.
+
+### SQLManiak.SQLServer.ConfigurationAudit (Phase 11)
+
+[Configuration baseline and drift](toolkit/SQLManiak.SQLServer.ConfigurationAudit/README.md) — read-only configuration collection, explicit scope and approved values, snapshots and reports; live integration pending.

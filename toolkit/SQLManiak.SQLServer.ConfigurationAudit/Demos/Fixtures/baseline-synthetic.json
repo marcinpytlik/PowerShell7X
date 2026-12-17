@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 1,
+  "BaselineId": "SYNTHETIC-DEMO-NOT-PRODUCTION",
+  "ApprovedBy": "Synthetic operator",
+  "ValidFromUtc": "2026-02-01T00:00:00Z",
+  "ValidUntilUtc": "2026-03-01T00:00:00Z",
+  "Rules": [
+    {
+      "Target": "FCI-DEMO",
+      "ServerName": "FCI-DEMO",
+      "InstanceName": "MSSQLSERVER",
+      "Source": "ServerConfiguration",
+      "Scope": "Instance",
+      "Key": "max degree of parallelism",
+      "Field": "Effective",
+      "AllowedValues": ["8"]
+    }
+  ]
+}
