@@ -22,3 +22,8 @@ jobs:
           $PSVersionTable
           pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.IBMMQ/Tests/Test-IBMMQ.ps1
           if ($LASTEXITCODE -ne 0) { throw "IBMMQ gate exit code: $LASTEXITCODE" }
+      - name: IBM MQ connection policy and lifecycle (synthetic)
+        shell: pwsh
+        run: |
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.IBMMQ/Tests/Test-IBMMQConnection.ps1
+          if ($LASTEXITCODE -ne 0) { throw "IBMMQ connection gate exit code: $LASTEXITCODE" }
