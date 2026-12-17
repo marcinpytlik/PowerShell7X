@@ -1,5 +1,6 @@
 #Requires -Version 7.6
 Set-StrictMode -Version Latest
+$script:ClientAssembly = $null
 
 function Get-IBMMQClientInfo {
     [CmdletBinding()]
@@ -84,6 +85,7 @@ function Import-IBMMQLibrary {
         [void] $assembly.GetType($name, $true, $false)
     }
 
+    $script:ClientAssembly = $assembly
     [pscustomobject]@{
         Path              = $assembly.Location
         AssemblyName      = $assembly.FullName
@@ -97,4 +99,5 @@ function Import-IBMMQLibrary {
     }
 }
 
-Export-ModuleMember -Function Get-IBMMQClientInfo, Import-IBMMQLibrary
+. (Join-Path $PSScriptRoot 'Connection.ps1')
+Export-ModuleMember -Function Get-IBMMQClientInfo, Import-IBMMQLibrary, Connect-IBMMQ, Disconnect-IBMMQ, Test-IBMMQConnection
