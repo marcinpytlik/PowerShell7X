@@ -38,3 +38,13 @@ Zapisz wersję PowerShell/runtime, wersję klienta, hash zatwierdzonego artefakt
 - Wynik operatora: `IBMMQ-01 CLIENT LOAD: PASS (hash, required types, collision guard; no MQ connection)`.
 - Connectivity: NotTested, VendorSupport: NotVerified (statusy z raportu). Pełny graf zależności, MQCONN/MQPUT, TLS, uwierzytelnianie, transakcje oraz równoważność funkcjonalna pozostają niezweryfikowane.
 - Akceptacja dotyczy wyłącznie bramki IBMMQ-01; nie dopuszcza do produkcji. Kontrakt funkcjonalny IBMMQ-00 pozostaje wymagany przed przyjęciem kolejnego etapu.
+
+### IBMMQ-02 — connection foundation preview
+
+- Stan: IMPLEMENTED; wyniki offline i live oczekują.
+- Zakres: zarządzany transport, jawny endpoint, PSCredential/MQCSP, lokalny rejestr uchwytów, rozłączenie, test nowego połączenia. TLS wymagany domyślnie, literalny server DN i ograniczona lista szyfrów; wyjątek wyłącznie jawny loopback lab. Reconnect wyłączany jawnie; brak retry w module.
+- Offline: `Tests/Test-IBMMQConnection.ps1` — syntetyczne doubles, bez klienta MQ i sieci.
+- Live: `Tests/Test-IBMMQConnectionLive.ps1` i `Lab/compose.yaml` — connect/disconnect i błędne hasło na izolowanym brokerze. Przed akceptacją wymagamy także zweryfikowanego TLS (dobre i złe DN/certyfikat) oraz strategii twardego timeoutu. Nie deklarujemy wsparcia produkcyjnego.
+- Functional contract IBMMQ-00: PENDING. Nie zakładamy zgodności z oryginalnym narzędziem; do ustalenia z operatorem przed akceptacją IBMMQ-02/04.
+
+Źródła: [MQQueueManager .NET](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=interfaces-mqqueuemanagernet-class), [TLS peer name](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=client-sslpeername), [TCP configuration](https://www.ibm.com/docs/en/ibm-mq/10.0.x?topic=mqclientini-tcp-stanza-client-configuration-file).
