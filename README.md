@@ -41,3 +41,7 @@ Materiały publiczne są rozdzielone od planowanych materiałów z ograniczonym 
 ## Toolkit — SQLManiak.SQLServer.UpdateAudit
 
 [Moduł audytu aktualizacji SQL Server](toolkit/SQLManiak.SQLServer.UpdateAudit/README.md) (Phase 09 Preview): dowody działającego silnika, lokalnego rejestru SQL/OLAP, deklarowane FCI, jawna polityka dokładnych buildów, snapshoty i raporty. [Akceptacja offline](toolkit/SQLManiak.SQLServer.UpdateAudit/docs/SQLU-ACCEPTANCE.md); live integration odrębna.
+
+### SQLManiak.SQLServer.HealthCheck (Phase 10)
+
+[Pre/Post Maintenance Validation](toolkit/SQLManiak.SQLServer.HealthCheck/README.md) — read-only SQL evidence, offline comparisons and reports; live integration pending.
