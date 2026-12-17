@@ -82,3 +82,7 @@ Zachowaj tożsamość i okres zebrania przy tworzeniu nowego obiektu, nie oznacz
 - Nie ma automatycznej oceny SLA kopii ani harmonogramu jobów; operator porównuje z polityką per baza/job, a brak historii sprawdza z repozytorium zewnętrznym. Nie ma autoryzacji aktualizacji.
 
 Źródła API: [sys.dm_os_sys_info](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-os-sys-info-transact-sql), [sys.dm_os_volume_stats](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-os-volume-stats-transact-sql), [sys.dm_server_services](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-views/sys-dm-server-services-transact-sql), [sys.dm_exec_connections](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-connections-transact-sql), [msdb](https://learn.microsoft.com/sql/relational-databases/databases/msdb-database), [sp_readerrorlog](https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-readerrorlog-transact-sql).
+
+## Podręcznik administratora
+
+[SQLManiak_SQLServer_HealthCheck_Podrecznik_Administratora.docx](docs/SQLManiak_SQLServer_HealthCheck_Podrecznik_Administratora.docx) — instrukcja offline i kontrolowanego testu rzeczywistego.

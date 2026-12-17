@@ -26,3 +26,8 @@ jobs:
         run: |
           pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.SQLServer.HealthCheck/Tests/Test-HC.ps1
           if ($LASTEXITCODE -ne 0) { throw "HC gate exit code: $LASTEXITCODE" }
+      - name: Synthetic report demo
+        shell: pwsh
+        run: |
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.SQLServer.HealthCheck/Demos/Invoke-HealthCheckDemo.ps1
+          if ($LASTEXITCODE -ne 0) { throw "HC demo exit code: $LASTEXITCODE" }
