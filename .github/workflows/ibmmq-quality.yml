@@ -1,0 +1,24 @@
+name: IBM MQ offline quality
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'toolkit/SQLManiak.IBMMQ/**'
+      - '.github/workflows/ibmmq-quality.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: IBM MQ offline gate (no vendor DLL)
+        shell: pwsh
+        run: |
+          $PSVersionTable
+          pwsh -NoLogo -NoProfile -NonInteractive -File ./toolkit/SQLManiak.IBMMQ/Tests/Test-IBMMQ.ps1
+          if ($LASTEXITCODE -ne 0) { throw "IBMMQ gate exit code: $LASTEXITCODE" }
