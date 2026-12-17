@@ -25,9 +25,9 @@ function Get-MqLoadedCount {
 $before = Get-MqLoadedCount
 Import-Module $manifest -Force
 $exports = @(Get-Command -Module SQLManiak.IBMMQ | Select-Object -ExpandProperty Name | Sort-Object)
-Assert (($exports -join ',') -ceq 'Get-IBMMQClientInfo,Import-IBMMQLibrary') 'explicit exports'
+Assert (($exports -join ',') -ceq 'Connect-IBMMQ,Disconnect-IBMMQ,Get-IBMMQClientInfo,Import-IBMMQLibrary,Test-IBMMQConnection') 'explicit exports'
 Assert ((Get-MqLoadedCount) -eq $before) 'module import does not load MQ'
-Assert ((Test-ModuleManifest $manifest).Version -eq [version]'0.1.0') 'manifest'
+Assert ((Test-ModuleManifest $manifest).Version -eq [version]'0.2.0') 'manifest'
 
 $dir = Join-Path ([IO.Path]::GetTempPath()) ('sqlmaniak-mq-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($dir)
